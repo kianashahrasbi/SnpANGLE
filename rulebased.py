@@ -65,7 +65,6 @@ def getcohortSizes(abstract):
 
 
 def _to_number(token_text):
-    print("...")
     cleaned = token_text.replace(',', '').strip()
     if not cleaned:
         return None
@@ -76,6 +75,10 @@ def _to_number(token_text):
     except ValueError:
         return None                            
 
+
+
+def preprocess_for_rulebased(text):
+    return text.replace('(', '').replace(')', '').replace(' n ', 'with n').replace('p.', 'p')
 
 
 def getPvaluess(abstractText):
@@ -227,7 +230,7 @@ def extractInfo(PaperRecords):
         if SNPstr:
             numberOfAbsWithSNP+=1
             # spaCy
-            abstractText = abstractText.replace('(', '').replace(')', '').replace(' n ', 'with n').replace('p.', 'p')
+            abstractText = preprocess_for_rulebased(abstractText)
             abstractTextt = nlp(abstractText)
             #print(record[0]['MedlineCitation']['PMID'])
             all_abs.append(abstractText)
