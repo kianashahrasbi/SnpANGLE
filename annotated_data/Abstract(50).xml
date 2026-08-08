@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<abstract ABSTRACTID="1238" TEXT="Meanwhile, hypertriglyceridemia was more prevalent in both male and female obese rs662799 minor allele carriers at baseline (males, P=0.034, females, P=0.007).Conclusion:This study highlights the gender-specific and weight-sensitive effects of APOA5 rs662799 on central obesity in Taiwanese individuals, and that these effects are dyslipidemia-independent and weight-loss responsive.">
+	<sentence TEXT="Meanwhile, hypertriglyceridemia was more prevalent in both male and female obese rs662799 minor allele carriers at baseline males, P=0.034, females, P=0.007.Conclusion:This study highlights the gender-specific and weight-sensitive effects of APOA5 rs662799 on central obesity in Taiwanese individuals, and that these effects are dyslipidemia-independent and weight-loss responsive">
+		<pair SNPID="rs662799" ASSOCIATION="P=0.034" CONFIDENCE="" />
+		<pair SNPID="rs662799" ASSOCIATION="P=0.007" CONFIDENCE="" />
+	</sentence>
+</abstract>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<abstract ABSTRACTID="1117" TEXT="BACKGROUND: Childhood hypertension is a complex disease influenced by both genetic and environmental factors. We aimed to examine how obesitystatus influences the association of 6 single nucleotide polymorphisms (SNPs) identified by genome-wide association studies (GWASs) withsystolic/diastolic blood pressure (SBP/DBP) and hypertension in Chinese children. METHODS: We recruited 619 hypertensive case subjects and 2,458 individuals with normal blood pressure from the Beijing Child and Adolescent Metabolic Syndrome study, a population-based case-control study. We selected 6 SNPs from earlier GWASs of hypertension and genotyped them using TaqMan assay. RESULTS: In the normal weight group, we did not observe any significant association of 6 SNPs and the genetic risk score (GRS) with SBP/DBP and hypertension (all P > 0.05). Only STK39 rs3754777 was significantly associated with higher DBP (P = 0.02) in the overweight subjects. In the obese group, 3 SNPs and the GRS were significantly associated with higher SBP (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.003; CYP17A1 rs1004467: P = 0.04; GRS: P = 0.0002). We also observed a significant association of 4 SNPs and the GRS with hypertension (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.02; CYP17A1 rs1004467: P = 0.02; MTHFR rs1801133: P = 0.03; GRS: P = 0.0004). Correction for multiple testing had no influence on the statistical significance of the association of GRS with SBP/hypertension. CONCLUSIONS: This study shows a significant association of hypertension susceptibility loci only inobese Chinese children, suggesting a likely influence of childhood obesity on the risk of hypertension.">
+	<sentence TEXT="Only STK39 rs3754777 was significantly associated with higher DBP P = 0.02 in the overweight subjects.">
+		<pair SNPID="rs3754777" ASSOCIATION="P = 0.02" CONFIDENCE="" />
+	</sentence>
+	<sentence TEXT="In the obese group, 3 SNPs and the GRS were significantly associated with higher SBP (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.003; CYP17A1 rs1004467: P = 0.04; GRS: P = 0.0002). ">
+		<pair SNPID="rs17249754" ASSOCIATION="P = 0.02" CONFIDENCE="" />
+		<pair SNPID="rs1378942" ASSOCIATION="P = 0.003" CONFIDENCE="" />
+		<pair SNPID="rs1004467" ASSOCIATION="P = 0.04" CONFIDENCE="" />
+	</sentence>
+	<sentence TEXT="We also observed a significant association of 4 SNPs and the GRS with hypertension (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.02; CYP17A1 rs1004467: P = 0.02; MTHFR rs1801133: P = 0.03; GRS: P = 0.0004).">
+		<pair SNPID="rs17249754" ASSOCIATION="P = 0.02" CONFIDENCE="" />
+		<pair SNPID="rs1378942" ASSOCIATION="P = 0.02" CONFIDENCE="" />
+		<pair SNPID="rs1004467" ASSOCIATION="P = 0.02" CONFIDENCE="" />
+		<pair SNPID="rs1801133" ASSOCIATION="P = 0.03" CONFIDENCE="" />
+	</sentence>
+</abstract>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<abstract ABSTRACTID="1077" TEXT="Oxytocin is crucially involved in the onset and maintenance of labor. We investigated the association between oxytocin receptor gene polymorphisms and preterm birth. The presence of four common oxytocin receptor gene polymorphisms (rs2254298, rs53576, rs2228485 and rs237911) was evaluated in one hundred women with preterm birth and one hundred healthy women using restriction fragment length polymorphism genotyping. No association was found between the presence of any individual oxytocin receptor gene polymorphism and preterm birth. In haplotype analysis, the haplotype combination of rs2254298 A allele, rs2228485 C allele and rs237911 G allele was found to be significantly associated with an increased risk of preterm birth (OR=3.2 [CI 1.04-9.8], p=0.043). In conclusion our findings suggest that a combination of three oxytocin receptor gene polymorphisms is associated with an increased risk for preterm birth. We propose further studies investigating the role of oxytocin receptor gene polymorphisms and preterm birth.">
+	<sentence TEXT="In haplotype analysis, the haplotype combination of rs2254298 A allele, rs2228485 C allele and rs237911 G allele was found to be significantly associated with an increased risk of preterm birth OR=3.2 CI 1.04-9.8, p=0.043.">
+		<pair SNPID="rs2254298" ASSOCIATION="p=0.043" CONFIDENCE="OR=3.2" />
+		<pair SNPID="rs2228485" ASSOCIATION="p=0.043" CONFIDENCE="OR=3.2" />
+		<pair SNPID="rs237911" ASSOCIATION="p=0.043" CONFIDENCE="OR=3.2" />
+	</sentence>
+</abstract>

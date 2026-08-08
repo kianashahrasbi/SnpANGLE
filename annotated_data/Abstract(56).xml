@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<abstract ABSTRACTID="1251" TEXT="OBJECTIVE: Single nucleotide polymorphisms (SNPs) in the apolipoprotein A5 gene (APOA5) are associated with hypertriglyceridaemia in our population. We studied the associations of SNPs in APOA5 with the metabolic syndrome (MetS) in the Hong Kong and Guangzhou Chinese. METHODS: Wegenotyped five tagging SNPs in 1330 unrelated subjects from the Hong Kong Cardiovascular Risk Factor Prevalence Study cohort with follow-up after a median interval of 6·4 years; 1952 subjects from the Guangzhou Biobank Cohort Study-Cardiovascular Disease Subcohort were used to replicate the findings. The MetS was defined according to the consensus criteria proposed jointly by several organizations in 2009. RESULTS: The SNP rs662799(-1131T>C) was associated with the MetS (odds ratio = 1·47, P = 0·00082) and the number of its components present (regression coefficient = 0·204, P = 4·6 × 10(-5) ) after adjusting for age, sex, smoking, drinking and education in Hong Kong subjects at baseline. Similar association of this SNP was found in Hong Kong subjects at follow-up (P = 0·010 and 0·00021, respectively) and in Guangzhou subjects (P = 0·0041 and 0·017, respectively). The association of rs662799 with the number of the MetS components was significant regardless of age, sex, obesity and alcohol drinking, but almost disappeared after further adjusting for plasma triglycerides. CONCLUSIONS: Our results showed that the -1131T>C polymorphism in APOA5was associated with the MetS because of its strong effect on plasma triglycerides. This may partly explain the higher cardiovascular risk in people with this polymorphism.">
+	<sentence TEXT="RESULTS: The SNP rs662799-1131T>C was associated with the MetS odds ratio = 1·47, P = 0·00082 and the number of its components present regression coefficient = 0·204, P = 4·6 × 10-5  after adjusting for age, sex, smoking, drinking and education in Hong Kong subjects at baseline.">
+		<pair SNPID="rs662799" ASSOCIATION="P=0.00082" CONFIDENCE="OR=1.47" />
+		<pair SNPID="rs662799" ASSOCIATION="P=4.6 × 10(-5)" CONFIDENCE="" />
+	</sentence>
+	<sentence TEXT="Similar association of this SNP was found in Hong Kong subjects at follow-up (P = 0·010 and 0·00021, respectively) and in Guangzhou subjects (P = 0·0041 and 0·017, respectively).">
+		<pair SNPID="rs662799" ASSOCIATION="P=0.010" CONFIDENCE="" />
+		<pair SNPID="rs662799" ASSOCIATION="P=0.00021" CONFIDENCE="" />
+		<pair SNPID="rs662799" ASSOCIATION="P=0.0041" CONFIDENCE="" />
+		<pair SNPID="rs662799" ASSOCIATION="P=0.017" CONFIDENCE="" />
+	</sentence>
+</abstract>
