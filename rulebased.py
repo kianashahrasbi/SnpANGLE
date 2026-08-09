@@ -81,7 +81,22 @@ def preprocess_for_rulebased(text):
     return text.replace('(', '').replace(')', '').replace(' n ', 'with n').replace('p.', 'p')
 
 
-def getPvaluess(abstractText):
+def parse_pvalue(pvalue_str):
+    if not pvalue_str:
+        return None
+    cleaned = pvalue_str.replace('·', '.').strip()
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def is_significant(pvalue_str, threshold=0.05):
+    value = parse_pvalue(pvalue_str)
+    return value is not None and value < threshold
+
+
+def getPvaluess(abstractText, p_threshold=0.05):
     sent_tokenize_list = tokenizer.tokenize(abstractText)
     PSNPList = []
     sentences=[]
@@ -150,11 +165,13 @@ def getPvaluess(abstractText):
                 if ORList:
                     y=ORList.pop(0)
 
-                if (x[0]!='-1' and y[0]!='-1'):
+                # Only keep results with a significant p-value.
+                if x[0] == '-1' or not is_significant(x[0], p_threshold):
+                    continue
+
+                if (y[0]!='-1'):
                     PSNPList.append([i[0], x[0],y[0], senten])
-                elif (x[0]=='-1' and y[0]!='-1'):
-                    PSNPList.append([i[0], '', y[0], senten])
-                elif (x[0] != '-1' and y[0] == '-1'):
+                else:
                     PSNPList.append([i[0], x[0], '', senten])
 
     return PSNPList
