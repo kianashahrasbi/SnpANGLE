@@ -5,3 +5,5 @@ debug.log
 myfile.txt
 test.txt
 .idea
+.env
+predictions/

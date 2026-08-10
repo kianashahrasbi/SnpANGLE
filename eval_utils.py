@@ -101,26 +101,48 @@ def clean_values(df, source_col, new_col, dropna=False):
 
 def normalize_p(p):
     """Strip common prefixes ("p<", "p=") from a p-value string and parse it to a float,
-    falling back to extract_numeric_value() for anything not a plain number."""
+    falling back to extract_numeric_value() (via get_scalar_value() to collapse any
+    range into its midpoint) for anything not a plain number."""
     if pd.isna(p):
         return None
     p = str(p).strip().replace("p<", "").replace("p=", "").replace("P<", "").replace("P=", "")
     try:
         return float(p)
     except Exception:
-        return extract_numeric_value(p)
+        return get_scalar_value(extract_numeric_value(p))
 
 
 def normalize_or(orv):
     """Strip common prefixes ("or=") from an OR string and parse it to a float,
-    falling back to extract_numeric_value() for anything not a plain number."""
+    falling back to extract_numeric_value() (via get_scalar_value() to collapse any
+    range into its midpoint) for anything not a plain number."""
     if pd.isna(orv):
         return None
     orv = str(orv).strip().replace("or=", "").replace("OR=", "")
     try:
         return float(orv)
     except Exception:
-        return extract_numeric_value(orv)
+        return get_scalar_value(extract_numeric_value(orv))
+
+
+def to_int_or_none(val):
+    """Parse a raw PatientSize/ControlSize field (e.g. '2,140') into an int,
+    stripping thousands separators. Returns None for missing/unparsable values."""
+    if val in (None, ""):
+        return None
+    try:
+        return int(str(val).replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def compute_cohort_size(patient_size, control_size):
+    """Sum PatientSize + ControlSize into a single CohortSize. Returns '' if
+    neither is present, otherwise treats a missing side as 0."""
+    p, c = to_int_or_none(patient_size), to_int_or_none(control_size)
+    if p is None and c is None:
+        return ""
+    return (p or 0) + (c or 0)
 
 
 def equal_numeric(a, b):
@@ -144,12 +166,14 @@ def normalize_ethnicity(s):
 
 def ethnicity_match(g, p):
     """Credit a match if the prediction matches at least one of the individual ethnicity
-    labels annotated in the GT."""
+    labels annotated in the GT. Matches are whole-word (\\b-bounded), not substring
+    containment -- a plain substring check would let a prediction like "Caucasian" wrongly
+    match a GT label of "Asian", since "asian" is literally a substring of "caucasian"."""
     ng, np_ = normalize_ethnicity(g), normalize_ethnicity(p)
     if ng is None or np_ is None:
         return False
     labels = [t.strip() for t in ng.split(',') if len(t.strip()) > 2]
-    return any(label in np_ for label in labels)
+    return any(re.search(rf'\b{re.escape(label)}\b', np_) for label in labels)
 
 
 # One entry per <SNP, P-value, OR> row, grouped by abstract (PMID).
