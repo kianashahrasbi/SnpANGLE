@@ -5,7 +5,7 @@ import sys
 #for deployment on server
 #sys.path.insert(0,"/var/www/snpcurator/snpcurator/")
 #from autoCurator import curate, nlp
-from rulebased import curate, nlp
+from rulebased_pipeline import curate, nlp
 
 import time
 app = Flask(__name__)
