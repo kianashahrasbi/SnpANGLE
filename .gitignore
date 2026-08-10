@@ -6,4 +6,5 @@ myfile.txt
 test.txt
 .idea
 .env
-predictions/
+predictions/*
+!predictions/*.csv
