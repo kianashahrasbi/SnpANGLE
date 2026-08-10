@@ -295,6 +295,28 @@ def writeInfo(j,record,abstractText,population,patientSize,controlSize,SNPstr, p
         curatedPapers[j][2] =''
 
 
+def extract_rulebased(file_number, abstract_id, text):
+
+    rb_text = preprocess_for_rulebased(text)
+    doc = nlp(rb_text)
+
+    pvalues_extracted = getPvaluess(rb_text)
+    if not pvalues_extracted:
+        return []
+
+    ethnicity = getNationality(doc)
+    patient_size, control_size = getcohortSizes(doc)
+
+    rows = []
+    for snp_id, pvalue, orvalue, sentence in pvalues_extracted:
+        rows.append({
+            "SNPID": snp_id, "Pvalue": pvalue, "ORvalue": orvalue,
+            "EvidenceSentence": sentence, "Ethnicity": ethnicity,
+            "PatientSize": patient_size, "ControlSize": control_size,
+        })
+    return rows
+
+
 def curate(disease,year1,year2,nPub):
     
     curatedPapers.clear()
