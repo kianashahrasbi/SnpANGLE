@@ -250,7 +250,27 @@ def extract_rulebased(pmid, title, date, text):
         "associations": associations,
     }
 
- 
 
-  
+def extract_rulebased_flat(file_number, abstract_id, text):
+    # extract_rulebased returns one nested per-paper dict (used directly by
+    # app.py/index.html). Flatten it into a list of row-dicts, the shape the
+    # evaluation pipeline expects and the shape extract_langextract already
+    # returns on its own.
+    result = extract_rulebased(file_number, None, None, text)
+    if result is None:
+        return []
+
+    rows = []
+    for assoc in result["associations"]:
+        rows.append({
+            "SNPID": assoc["snp"],
+            "Pvalue": assoc["pvalue"],
+            "ORvalue": assoc["or"],
+            "EvidenceSentence": assoc["sentence"],
+            "Ethnicity": result["ethnicity"] or "",
+            "PatientSize": result["patient_size"] or "",
+            "ControlSize": result["control_size"] or "",
+        })
+    return rows
+
 

@@ -1,9 +1,9 @@
 FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSize,ControlSize,CohortSize
-1,1023,rs1333049,p<0.001,,"We found a significant association of rs1333049:C>G with MI (χ(2)=22.3, p<0.001).",Pakistani,611,,611
-1,1023,rs1333049,p<0.001,,"We found a significant association of rs1333049:C>G with MI (χ(2)=22.3, p<0.001). The frequency of risk genotype CC was significantly different from the healthy controls (p<0.001, χ(2)=22.3).",Pakistani,611,,611
-1,1023,rs1333049,p<0.001,1.55,,Pakistani,611,,611
-1,1023,rs1333049,p<0.001,3.17,,Pakistani,611,,611
-1,1023,rs1333049,p<0.05,,"The pleiotropic role of rs1333049 was revealed further when CCgenotype hypercholesterolemic individuals on statins were found to have a significantly lower TC, LDL-C and Tg levels as compared to the CG and GG individuals (p<0.05).",Pakistani,611,,611
+1,1023,rs1333049,p<0.001,,"We found a significant association of rs1333049:C>G with MI (χ(2)=22.3, p<0.001).",northern Pakistani,611,,611
+1,1023,rs1333049,p<0.001,,"We found a significant association of rs1333049:C>G with MI (χ(2)=22.3, p<0.001). The frequency of risk genotype CC was significantly different from the healthy controls (p<0.001, χ(2)=22.3).",northern Pakistani,611,,611
+1,1023,rs1333049,p<0.001,1.55,,northern Pakistani,611,,611
+1,1023,rs1333049,p<0.001,3.17,,northern Pakistani,611,,611
+1,1023,rs1333049,p<0.05,,"The pleiotropic role of rs1333049 was revealed further when CCgenotype hypercholesterolemic individuals on statins were found to have a significantly lower TC, LDL-C and Tg levels as compared to the CG and GG individuals (p<0.05).",northern Pakistani,611,,611
 2,1034,rs1333049,,OR 1.32,,Italian,305,2710,3015
 2,1034,rs7521902,p(meta)=2.23x10(-9),,"The meta-analysis showed that rs7521902 was associated withendometriosis at a genome-wide significance (p(meta)=2.23x10(-9)) while for rs1250248, a genome-wide significant p(meta) value of 3.89x10(-9) was detected only in association with severe forms.",Italian,305,2710,3015
 2,1034,rs1250248,3.89x10(-9),,"The meta-analysis showed that rs7521902 was associated withendometriosis at a genome-wide significance (p(meta)=2.23x10(-9)) while for rs1250248, a genome-wide significant p(meta) value of 3.89x10(-9) was detected only in association with severe forms.",Italian,305,2710,3015
@@ -14,15 +14,15 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 3,1078,rs1799971,p=0.02,,"For OPRM1 rs1799971, only CPP patients carrying at least one copy of the G allele had higher pain intensity than A118A carriers (p=0.02).",,One hundred and two,,
 4,1089,rs62638690,p=0.02,,Results revealed an association between rs62638690 and cocaine and heroin addiction in European Americans (p=0.02; 95% C.I. 0.47 [0.24-0.92]).,European American,1377,,1377
 5,1004,rs1799971,p = 0.015,,"In our human study, the A118G singlenucleotide polymorphism rs1799971 was associated with respiratory syncytial virus disease severity (p = 0.015).",,465,930,1395
-6,1005,rs2519152,P=0.008,1.73,,,,500,500
-6,1005,rs1799971,P=0.006,1.71,,,,500,500
+6,1005,rs2519152,P=0.008,OR 1.73,,,,500,500
+6,1005,rs1799971,P=0.006,OR 1.71,,,,500,500
 7,1026,rs187238,p=0.02,OR=1.714,,,149,,149
 7,1026,rs187238,p=0.015,OR=2.040,,,149,,149
 8,1033,,,,,,,,
-9,1037,rs1800629,P = 0.001,OR = 1.32,,Caucasians,"7,427",,7427
-9,1037,rs1800629,P < 0.001,OR = 1.76,,Caucasians,"7,427",,7427
-9,1037,rs1800629,P < 0.001,OR = 1.62,,Caucasians,"7,427",,7427
-9,1037,rs1800629,P = 0.001,OR = 1.35,,Caucasians,"7,427",,7427
+9,1037,rs1800629,P = 0.001,OR = 1.32,,Caucasians,,,
+9,1037,rs1800629,P < 0.001,OR = 1.76,,Caucasians,,,
+9,1037,rs1800629,P < 0.001,OR = 1.62,,Caucasians,,,
+9,1037,rs1800629,P = 0.001,OR = 1.35,,Caucasians,,,
 10,1043,rs1801133,p = 0.03,,"Univariate analysis detected one significant single-nucleotide polymorphism (p = 0.03), rs1801133, within the methylenetetrahydrofolate reductase (MTHFR) gene associated with AR.",,585,,585
 11,1054,rs4680,P=0.03,OR=1.42,,Utrecht,306,1009,1315
 12,1063,rs1056836,P = 0.04,0.31,,non-Hispanic Caucasians,496,498,994
@@ -60,10 +60,13 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 16,1077,rs2254298,p=0.043,OR=3.2,,,one hundred,one hundred,
 16,1077,rs2228485,p=0.043,OR=3.2,,,one hundred,one hundred,
 16,1077,rs237911,p=0.043,OR=3.2,,,one hundred,one hundred,
-17,1083,rs2254298,p=0.03,,Significant association was detected at rs2254298 (p=0.03) but not rs53576.,Caucasian,57,,57
+17,1083,rs2254298,p=0.03,,Significant association was detected at rs2254298 (p=0.03) but not rs53576.,Caucasian,57 Caucasian autism trios,,
 18,1087,rs2383207,p = 0.041,,"Analysis of 4 SNPs revealed a significant difference in the genotype distribution for rs2383207, rs10757278, and rs1333049 between MetS patients and controls (p = 0.041, p = 0.005, p = 0.023, respectively) but not for rs10757274 (p = 0.211).",Turkish,291,247,538
 18,1087,rs10757278,p = 0.005,,"Analysis of 4 SNPs revealed a significant difference in the genotype distribution for rs2383207, rs10757278, and rs1333049 between MetS patients and controls (p = 0.041, p = 0.005, p = 0.023, respectively) but not for rs10757274 (p = 0.211).",Turkish,291,247,538
 18,1087,rs1333049,p = 0.023,,"Analysis of 4 SNPs revealed a significant difference in the genotype distribution for rs2383207, rs10757278, and rs1333049 between MetS patients and controls (p = 0.041, p = 0.005, p = 0.023, respectively) but not for rs10757274 (p = 0.211).",Turkish,291,247,538
+18,1087,rs2383207,p < 0.05,,"MetS and control allelic frequencies for rs2383207, rs10757278, and rs1333049 were statistically different (p < 0.05).",Turkish,291,247,538
+18,1087,rs10757278,p < 0.05,,"MetS and control allelic frequencies for rs2383207, rs10757278, and rs1333049 were statistically different (p < 0.05).",Turkish,291,247,538
+18,1087,rs1333049,p < 0.05,,"MetS and control allelic frequencies for rs2383207, rs10757278, and rs1333049 were statistically different (p < 0.05).",Turkish,291,247,538
 18,1087,rs2383207,p = 0.012,OR = 33.271,,Turkish,291,247,538
 19,1000,,,,,,,,
 22,1215,rs7903146,P<0.001,,"Over an average period of three years, participants with the risk-conferring TT genotype at rs7903146 were more likely to have progression from impaired glucose tolerance to diabetes than were CC homozygotes (hazard ratio, 1.55; 95 percent confidence interval, 1.20 to 2.01; P<0.001).",,3548,,3548
@@ -79,19 +82,19 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 23,1248,rs4804611,P=5.0 x 10(-8),,"Nine loci were statistically associated with incident CHD events in white participants: 9p21 (rs10757278; P=4.7 x 10(-41)), 16q23.1 (rs2549513; P=0.0004), 6p24.1 (rs499818; P=0.0002), 2q36.3 (rs2943634; P=6.7 x 10(-6)), MTHFD1L (rs6922269, P=5.1 x 10(-10)),APOE (rs429358; P=2.7x10(-18)), ZNF627 (rs4804611; P=5.0 x 10(-8)), CXCL12 (rs501120; P=1.4 x 10(-6)) and LPL (rs268; P=2.7 x 10(-17)).",white,26 617,,
 23,1248,rs501120,P=1.4 x 10(-6),,"Nine loci were statistically associated with incident CHD events in white participants: 9p21 (rs10757278; P=4.7 x 10(-41)), 16q23.1 (rs2549513; P=0.0004), 6p24.1 (rs499818; P=0.0002), 2q36.3 (rs2943634; P=6.7 x 10(-6)), MTHFD1L (rs6922269, P=5.1 x 10(-10)),APOE (rs429358; P=2.7x10(-18)), ZNF627 (rs4804611; P=5.0 x 10(-8)), CXCL12 (rs501120; P=1.4 x 10(-6)) and LPL (rs268; P=2.7 x 10(-17)).",white,26 617,,
 23,1248,rs268,P=2.7 x 10(-17),,"Nine loci were statistically associated with incident CHD events in white participants: 9p21 (rs10757278; P=4.7 x 10(-41)), 16q23.1 (rs2549513; P=0.0004), 6p24.1 (rs499818; P=0.0002), 2q36.3 (rs2943634; P=6.7 x 10(-6)), MTHFD1L (rs6922269, P=5.1 x 10(-10)),APOE (rs429358; P=2.7x10(-18)), ZNF627 (rs4804611; P=5.0 x 10(-8)), CXCL12 (rs501120; P=1.4 x 10(-6)) and LPL (rs268; P=2.7 x 10(-17)).",white,26 617,,
-27,1101,rs429358,p=7.52x10(-5),,"As expected, the most strongly associated SNP was the APOE ɛ4 rs429358 variant (HR=2.47 [1.58, 3.87], p=7.52x10(-5)), although variants within the more recently implicated SORL1 and RUNX1 genes were also strongly associated with DAD in DS (HR=0.54 [0.37, 0.80], p=0.002 and HR=1.61 [1.15, 2.26], p=0.006 respectively).",,187,,187
+27,1101,rs429358,p=7.52x10(-5),,"As expected, the most strongly associated SNP was the APOE ɔ4 rs429358 variant (HR=2.47 [1.58, 3.87], p=7.52x10(-5)), although variants within the more recently implicated SORL1 and RUNX1 genes were also strongly associated with DAD in DS (HR=0.54 [0.37, 0.80], p=0.002 and HR=1.61 [1.15, 2.26], p=0.006 respectively).",,187,,187
 28,1013,rs1799971,p = 0.022,,"Conflicting results were reported on the role of the mu-opioid receptor (OPRM1) polymorphism A118G (Asn40Asp, rs1799971) in the development of alcoholism. An association between the OPRM variant and AD was detected (p = 0.022), in recessive (AA vs. GA/GG) and co-dominant (AA vs. GA) models of inheritance.",,"1,845","1,863",3708
 28,1013,rs1799971,p = 0.047,,"Conflicting results were reported on the role of the mu-opioid receptor (OPRM1) polymorphism A118G (Asn40Asp, rs1799971) in the development of alcoholism. An association between the OPRM variant and the DSM-IV criterion ""efforts to cut down or could not"" (p = 0.047) was found, but this did not remain significant after the correction for multiple testing.",,"1,845","1,863",3708
 29,1135,rs429358,P approximately 10(-72),,"Across a total of 448 tested genetic markers, the strongest evidence of association was as anticipated for APOE (rs429358 at P approximately 10(-72)) followed by a previously reported association of ABCA1 (rs2230805 at P approximately 10(-8)).",Swedish,1567,2203,3770
 29,1135,rs2230805,P approximately 10(-8),,"Across a total of 448 tested genetic markers, the strongest evidence of association was as anticipated for APOE (rs429358 at P approximately 10(-72)) followed by a previously reported association of ABCA1 (rs2230805 at P approximately 10(-8)).",Swedish,1567,2203,3770
-29,1135,rs3183702,best P = 3.1 x 10(-6),,"In the present study, we report two additional markers near the SREBF1 locus on chromosome 17p that were also significant after multiple testing correction (best P = 3.1 x 10(-6) for marker rs3183702).",Swedish,1567,2203,3770
-30,1192,rs7901695,P = 0.008-0.01,OR 1.53-1.57,,Amish,,342,342
-30,1192,rs7903146,P = 0.008-0.01,OR 1.53-1.57,,Amish,,342,342
-30,1192,rs12255372,P = 0.04,,,Amish,,342,342
-30,1192,rs7901695,P = 0.003,,,Amish,,342,342
-30,1192,rs7903146,P = 0.005,,,Amish,,342,342
-30,1192,rs7901695,P = 0.04,,,Amish,,342,342
-30,1192,rs7903146,P = 0.007,,,Amish,,342,342
+29,1135,rs3183702,P = 3.1 x 10(-6),,"In the present study, we report two additional markers near the SREBF1 locus on chromosome 17p that were also significant after multiple testing correction (best P = 3.1 x 10(-6) for marker rs3183702).",Swedish,1567,2203,3770
+30,1192,rs7901695,P = 0.008-0.01,OR 1.53-1.57,,Amish,137,342,479
+30,1192,rs7903146,P = 0.008-0.01,OR 1.53-1.57,,Amish,137,342,479
+30,1192,rs12255372,P = 0.04,,,Amish,137,342,479
+30,1192,rs7901695,P = 0.003,,,Amish,137,342,479
+30,1192,rs7901695,P = 0.04,,,Amish,137,342,479
+30,1192,rs7903146,P = 0.005,,,Amish,137,342,479
+30,1192,rs7903146,P = 0.007,,,Amish,137,342,479
 31,1195,rs7903146,P = 6.0 x 10(-35),1.69,,French,"2,367","2,499",4866
 31,1195,rs12255372,P = 7.6 x 10(-28),1.60,,French,"2,367","2,499",4866
 31,1195,rs7903146,P = 2.1 x 10(-38),1.89,,French,"2,367","2,499",4866
@@ -119,8 +122,8 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 36,1210,rs6495309,P = 0.033,,"The rs6495309CC genotype contributed to more rapid decline of annual Forced expiratory volume in one second (FEV1) in both COPD cases and controls (P < 0.05), and it was associated with advanced stages of COPD (P = 0.033);",,1511,1677,3188
 38,1214,rs7903146,p=0.00003,1.36,,,678,1691,2369
 38,1214,rs12255372,p=0.0003,1.31,,,678,1691,2369
-38,1214,rs7903146,p=0.005,,"Moreover, the T allele at rs7903146 was inversely associated with log-transformed, HOMA-%B (beta=-0.07, p=0.005) as a measure of basal insulin secretion, and log-transformed fasting insulin (beta=-0.06, p=0.02).",,678,1691,2369
-38,1214,rs7903146,p=0.02,,"Moreover, the T allele at rs7903146 was inversely associated with log-transformed, HOMA-%B (beta=-0.07, p=0.005) as a measure of basal insulin secretion, and log-transformed fasting insulin (beta=-0.06, p=0.02).",,678,1691,2369
+38,1214,rs7903146,p=0.005,,,,678,1691,2369
+38,1214,rs7903146,p=0.02,,,,678,1691,2369
 39,1217,rs1898830,p = 0.008,,"Variant alleles of polymorphisms of TLR2 rs1898830, rs5743708, and rs3804100 demonstrated a consistent association with lung disease severity (p = 0.008, p = 0.006 and p = 0.029 respectively).",,CF patients,,
 39,1217,rs5743708,p = 0.006,,"Variant alleles of polymorphisms of TLR2 rs1898830, rs5743708, and rs3804100 demonstrated a consistent association with lung disease severity (p = 0.008, p = 0.006 and p = 0.029 respectively).",,CF patients,,
 39,1217,rs3804100,p = 0.029,,"Variant alleles of polymorphisms of TLR2 rs1898830, rs5743708, and rs3804100 demonstrated a consistent association with lung disease severity (p = 0.008, p = 0.006 and p = 0.029 respectively).",,CF patients,,
@@ -158,19 +161,18 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 62,1021,rs7412,p=10-20,,"Here, we demonstrate the functional independence of these two component sites, with rs7412 contributing to the majority of variance in serum LDL (p=10-20), whereas rs429358 alone influences variance in CSF amyloid-ß42 (Aß42) (p=10(-17)).",,,,
 62,1021,rs429358,p=10(-17),,"Here, we demonstrate the functional independence of these two component sites, with rs7412 contributing to the majority of variance in serum LDL (p=10-20), whereas rs429358 alone influences variance in CSF amyloid-ß42 (Aß42) (p=10(-17)).",,,,
 62,1021,rs429358,p=10(-67),,"This latter relationship is also reflected in the association of APOE with dementia, where rs429358 strongly influences disease (p=10(-67)), but rs7412 does not.",,,,
-63,1027,rs7412,P=1.0x10(-7),,"Of the 3 SNPs most significantly associated with MI, rs7412, which defines the Apo E2 isoform, was associated with both a lower Apo B/A1 ratio (P=1.0x10(-7)) and lower MI risk (P=0.0004).",European,8795,,8795
-63,1027,rs7412,P=0.0004,,"Of the 3 SNPs most significantly associated with MI, rs7412, which defines the Apo E2 isoform, was associated with both a lower Apo B/A1 ratio (P=1.0x10(-7)) and lower MI risk (P=0.0004).",European,8795,,8795
-63,1027,rs6511720,P<1.0x10(-5),,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).",European,8795,,8795
-63,1027,rs6511720,P=0.004,,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).",European,8795,,8795
-63,1027,rs1433099,P<1.0x10(-5),,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).",European,8795,,8795
-63,1027,rs1433099,P=0.003,,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).",European,8795,,8795
-64,1039,rs7903146,P < 0.001,1.44,,29,29,29,58
-64,1039,rs12255372,P = 0.002,1.46,,29,29,29,58
-65,1043,rs7901695,P=0.003,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",northern Sweden,872,857,1729
-65,1043,rs7901346,P=0.00002,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",northern Sweden,872,857,1729
-65,1043,rs12255372,P=0.000004,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",northern Sweden,872,857,1729
-65,1043,rs7901695,P=0.01,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",northern Sweden,872,857,1729
-65,1043,rs7901346,P=0.04,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",northern Sweden,872,857,1729
+63,1027,rs7412,P=1.0x10(-7),,"Of the 3 SNPs most significantly associated with MI, rs7412, which defines the Apo E2 isoform, was associated with both a lower Apo B/A1 ratio (P=1.0x10(-7)) and lower MI risk (P=0.0004).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+63,1027,rs7412,P=0.0004,,"Of the 3 SNPs most significantly associated with MI, rs7412, which defines the Apo E2 isoform, was associated with both a lower Apo B/A1 ratio (P=1.0x10(-7)) and lower MI risk (P=0.0004).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+63,1027,rs6511720,P<1.0x10(-5),,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+63,1027,rs6511720,P=0.004,,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+63,1027,rs1433099,P<1.0x10(-5),,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+63,1027,rs1433099,P=0.003,,"Two low-density lipoprotein receptor variants, 1 intronic (rs6511720) and 1 in the 3' untranslated region (rs1433099) were both associated with a lower Apo B/A1 ratio (P<1.0x10(-5)) and a lower risk of MI (P=0.004 and P=0.003, respectively).","European, South Asian, Arab, Iranian, and Nepalese",8795,,8795
+64,1039,rs7903146,P < 0.001,1.44,,,29,29,58
+65,1043,rs7901695,P=0.003,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",,872,857,1729
+65,1043,rs7901346,P=0.00002,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",,872,857,1729
+65,1043,rs12255372,P=0.000004,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",,872,857,1729
+65,1043,rs7901695,P=0.01,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",,872,857,1729
+65,1043,rs7901346,P=0.04,,"Here, we report replication of association between T2D and three SNPs in the case-control (rs7901695, P=0.003; rs7901346, P=0.00002; and. rs12255372, P=0.000004) and two SNPs in the family-based  (rs7901695, P=0.01 and rs7901346, P=0.04) samples from northern Sweden.",,872,857,1729
 66,1052,rs1051730,P = 5.22 x 10(-6),,"Pooled per-allele associations showed that current smokers with one or two copies of the rs1051730-rs16969968 risk allele had increased self-reported cigarette consumption (mean increase in unadjusted number of cigarettes per day per allele = 1.0 cigarette, 95% confidence interval [CI] = 0.57 to 1.43 cigarettes, P = 5.22 x 10(-6)) and cotinine levels (mean increase in unadjusted cotinine levels per allele = 138.72 nmol/L, 95% CI = 97.91 to 179.53 nmol/L, P = 2.71 x 10(-11)).",,12 364,2932,2932
 66,1052,rs16969968,P = 5.22 x 10(-6),,"Pooled per-allele associations showed that current smokers with one or two copies of the rs1051730-rs16969968 risk allele had increased self-reported cigarette consumption (mean increase in unadjusted number of cigarettes per day per allele = 1.0 cigarette, 95% confidence interval [CI] = 0.57 to 1.43 cigarettes, P = 5.22 x 10(-6)) and cotinine levels (mean increase in unadjusted cotinine levels per allele = 138.72 nmol/L, 95% CI = 97.91 to 179.53 nmol/L, P = 2.71 x 10(-11)).",,12 364,2932,2932
 66,1052,rs1051730,P = 2.71 x 10(-11),,"Pooled per-allele associations showed that current smokers with one or two copies of the rs1051730-rs16969968 risk allele had increased self-reported cigarette consumption (mean increase in unadjusted number of cigarettes per day per allele = 1.0 cigarette, 95% confidence interval [CI] = 0.57 to 1.43 cigarettes, P = 5.22 x 10(-6)) and cotinine levels (mean increase in unadjusted cotinine levels per allele = 138.72 nmol/L, 95% CI = 97.91 to 179.53 nmol/L, P = 2.71 x 10(-11)).",,12 364,2932,2932
@@ -198,13 +200,13 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 78,1080,rs12255372,p = 0.014,2.038,,Iranian,236,255,491
 78,1080,rs12255372,p = 0.026,1.52,,Iranian,236,255,491
 78,1080,rs12255372,p = 0.043,1.74,,Iranian,236,255,491
-79,1081,rs7903146,P = 0.003,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs7903146,P = 0.0004,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs7901695,P = 0.004,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs7901695,P = 0.0004,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs12255372,P = 0.012,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs12255372,P = 0.003,,"Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
-79,1081,rs7903146,P = 0.02,OR = 8.28,,Italian,154,171,325
+79,1081,rs7903146,P = 0.003,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs7901695,P = 0.004,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs12255372,P = 0.012,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs7903146,P = 0.0004,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs7901695,P = 0.0004,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs12255372,P = 0.003,,"Three TCF7L2 polymorphisms (rs7903146, rs7901695 andrs12255372) have been analyzed by allelic discrimination assays in a cohort of 154 Italian patients with T2DM and 171 healthy controls. Consistent with previous studies, all three SNPs showed a strong association with susceptibility to T2DM, both at genotypic (P = 0.003, P = 0.004 and P = 0.012) and at allelic level (P = 0.0004, P = 0.0004 and P = 0.003).",Italian,154,171,325
+79,1081,rs7903146,P = 0.02,OR = 8.28,We also found a strong correlation between the rs7903146 and the presence of cardiovascular autonomic neuropathy (P = 0.02 with a high OR = 8.28).,Italian,154,171,325
 80,1082,rs11196236,P = 1.1 x 10(-5),,"Compared with noncarriers (n = 10) and control (n = 10), M/I was decreased (P = 1.1 x 10(-5)) in heterozygous and homozygous PCOS carriers (n = 14) of rs11196236 G and this variant predicted M/I (partial r(2) = 0.34, P = 0.005) in a regression analysis.",European,31,18,49
 80,1082,rs11196236,P = 0.005,,"Compared with noncarriers (n = 10) and control (n = 10), M/I was decreased (P = 1.1 x 10(-5)) in heterozygous and homozygous PCOS carriers (n = 14) of rs11196236 G and this variant predicted M/I (partial r(2) = 0.34, P = 0.005) in a regression analysis.",European,31,18,49
 81,1083,rs12255372,p = 0.001,,Genotype of the TCF7L2 rs12255372 gene was associated with lower fasting plasma glucose (p = 0.001) and lower homeostasismodel assessment of insulin resistance (HOMA-R; p = 0.001) in nonobese children.,Mexican,186,194,380
@@ -215,10 +217,10 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 83,1088,rs1051730,P = 0.03,,"The rs1051730 variant was not significantly associated with smoking status or snus use (P > 0.05); the T allele was associated with lower BMI in the overall cohort (β = -0.10 kg/m(2), SE = 0.05; P = 0.03) and with smoking quantity in those in whom this was measured (n = 5,304) (β = 0.08, SE = 0.01; P < 0.0001).",,"16,426",,16426
 83,1088,rs1051730,P < 0.0001,,"The rs1051730 variant was not significantly associated with smoking status or snus use (P > 0.05); the T allele was associated with lower BMI in the overall cohort (β = -0.10 kg/m(2), SE = 0.05; P = 0.03) and with smoking quantity in those in whom this was measured (n = 5,304) (β = 0.08, SE = 0.01; P < 0.0001).",,"16,426",,16426
 84,1089,rs7903146,P = 0.033,,The allele (P = 0.033) frequency of rs7903146 (T) polymorphism was significantly higher in the cancerpatients than normal individuals.,Malaysian,387,252,639
-84,1089,rs7903146,,OR(adj) = 1.316,"However, women who were carriers of T allele (OR(adj) = 1.316; 95% CI, 1.022-1.695) or T allelegenotype (OR(adj) = 1.419; 95% CI, 1.027-1.960) showed significant increased risk of breast cancer.",Malaysian,387,252,639
-84,1089,rs7903146,,OR(adj) = 1.419,"However, women who were carriers of T allele (OR(adj) = 1.316; 95% CI, 1.022-1.695) or T allelegenotype (OR(adj) = 1.419; 95% CI, 1.027-1.960) showed significant increased risk of breast cancer.",Malaysian,387,252,639
+84,1089,rs7903146,,1.316,,Malaysian,387,252,639
+84,1089,rs7903146,,1.419,,Malaysian,387,252,639
 84,1089,rs7903146,P = 0.003,,The rs7903146(T) allele genotype was significantly associated with nodal involvement (P = 0.003) but rs12255372 (T) allele genotype was not associated with the clinico-pathologic characteristics.,Malaysian,387,252,639
-85,1093,rs7903146,p = 0.001,1.76,,,519,547,1066
+85,1093,rs7903146,p = 0.001,OR = 1.76,,,519,547,1066
 85,1093,rs12255372,p = 0.002,OR = 1.78,,,519,547,1066
 85,1093,rs4994,p = 0.001,OR = 0.62,,,519,547,1066
 85,1093,rs4994,p = 0.018,OR = 0.74,,,519,547,1066
@@ -226,8 +228,8 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 86,1102,rs2276288,P = 0.03,OR 1.35,,,205,245,450
 87,1104,rs1799732,P < 0.05,,"However, rs1799732 deletion allele carriers with neuropsychiatric symptoms had earlier onset of WD symptoms by almost 6 years compared with individuals without this allele (22.5 vs. 28.3 years; P < 0.05).",,97,,97
 87,1104,rs1799732,P < 0.01,,"This unfavorable effect of the rs1799732 polymorphism was even more pronounced among adenosine triphosphatase 7B gene (ATP7B) p.H1069Q homozygous patients, in whom carriership of the deletion allele was related to earlier initial neuropsychiatric manifestation by 14 years (18.4 vs. 32.2 years; P < 0.01).",,97,,97
-88,1108,rs7104980,p=0.3x10(-10),OR)=1.98,,Chinese Han,1020,,1020
-88,1108,rs7104908,p=0.3x10(-4),OR=0.67,,Chinese Han,1020,,1020
+88,1108,rs7104980,p=0.3x10(-10),1.98,"In the PRCP gene, single site analyses indicated that the rs7104980 G allele was a susceptible factor for EH (adjusted odds ratio (OR)=1.98, 95% confidence interval (CI) 1.62-2.43, p=0.3x10(-10)).",Chinese Han,1020,,1020
+88,1108,rs7104908,p=0.3x10(-4),OR=0.67,"The protective effect of Hap3 GAGCACTAACA was observed without carrying the susceptible rs7104908 G allele (OR=0.67, 95% CI 0.56-0.81, p=0.3x10(-4)) by haplotype analyses.",Chinese Han,1020,,1020
 89,1111,rs1800875,p = 0.029,,"The frequency of AA/AG genotypes of CMA rs1800875 and CC/CT genotype of CMA rs1800876 were significantly higher in patients with progressive disease course than in those with stable course (53.2 vs. 38.6%, p = 0.029; 89.6 vs. 78.3%, p = 0.031, respectively).",Korean,261,300,561
 89,1111,rs1800876,p = 0.031,,"The frequency of AA/AG genotypes of CMA rs1800875 and CC/CT genotype of CMA rs1800876 were significantly higher in patients with progressive disease course than in those with stable course (53.2 vs. 38.6%, p = 0.029; 89.6 vs. 78.3%, p = 0.031, respectively).",Korean,261,300,561
 89,1111,rs1800875,p = 0.001,,"In the Cox regression model with adjustment for clinical risk factors, CMA rs1800875 AA/AG genotypes remained an independent risk factor(hazard ratio 2.351; p = 0.001).",Korean,261,300,561
@@ -237,10 +239,10 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 90,1114,rs8034191,p = 0.016,OR = 2.42,,Europeans,"1,226",,1226
 90,1114,rs1051730,p = 0.004,OR = 5.0,,Europeans,"1,226",,1226
 90,1114,rs8034191,p = 0.010,OR = 4.06,,Europeans,"1,226",,1226
-91,1116,rs2606345,P = 0.0028,OR = 2.06,,,"160 males, 124 females","277 males, 187 females",
-91,1116,rs2606345,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",,"160 males, 124 females","277 males, 187 females",
-91,1116,rs1048943,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",,"160 males, 124 females","277 males, 187 females",
-91,1116,rs4646903,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",,"160 males, 124 females","277 males, 187 females",
+91,1116,rs2606345,P = 0.0028,OR = 2.06,,females,"160 males, 124 females","277 males, 187 females",
+91,1116,rs2606345,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",females,"160 males, 124 females","277 males, 187 females",
+91,1116,rs1048943,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",females,"160 males, 124 females","277 males, 187 females",
+91,1116,rs4646903,0.0011,,"The increased risk of brain tumors was evident for CYP1A1 rs2606345 (P = 0.0028; OR = 2.06; 95 % CI, 1.27-3.34) and minor haplotypes rs2606345-rs1048943-rs4646903 in females (global haplotypeassociation P value, 0.0011).",females,"160 males, 124 females","277 males, 187 females",
 92,1117,rs3754777,P = 0.02,,Only STK39 rs3754777 was significantly associated with higher DBP (P = 0.02) in the overweight subjects.,Chinese,619,"2,458",3077
 92,1117,rs17249754,P = 0.02,,"In the obese group, 3 SNPs and the GRS were significantly associated with higher SBP (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.003; CYP17A1 rs1004467: P = 0.04; GRS: P = 0.0002).",Chinese,619,"2,458",3077
 92,1117,rs1378942,P = 0.003,,"In the obese group, 3 SNPs and the GRS were significantly associated with higher SBP (ATP2B1 rs17249754: P = 0.02; CSK rs1378942: P = 0.003; CYP17A1 rs1004467: P = 0.04; GRS: P = 0.0002).",Chinese,619,"2,458",3077
@@ -268,15 +270,15 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 98,1143,rs429358,P = 5.5 x 10(-47),2.31,,African Americans,1968,3928,5896
 101,1152,rs7903146,p = 0.01,,"As expected, the T risk allele of rs7903146 was associated with higher fasting plasma glucose (p = 0.01).",,"2,512",,2512
 101,1152,rs7903146,p = 1 x 10(-7),,"As expected, the T risk allele of rs7903146 was associated with higher fasting plasma glucose (p = 0.01). T/T homozygotes had a 23.5% increase in the proinsulin/insulin ratio (p = 1 x 10(-7)) compared with C/C homozygotes.",,"2,512",,2512
-102,1158,rs7756992,p = 4.17 x 10(-9),OR 1.55,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs7754840,p = 4.17 x 10(-9),OR 1.55,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs10811661,p = 1.05 x 10(-7),OR 1.49,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs1111875,p = 0.003,OR 1.27,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs4402960,p = 0.03,OR 1.18,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs13266634,p = 0.005,OR 1.24,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-102,1158,rs7903146,p = 0.038,OR 1.58,"Compared with controls (men and women combined), GDM was associated with rs7756992 and rs7754840 (OR 1.55, 95% CI 1.34-1.79, p = 4.17 x 10(-9)) in CDKAL1; rs10811661 (OR 1.49, 95% CI 1.29-1.72, p = 1.05 x 10(-7)) in the CDKN2A-CDKN2B region; rs1111875 (OR 1.27, 95% CI 1.09-1.49, p = 0.003), rs5015480, and rs7923837 in HHEX; rs4402960 (OR 1.18, 95% CI 1.01-1.38, p = 0.03) in IGF2BP2; rs13266634 (OR 1.24, 95% CI 1.07-1.43, p = 0.005) in SLC30A8; and rs7903146 (OR 1.58, 95% CI 1.03-2.43, p = 0.038) in TCF7L2.",Korean,869,345 female and 287 male,869
-103,1160,rs7903146,p = 0.01,OR 1.29,,Spain,706,,706
-104,1161,rs12255372,P = 0.013,OR = 1.69,"Two polymorphisms rs7903146 and rs12255372 in the TCF7L2 gene were analyzed by direct sequencing in 478 well-characterized TCP patients and 661 healthy controls of Dravidian and Indo-European ethnicities. The minor allele frequency for rs7903146 was different between TCP and FCPD patients carrying the N34S SPINK1 variant but did not reach statistical significance (OR = 1.59, 95% CI = 0.93-2.70, P = 0.09), while, TCF7L2variant showed a statistically significant association between TCP and FCPD patients carrying the 26V allele (OR = 1.69, 95% CI = 1.11-2.56, P = 0.013).","Dravidian, Indo-European",478,661,1139
+102,1158,rs7756992,p = 4.17 x 10(-9),OR 1.55,,,,,
+102,1158,rs7754840,p = 4.17 x 10(-9),OR 1.55,,,,,
+102,1158,rs10811661,p = 1.05 x 10(-7),OR 1.49,,,,,
+102,1158,rs1111875,p = 0.003,OR 1.27,,,,,
+102,1158,rs4402960,p = 0.03,OR 1.18,,,,,
+102,1158,rs13266634,p = 0.005,OR 1.24,,,,,
+102,1158,rs7903146,p = 0.038,OR 1.58,,,,,
+103,1160,rs7903146,p = 0.01,OR 1.29,,,706,,706
+104,1161,,,,,,,,
 105,1163,,,,,,,,
 106,1167,rs7903146,p = 1.96 x 10(-3),1.31,,South Asian,831,437,1268
 107,1169,rs12255372,adjusted p=0.017,,Diabetes disease stage was marginally significantly associated with the frequency of the T variant at rs12255372 (p=0.057; adjusted p=0.017) but not at rs7903146 (p=0.5; adjusted p=0.2).,Emirati,368,,368
@@ -302,8 +304,8 @@ FileNumber,AbstractID,SNPID,Pvalue,ORvalue,EvidenceSentence,Ethnicity,PatientSiz
 113,1182,rs290487,P = 0.0063,1.36,,Han Chinese,"1,520",,1520
 113,1182,rs290487,P = 0.0085,1.51,,Han Chinese,"1,520",,1520
 113,1182,rs290487,global P = 0.012,,The haplotypes composed of rs290487 were also significantly associated with type 2 diabetes (global P = 0.012).,Han Chinese,"1,520",,1520
-114,1183,rs12255372,P = 0.005,1.95,,,"4,469",945,5414
-114,1183,rs12255372,P = 0.009,2.16,,,"4,469",945,5414
+114,1183,rs12255372,P = 0.005,1.95,,,"4,469",,4469
+114,1183,rs12255372,P = 0.009,2.16,,,"4,469",,4469
 115,1184,rs12255372,p = 0.017,1.78,,admixed,286,275,561
 116,1185,rs12255372,p = 0.021,,"In the DPS, the TT genotype of rs12255372 was significantly associated with an adjusted 2.85-fold risk (95% CI 1.17-6.95, p = 0.021) of incident diabetes in the control group, but not in the intervention group.",Finnish,507,,507
 116,1185,rs12255372,p = 0.005,3.40,,Finnish,507,,507
