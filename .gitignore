@@ -8,3 +8,4 @@ test.txt
 .env
 predictions/*
 !predictions/*.csv
+.snpangle_cache/
