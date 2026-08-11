@@ -2,17 +2,27 @@ import os
 import random
 import textwrap
 import time
-
+from typing import Literal
 import langextract as lx
 from dotenv import load_dotenv
 from nltk.tokenize import wordpunct_tokenize
-
 from eval_utils import compute_cohort_size
 
 load_dotenv()
 
 MODEL_ID = "gemini-3.5-flash"
-API_KEY = os.environ["GEMINI_API_KEY"]
+
+Tier = Literal["paid", "free"]
+API_KEYS: dict[Tier, str] = {
+    "paid": os.environ["GEMINI_API_KEY"],
+    "free": os.environ["GEMINI_API_KEY_FREE"],
+}
+
+
+def get_api_key(tier: Tier) -> str:
+    if tier not in API_KEYS:
+        raise ValueError(f"Unknown Gemini tier {tier!r}; expected one of {list(API_KEYS)}")
+    return API_KEYS[tier]
 
 
 PROMPT_FULL = textwrap.dedent("""\
@@ -605,9 +615,10 @@ TOTAL_ABSTRACTS = None
 _processed_count = 0
 
 
-def call_langextract(text, prompt=PROMPT_FULL, examples=EXAMPLES_FULL, max_retries=3):
+def call_langextract(text, tier: Tier, prompt=PROMPT_FULL, examples=EXAMPLES_FULL, max_retries=3):
     """Call lx.extract() with exponential-backoff retry. Returns None if every attempt fails."""
     global _processed_count
+    print(f"[langextract] Gemini model={MODEL_ID} tier={tier}")
     for attempt in range(max_retries):
         try:
             result = lx.extract(
@@ -615,7 +626,7 @@ def call_langextract(text, prompt=PROMPT_FULL, examples=EXAMPLES_FULL, max_retri
                 prompt_description=prompt,
                 examples=examples,
                 model_id=MODEL_ID,
-                api_key=API_KEY,
+                api_key=get_api_key(tier),
                 temperature=0.0,
                 max_char_buffer=4000,
             )
@@ -633,13 +644,8 @@ def call_langextract(text, prompt=PROMPT_FULL, examples=EXAMPLES_FULL, max_retri
     return None
 
 
-def extract_langextract(file_number, abstract_id, text):
-    """LangExtract (full prompt) extraction for one abstract.
-
-    Same (file_number, abstract_id, text) -> list[dict] contract as
-    extract_rulebased() in extraction_pipeline.ipynb, so it can be passed
-    directly to run_pipeline_on_abstracts(..., method_name="langextract").
-    """
+def extract_langextract(file_number, abstract_id, text, tier: Tier):
+    
     if not isinstance(text, str) or not text.strip():
         return []
 
@@ -648,7 +654,7 @@ def extract_langextract(file_number, abstract_id, text):
     if not any(t.startswith("rs") for t in tokens):
         return []
 
-    result = call_langextract(text)
+    result = call_langextract(text, tier=tier)
     if result is None:
         return []
 
