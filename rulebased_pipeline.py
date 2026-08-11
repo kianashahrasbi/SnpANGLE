@@ -13,6 +13,7 @@ import nltk
 from nltk.tokenize.punkt import PunktSentenceTokenizer
 tokenizer = PunktSentenceTokenizer()
 from word2number import w2n
+import retriever
 
 # ---------------------------------------------------------------------------
 # FIX 1: load a full trained spaCy pipeline instead of a blank one.
@@ -224,123 +225,32 @@ def getPubMedArticle(IDs):
     return AllRecords
 
 
-def extractInfo(PaperRecords):
-    
-    j=0
-    numberOfAbsWithSNP = 0
-    numberOfAbs = len(PaperRecords)
-    for record in PaperRecords:
-        # getabstract
-        try:  # check for abstract
-            abstract = record[0]['MedlineCitation']['Article']['Abstract']['AbstractText']
-        except KeyError:
-            continue
-        abstractText = ""
-        for k in abstract:
-            abstractText += (str(k))
-        
-            
-        
-        
-        sent = nltk.tokenize.wordpunct_tokenize(abstractText)
-        SNPstr = ([w for w in set(sent) if w.startswith('rs')] or [w for w in set(sent) if w.startswith('ss')])
-        if SNPstr:
-            numberOfAbsWithSNP+=1
-            # spaCy
-            abstractText = preprocess_for_rulebased(abstractText)
-            abstractTextt = nlp(abstractText)
-            #print(record[0]['MedlineCitation']['PMID'])
-            all_abs.append(abstractText)
-            
-            pValuesExtracted = getPvaluess(abstractText)
-            if(pValuesExtracted):
-                #print(pValuesExtracted)
-                population = getNationality(abstractTextt)
-                gSize = getcohortSizes(abstractTextt)
-            # gSize=getGroupSize(abstractText)
-                patientSize = gSize[0]
-                controlSize = gSize[1]
-                #print(patientSize, controlSize)
-                writeInfo(j, record, abstractText, population, patientSize, controlSize, SNPstr, pValuesExtracted)
-                j += 1
 
-    return numberOfAbs, numberOfAbsWithSNP
-
-
-def writeInfo(j,record,abstractText,population,patientSize,controlSize,SNPstr, pValuesExtracted):
-    curatedPapers.append([])
-    curatedPapers[j].append(str(record[0]['MedlineCitation']['PMID']))# ID
-    curatedPapers[j].append(str(record[0]['MedlineCitation']['Article']['ArticleTitle']))  # title
-    curatedPapers[j].append(record[0]['MedlineCitation']['Article']['ArticleDate']) # date
-    curatedPapers[j].append(str(abstractText))  # abstract
-    curatedPapers[j].append(population)  # population
-    curatedPapers[j].append(patientSize)  # Patient Group Size
-    curatedPapers[j].append(controlSize)  # Control Group Size
-    curatedPapers[j].append(str(SNPstr))  # SNP list found
-    curatedPapers[j].append(pValuesExtracted) #extracted P values
-    curatedPapers[j].append(0)  #extracted frequency
-
-    if curatedPapers[j][2]:
-        
-        x = curatedPapers[j][2][0].get('Day').zfill(2) + curatedPapers[j][2][0].get('Month').zfill(2) + curatedPapers[j][2][0].get('Year')
-        try:
-            curatedPapers[j][2] = datetime.datetime.strptime(x, "%d%b%Y").date()
-        except:
-            try:
-                curatedPapers[j][2] = datetime.datetime.strptime(x, "%d%m%Y").date()
-            except:
-                print(curatedPapers[j][2],"ERROR")
-
-    else:
-        curatedPapers[j][2] =''
-
-
-def extract_rulebased(file_number, abstract_id, text):
+def extract_rulebased(pmid, title, date, text):
 
     rb_text = preprocess_for_rulebased(text)
     doc = nlp(rb_text)
 
     pvalues_extracted = getPvaluess(rb_text)
     if not pvalues_extracted:
-        return []
+        return None
 
     ethnicity = getNationality(doc)
     patient_size, control_size = getcohortSizes(doc)
 
-    rows = []
+    associations = []
     for snp_id, pvalue, orvalue, sentence in pvalues_extracted:
-        rows.append({
-            "SNPID": snp_id, "Pvalue": pvalue, "ORvalue": orvalue,
-            "EvidenceSentence": sentence, "Ethnicity": ethnicity,
-            "PatientSize": patient_size, "ControlSize": control_size,
+        associations.append({
+            "snp": snp_id, "pvalue": pvalue, "or": orvalue, "sentence": sentence,
         })
-    return rows
 
+    return {
+        "pmid": pmid, "title": title, "date": date, "abstract": text,
+        "ethnicity": ethnicity, "patient_size": patient_size, "control_size": control_size,
+        "associations": associations,
+    }
 
-def curate(disease,year1,year2,nPub):
-    
-    curatedPapers.clear()
-    if '-' in disease:
-        disease=disease +" OR "+ disease.replace("-", "")
-    
-    ############## CHANGED #################
-    IDlist=getPubMedId(disease,year1,year2,nPub=None)
-    
-    PaperRecords=getPubMedArticle(IDlist)
-    
-    
-
-    nAbs,nSP=extractInfo(PaperRecords)
-    
-    print(nAbs, nSP)
-    
-    with open("abstracts_list.txt", "w", encoding="utf-8") as f:
-        for ab in all_abs:
-            f.write(ab.replace("\n", " ") + "\n\n")
-    return(curatedPapers,nAbs,nSP)
-
-
-
+ 
 
   
 
