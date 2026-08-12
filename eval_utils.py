@@ -399,7 +399,7 @@ def evaluate_abstract_fields(gt_abs_df, pred_abs_df):
         if pmid not in m.index:
             return None
         v = m.loc[pmid, col]
-        if pd.isna(v):
+        if pd.isna(v) or v == "":
             return None
         return v
 
