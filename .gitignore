@@ -9,3 +9,4 @@ test.txt
 predictions/*
 !predictions/*.csv
 .snpangle_cache/
+cache/
