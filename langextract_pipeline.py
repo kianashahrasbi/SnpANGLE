@@ -10,7 +10,7 @@ from eval_utils import compute_cohort_size
 
 load_dotenv()
 
-MODEL_ID = "gemini-3.5-flash"
+MODEL_ID = "gemini-3.7-flash"
 
 Tier = Literal["paid", "free"]
 API_KEYS: dict[Tier, str] = {
