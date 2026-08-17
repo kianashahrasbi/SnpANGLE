@@ -157,6 +157,29 @@ def equal_numeric(a, b):
         return False
 
 
+def approx_equal_p(a, b, max_ratio=2.0):
+    """Looser P-value comparison for ground truth curated independently of the text
+    being scored (e.g. GWAS Catalog values, which are frequently rounded to fewer
+    significant digits than a paper's own abstract, or sourced from a full-text table
+    rather than the abstract). Unlike equal_numeric(), a match only requires the two
+    values to be on the same order of magnitude (ratio <= max_ratio), not bit-identical.
+    Not a substitute for equal_numeric() when GT is transcribed verbatim from the same
+    text being scored (e.g. the SNPPhenA-based intrinsic eval) -- there, exact match is
+    the correct standard and this would only mask real errors."""
+    if a is None and b is None:
+        return True
+    if a is None or b is None:
+        return False
+    try:
+        a, b = float(a), float(b)
+    except (TypeError, ValueError):
+        return False
+    if a == 0 or b == 0:
+        return a == b
+    lo, hi = sorted((abs(a), abs(b)))
+    return hi / lo <= max_ratio
+
+
 def normalize_ethnicity(s):
     """Lowercase and collapse whitespace so free-text ethnicity strings compare consistently."""
     if not isinstance(s, str) or not s.strip():
@@ -190,11 +213,15 @@ def build_index(df):
     return index
 
 
-def match_associations(gt_list, pred_list):
+def match_associations(gt_list, pred_list, p_cmp=equal_numeric):
     """Match one abstract's GT associations against its predicted associations at two
     levels: strict (SNP + P + OR) and primary (SNP + P). Matching is greedy first-match —
     each predicted row can be consumed by at most one GT row per level, so duplicate
-    predictions don't inflate the match count."""
+    predictions don't inflate the match count.
+
+    `p_cmp` controls how P-values are compared (default: exact equality via
+    equal_numeric). Pass approx_equal_p to tolerate rounding when GT wasn't transcribed
+    verbatim from the text being scored."""
 
     # --- Strict match: SNP + P + OR ---
     used_pred_strict = set()
@@ -209,7 +236,7 @@ def match_associations(gt_list, pred_list):
             if j in used_pred_strict:
                 continue
             if (g_snp == p_snp and
-                equal_numeric(g_p, p_p) and
+                p_cmp(g_p, p_p) and
                 equal_numeric(g_or, p_or)):
                 used_pred_strict.add(j)
                 strict_matched.append((g_row, p_row))
@@ -226,7 +253,7 @@ def match_associations(gt_list, pred_list):
         for j, (p_snp, p_p, p_or, p_row) in enumerate(pred_list):
             if j in used_pred_primary:
                 continue
-            if g_snp == p_snp and equal_numeric(g_p, p_p):
+            if g_snp == p_snp and p_cmp(g_p, p_p):
                 used_pred_primary.add(j)
                 primary_matched.append((g_row, p_row))
                 break
@@ -242,9 +269,11 @@ def prf(n_match, n_gt, n_pred):
     return p, r, f1
 
 
-def evaluate(gt_df, pred_df):
+def evaluate(gt_df, pred_df, p_cmp=equal_numeric):
     """Run match_associations() per abstract and aggregate into macro (per-abstract mean)
-    and micro (global pooled counts) primary/strict precision/recall/F1."""
+    and micro (global pooled counts) primary/strict precision/recall/F1.
+
+    `p_cmp` is forwarded to match_associations() -- see its docstring."""
     gt_idx = build_index(gt_df)
     pred_idx = build_index(pred_df)
     all_pmids = sorted(set(gt_idx.keys()) | set(pred_idx.keys()))
@@ -259,7 +288,7 @@ def evaluate(gt_df, pred_df):
         pred_list = pred_idx.get(pmid, [])
 
         (primary_matched, strict_matched,
-            unmatched_gt, unmatched_pred) = match_associations(gt_list, pred_list)
+            unmatched_gt, unmatched_pred) = match_associations(gt_list, pred_list, p_cmp=p_cmp)
 
         n_gt = len(gt_list)
         n_pred = len(pred_list)
