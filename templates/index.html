@@ -7,7 +7,7 @@
   <title>SnpANGLE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <style>
     *,
@@ -20,14 +20,14 @@
 
     :root {
       --bg: #f7f8fa;
-      --surface: #ffffff;
-      --border: #d3ddf2;
+      --surface: #eef4fd;
+      --border: #8fb8f0;
       --border2: #a9bde3;
       --text: #1a1d23;
       --muted: #6b7280;
-      --accent: #1d4ed8;
+      --accent: #1874ce;
       --accent-lt: #eff4ff;
-      --accent-dk: #1338a8;
+      --accent-dk: #125a9e;
       --green: #059669;
       --green-lt: #ecfdf5;
       --amber: #b45309;
@@ -35,14 +35,16 @@
       --red: #dc2626;
       --red-lt: #fef2f2;
       --mono: 'JetBrains Mono', monospace;
-      --sans: 'Inter', system-ui, sans-serif;
-      --radius: 8px;
-      --radius-lg: 12px;
+      --sans: sans-serif;
+      --heading: 'Georgia', serif;
+      --heading-color: #1874ce;
+      --radius: 6px;
+      --radius-lg: 10px;
     }
 
     body {
       font-family: var(--sans);
-      background: linear-gradient(rgba(247, 248, 250, 0.55), rgba(247, 248, 250, 0.55)),
+      background: linear-gradient(rgba(247, 248, 250, 0.28), rgba(247, 248, 250, 0.28)),
         url("/dna.jpg");
       background-size: cover;
       background-position: center;
@@ -51,12 +53,21 @@
       min-height: 100vh;
       font-size: 15px;
       line-height: 1.6;
+      transition: background 0.2s;
+    }
+
+    body.results-visible {
+      background: linear-gradient(rgba(247, 248, 250, 0.75), rgba(247, 248, 250, 0.75)),
+        url("/dna.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
     /* ── Header ─────────────────────────────────────────── */
     header {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 3px solid var(--heading-color);
       padding: 0 2rem;
       display: flex;
       align-items: center;
@@ -64,13 +75,14 @@
       height: 60px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 300;
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 10px;
+      font-family: var(--heading);
       font-weight: 600;
       font-size: 19px;
       color: var(--text);
@@ -78,11 +90,103 @@
     }
 
     .logo img {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      object-fit: cover;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
+
+    .usage-wrap {
+      position: relative;
+    }
+
+    .btn-usage {
+      height: 34px;
+      padding: 0 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--heading-color);
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--sans);
+      cursor: pointer;
+      color: var(--heading-color);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-usage:hover {
+      background: var(--accent-lt);
+    }
+
+    .btn-usage.active {
+      background: var(--heading-color);
+      color: #fff;
+    }
+
+    .usage-panel {
+      display: none;
+      position: absolute;
+      top: 44px;
+      right: 0;
+      width: 320px;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 24px rgba(26, 29, 35, 0.14);
+      padding: 14px 16px;
+      z-index: 250;
+    }
+
+    .usage-panel-header {
+      font-family: var(--heading);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .usage-model-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .usage-model-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .usage-model-row .um {
+      font-family: var(--mono);
+      color: var(--text);
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .usage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .usage-dot.available { background: var(--green); }
+    .usage-dot.in_use { background: var(--heading-color); }
+    .usage-dot.exhausted { background: var(--red); }
+
+    .usage-status-label {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .usage-status-label.available { color: var(--green); }
+    .usage-status-label.in_use { color: var(--heading-color); }
+    .usage-status-label.exhausted { color: var(--red); }
 
     header nav a {
       font-size: 13px;
@@ -104,15 +208,18 @@
 
     /* ── Search card ─────────────────────────────────────── */
     .search-card {
-      background: var(--surface);
+      background: #fcfdff;
       border: 1px solid var(--border);
+      border-top: 5px solid var(--heading-color);
       border-radius: var(--radius-lg);
       padding: 2rem;
       margin-bottom: 2rem;
     }
 
     .search-card h1 {
-      font-size: 20px;
+      font-family: var(--heading);
+      color: var(--heading-color);
+      font-size: 21px;
       font-weight: 600;
       margin-bottom: 4px;
     }
@@ -156,7 +263,7 @@
     .disease-text-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 0 0 3px rgba(24, 116, 206, 0.1);
     }
 
     .disease-text-input.has-value {
@@ -182,32 +289,38 @@
 
     .mode-toggle {
       display: inline-flex;
+      gap: 6px;
+      background: var(--bg);
       border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      overflow: hidden;
+      border-radius: 999px;
+      padding: 4px;
       margin-bottom: 14px;
     }
 
     .mode-toggle button {
-      height: 34px;
-      padding: 0 16px;
+      height: 32px;
+      padding: 0 18px;
       border: none;
-      background: var(--surface);
+      border-radius: 999px;
+      background: transparent;
       font-size: 13px;
       font-weight: 500;
       font-family: var(--sans);
       color: var(--muted);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
     }
 
-    .mode-toggle button + button {
-      border-left: 1px solid var(--border2);
+    .mode-toggle button:hover {
+      background: var(--surface);
+      color: var(--text);
     }
 
     .mode-toggle button.active {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 2px 6px rgba(24, 116, 206, 0.35);
+      transform: translateY(-1px);
     }
 
 /* Filters row */
@@ -236,20 +349,28 @@
     .field select {
       height: 38px;
       border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      padding: 0 10px;
+      border-radius: 14px;
+      padding: 0 12px;
       font-size: 14px;
       font-family: var(--sans);
       background: var(--surface);
       color: var(--text);
       width: 120px;
+      box-shadow: 0 1px 2px rgba(26, 29, 35, 0.06);
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+
+    .field input:hover,
+    .field select:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(26, 29, 35, 0.1);
     }
 
     .field input:focus,
     .field select:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 0 0 3px rgba(24, 116, 206, 0.1);
     }
 
     .field select {
@@ -260,20 +381,27 @@
       width: 220px;
       height: 38px;
       border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      padding: 0 10px;
+      border-radius: 14px;
+      padding: 0 12px;
       font-size: 14px;
       font-family: var(--sans);
       background: var(--surface);
       color: var(--text);
       display: none;
       margin-top: 6px;
+      box-shadow: 0 1px 2px rgba(26, 29, 35, 0.06);
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+
+    #maxResultsCustom:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(26, 29, 35, 0.1);
     }
 
     #maxResultsCustom:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 0 0 3px rgba(24, 116, 206, 0.1);
     }
 
     .btn-search {
@@ -373,48 +501,37 @@
     /* ── Stats bar ───────────────────────────────────────── */
     #stats-bar {
       display: none;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 1.5rem;
-      flex-wrap: wrap;
     }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 20px;
-      flex: 1;
-      min-width: 140px;
-    }
-
-    .stat-card .stat-n {
-      font-size: 24px;
-      font-weight: 600;
+    .result-summary {
+      font-size: 14px;
       color: var(--text);
-      line-height: 1.2;
     }
 
-    .stat-card .stat-l {
-      font-size: 12px;
-      color: var(--muted);
+    .result-summary strong {
+      font-family: var(--mono);
+      font-weight: 600;
+      color: var(--heading-color);
     }
 
     .query-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 16px;
-      flex: 3;
-      min-width: 200px;
+      overflow: hidden;
     }
 
     .query-box .q-label {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--muted);
+      background: var(--heading-color);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 4px;
+      padding: 4px 16px;
     }
 
     .query-box .q-text {
@@ -422,8 +539,9 @@
       font-family: var(--mono);
       color: var(--text);
       word-break: break-all;
-      max-height: 60px;
+      max-height: 120px;
       overflow-y: auto;
+      padding: 14px 16px;
     }
 
     /* ── Results table ───────────────────────────────────── */
@@ -441,7 +559,9 @@
     }
 
     .results-header h2 {
-      font-size: 16px;
+      font-family: var(--heading);
+      color: var(--heading-color);
+      font-size: 17px;
       font-weight: 600;
     }
 
@@ -449,18 +569,19 @@
       height: 34px;
       padding: 0 16px;
       background: var(--surface);
-      border: 1px solid var(--border2);
+      border: 1.5px solid var(--heading-color);
       border-radius: var(--radius);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       font-family: var(--sans);
       cursor: pointer;
-      color: var(--text);
-      transition: background 0.15s;
+      color: var(--heading-color);
+      transition: background 0.15s, color 0.15s;
     }
 
     .btn-export:hover {
-      background: var(--bg);
+      background: var(--heading-color);
+      color: #fff;
     }
 
     .table-controls {
@@ -484,7 +605,7 @@
     .table-search:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 0 0 3px rgba(24, 116, 206, 0.1);
     }
 
     .evidence-toggle {
@@ -543,30 +664,24 @@
     thead th:nth-child(9) { width: 150px; }  /* Extract */
 
     thead th {
-      background: var(--bg);
+      background: var(--heading-color);
       padding: 10px 14px;
       text-align: left;
       font-weight: 500;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
+      color: #fff;
       white-space: nowrap;
     }
 
     tbody tr {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
       transition: background 0.1s;
     }
 
     tbody tr:nth-child(even) {
-      background: #fafbfd;
-    }
-
-    tbody tr:last-child {
-      border-bottom: none;
+      background: #dde9fa;
     }
 
     tbody tr:hover {
@@ -585,7 +700,7 @@
     }
 
     .td-pmid a {
-      color: var(--accent);
+      color: var(--heading-color);
       text-decoration: none;
     }
 
@@ -674,22 +789,6 @@
       min-width: 150px;
     }
 
-    .method-select {
-      height: 26px;
-      border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      padding: 0 6px;
-      font-size: 11px;
-      font-family: var(--sans);
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .method-select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
     .pagination {
       display: flex;
       align-items: center;
@@ -738,7 +837,7 @@
       display: none;
     }
 
-    /* "Extract via LangExtract" button, per row */
+    /* Extract button */
     .btn-extract {
       height: 28px;
       padding: 0 10px;
@@ -770,7 +869,7 @@
       position: fixed;
       top: 60px;
       right: 0;
-      width: 520px;
+      width: min(660px, 94vw);
       height: calc(100vh - 60px);
       background: var(--surface);
       border-left: 1px solid var(--border);
@@ -788,7 +887,8 @@
     }
 
     .panel-header h3 {
-      font-size: 15px;
+      font-family: var(--heading);
+      font-size: 16px;
       font-weight: 600;
     }
 
@@ -807,16 +907,68 @@
     }
 
     .extract-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      line-height: 1.45;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .extract-title.clickable {
+      cursor: pointer;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    .extract-title.clickable:hover {
+      opacity: 0.8;
+    }
+
+    .viz-back-link {
+      display: inline-block;
       font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      line-height: 1.4;
+      color: var(--accent);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .viz-back-link:hover {
+      text-decoration: underline;
+    }
+
+    .viz-frame-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .viz-frame-wrap iframe {
+      width: 100%;
+      height: 480px;
+      border: none;
+      display: block;
+      background: #fff;
     }
 
     .extract-status {
-      font-size: 13px;
-      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
       border-radius: var(--radius);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .extract-status-plain {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
       margin-bottom: 1rem;
     }
 
@@ -828,6 +980,51 @@
     .extract-status.loading {
       background: var(--accent-lt);
       color: var(--accent);
+    }
+
+    /* "Extraction is running" state in the side panel */
+    .extract-working {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--accent-lt);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 1rem;
+    }
+
+    .extract-working .spinner {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .extract-working-title {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .extract-working-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .extract-elapsed {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-dk);
+      margin-top: 8px;
+    }
+
+    .btn-extract.running {
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
     }
 
     .assoc-block {
@@ -903,153 +1100,6 @@
       font-size: 14px;
     }
 
-    /* ── Research statistics modal ────────────────────────── */
-    .btn-stats {
-      height: 34px;
-      padding: 0 16px;
-      background: var(--surface);
-      border: 1px solid var(--border2);
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 500;
-      font-family: var(--sans);
-      cursor: pointer;
-      color: var(--text);
-      transition: background 0.15s;
-    }
-
-    .btn-stats:hover {
-      background: var(--bg);
-    }
-
-    .btn-stats:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .stats-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 300;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-
-    .stats-modal {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 900px;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .stats-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--surface);
-    }
-
-    .stats-modal-header h3 {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .stats-modal-body {
-      padding: 1.5rem;
-    }
-
-    .stats-progress {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .stats-progress.error {
-      color: var(--red);
-    }
-
-    .stats-summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 1.5rem;
-    }
-
-    .stats-stat-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-    }
-
-    .stats-stat-card .n {
-      font-size: 21px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .stats-stat-card .l {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-top: 2px;
-    }
-
-    .stats-table-wrap {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: auto;
-      max-height: 360px;
-    }
-
-    .stats-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    .stats-table th {
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .stats-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .stats-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .stats-diff-pos { color: var(--green); font-weight: 600; }
-    .stats-diff-neg { color: var(--red); font-weight: 600; }
-    .stats-diff-zero { color: var(--muted); }
   </style>
 </head>
 
@@ -1057,9 +1107,16 @@
 
   <header>
     <a class="logo" href="/">
-      <img src="/dna.jpg" alt="">
+      <img src="/dna-logo.png" alt="">
       SnpANGLE
     </a>
+    <div class="usage-wrap">
+      <button class="btn-usage" id="usageBtn" onclick="toggleUsagePanel()">Usage</button>
+      <div class="usage-panel" id="usagePanel">
+        <div class="usage-panel-header">Gemini free-tier usage today</div>
+        <div id="usageContent">Loading…</div>
+      </div>
+    </div>
   </header>
 
   <div class="page">
@@ -1130,14 +1187,9 @@
     </div>
 
     <div id="stats-bar">
-      <div class="stat-card">
-        <div class="stat-n" id="statTotal">—</div>
-        <div class="stat-l">Total in PubMed</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-n" id="statFetched">—</div>
-        <div class="stat-l">Papers fetched</div>
-      </div>
+      <p class="result-summary">
+        Showing <strong id="statFetched">—</strong> of <strong id="statTotal">—</strong> results in PubMed.
+      </p>
       <div class="query-box">
         <div class="q-label">PubMed query</div>
         <div class="q-text" id="queryText"></div>
@@ -1149,7 +1201,6 @@
       <div class="results-header">
         <h2 id="resultsHeading">Results</h2>
         <div style="display:flex; gap:10px;">
-          <button class="btn-stats" id="statsBtn" onclick="runResearchStats()">Research Statistics</button>
           <button class="btn-export" onclick="exportCSV()">Export CSV</button>
         </div>
       </div>
@@ -1172,9 +1223,9 @@
           <option value="date">Sort: Most recent</option>
           <option value="citations">Sort: Most cited</option>
         </select>
-        <label class="evidence-toggle" id="evidenceToggleLabel" title="Only show papers whose abstract mentions a SNP (rsID) and a statistical result (p-value, OR, CI…) — a quick heuristic, not a guarantee extraction will find something.">
+        <label class="evidence-toggle" id="evidenceToggleLabel" title="Only show papers whose abstract names a SNP (rsID).">
           <input type="checkbox" id="evidenceFilter" onchange="onEvidenceToggleChange()">
-          SNP findings only
+          Mentions a SNP (rsID)
         </label>
       </div>
       <div class="table-wrap">
@@ -1202,17 +1253,16 @@
 
   <script>
     // ── State ─────────────────────────────────────────────────
-    let allRows = [];         // flattened: one row per SNP association
+    let allRows = [];         
     let filteredRows = [];
     let currentPage = 1;
     const PAGE_SIZE = 100;
     let currentMeta = {};
     let es = null;
-    let searchMode = 'disease';   // 'disease' | 'snp'
+    let searchMode = 'disease';   
     const SNP_ID_RE = /^rs\s*\d+$/i;
 
-    // Per-tab id, isolated via sessionStorage so two tabs of the same
-    // browser (which share cookies) don't share server-side search state.
+    // Per-tab id, isolated via sessionStorage so two tabs of the same browser don't share server-side search state.
     function getTabId() {
       let id = sessionStorage.getItem('snpangle_tab_id');
       if (!id) {
@@ -1290,6 +1340,9 @@
 
       if (es) { es.close(); es = null; }
       showError('');
+      allRows = [];
+      filteredRows = [];
+      currentPage = 1;
       document.getElementById('tableSearch').value = '';
       document.getElementById('tableSearchClear').style.display = 'none';
       document.getElementById('yearFilter').value = '';
@@ -1299,6 +1352,7 @@
       document.getElementById('evidenceToggleLabel').classList.remove('active');
       document.getElementById('results-section').style.display = 'none';
       document.getElementById('stats-bar').style.display = 'none';
+      document.body.classList.remove('results-visible');
       document.getElementById('progress-section').style.display = 'block';
       document.getElementById('searchBtn').disabled = true;
       setProgress(0, 'Connecting to PubMed…');
@@ -1316,14 +1370,15 @@
         const msg = JSON.parse(evt.data);
         if (msg.type === 'progress') {
           setProgress(msg.pct ?? null, msg.message);
+        } else if (msg.type === 'articles') {
+          for (const a of (msg.articles || [])) allRows.push(a);
+          setProgress(msg.pct ?? null, msg.message);
+          filterTable();
         } else if (msg.type === 'done') {
           es.close();
           stopTimer();
           document.getElementById('progress-section').style.display = 'none';
           document.getElementById('searchBtn').disabled = false;
-          allRows = msg.articles || [];
-          filteredRows = allRows;
-          currentPage = 1;
           showStats(msg.total, msg.fetched, msg.query);
           filterTable();
         } else if (msg.type === 'error') {
@@ -1426,6 +1481,7 @@
       const start = (currentPage - 1) * PAGE_SIZE;
       const page = filteredRows.slice(start, start + PAGE_SIZE);
       const tbody = document.getElementById('tableBody');
+      document.body.classList.add('results-visible');
 
       if (filteredRows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><p>No results found.</p></div></td></tr>`;
@@ -1454,11 +1510,7 @@
             ${hasMore ? `<span class="text-toggle" data-id="${absId}" data-full="${escJs(absFull)}" onclick="toggleText(this)">Show more</span>` : ''}
           </td>
           <td class="td-extract">
-            <select class="method-select" id="method-${esc(r.pmid)}">
-              <option value="rulebased">Rule-based</option>
-              <option value="langextract">LangExtract</option>
-            </select>
-            <button class="btn-extract" id="extract-btn-${esc(r.pmid)}" onclick="runExtract('${esc(r.pmid)}', '${escJs(r.title)}')">
+            <button class="btn-extract" id="extract-btn-${esc(r.pmid)}" data-pmid="${esc(r.pmid)}" data-title="${esc(r.title)}" onclick="runExtract(this)">
               Extract
             </button>
           </td>
@@ -1469,6 +1521,10 @@
         `${filteredRows.length.toLocaleString()} papers — ${currentMeta.disease_label || ''}`;
       document.getElementById('results-section').style.display = 'block';
       renderPagination();
+
+      if (typeof extractRunning !== 'undefined' && extractRunning) {
+        markExtractButtonRunning(extractRunningPmid);
+      }
     }
 
     function toggleText(btn) {
@@ -1528,228 +1584,308 @@
       filterTable();
     }
 
+    function csvCell(value) {
+      const s = (value === null || value === undefined) ? '' : String(value);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
     function exportCSV() {
-      const rows = filteredRows.map(r => ({
-        pmid: r.pmid, title: r.title, journal: r.journal, authors: r.authors,
-        date: r.date, citation_count: r.citation_count || 0,
-        keywords: (r.keywords || []).join('; '), abstract: r.abstract,
-      }));
-      fetch('/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          rows,
-          disease_label: currentMeta.disease_label || 'results',
-          year1: currentMeta.year1, year2: currentMeta.year2,
+      const columns = [
+        ['pmid', r => r.pmid],
+        ['title', r => r.title],
+        ['journal', r => r.journal],
+        ['authors', r => r.authors],
+        ['date', r => r.date],
+        ['citation_count', r => r.citation_count || 0],
+        ['keywords', r => (r.keywords || []).join('; ')],
+        ['abstract', r => r.abstract],
+      ];
+
+      const lines = [columns.map(c => csvCell(c[0])).join(',')];
+      for (const r of filteredRows) {
+        lines.push(columns.map(c => csvCell(c[1](r))).join(','));
+      }
+     
+      const csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+
+      const label = (currentMeta.disease_label || 'results').replace(/\s+/g, '_');
+      const filename = `snpangle_${label}_${currentMeta.year1 || ''}_${currentMeta.year2 || ''}.csv`;
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    let usagePanelOpen = false;
+
+    function toggleUsagePanel() {
+      usagePanelOpen = !usagePanelOpen;
+      document.getElementById('usagePanel').style.display = usagePanelOpen ? 'block' : 'none';
+      document.getElementById('usageBtn').classList.toggle('active', usagePanelOpen);
+      if (usagePanelOpen) loadUsage();
+    }
+
+    const USAGE_STATUS_LABEL = { available: 'Available', in_use: 'Recently used', exhausted: 'Exhausted' };
+
+    function loadUsage() {
+      document.getElementById('usageContent').textContent = 'Loading…';
+      fetch('/usage')
+        .then(r => r.json())
+        .then(data => {
+          const rows = (data.models || []).map(m => `
+            <div class="usage-model-row">
+              <span class="usage-dot ${m.status}"></span>
+              <span class="um">${esc(m.model)}</span>
+              <span class="usage-status-label ${m.status}">${USAGE_STATUS_LABEL[m.status] || m.status}</span>
+            </div>`).join('');
+          document.getElementById('usageContent').innerHTML = rows;
         })
-      })
-        .then(r => r.blob())
-        .then(blob => {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `snpangle_${(currentMeta.disease_label || 'results').replace(/ /g, '_')}_${currentMeta.year1}_${currentMeta.year2}.csv`;
-          a.click();
+        .catch(() => {
+          document.getElementById('usageContent').innerHTML =
+            '<div class="extract-status error">Could not load usage.</div>';
         });
     }
 
-    // ── Research statistics ──────────────────────────────────
-    function openStatsModal() {
-      document.getElementById('statsOverlay').style.display = 'flex';
-    }
-    function closeStatsModal() {
-      document.getElementById('statsOverlay').style.display = 'none';
-    }
-
-    function setStatsProgress(msg, isError) {
-      document.getElementById('statsModalBody').innerHTML = `
-        <div class="stats-progress${isError ? ' error' : ''}">
-          ${isError ? '' : '<div class="spinner"></div>'}
-          <span>${esc(msg)}</span>
-        </div>`;
-    }
-
-    function runResearchStats() {
-      if (!filteredRows.length) {
-        showError('No papers to analyze. Run a search first.');
-        return;
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('usageBtn').closest('.usage-wrap');
+      if (usagePanelOpen && !wrap.contains(e.target)) {
+        usagePanelOpen = false;
+        document.getElementById('usagePanel').style.display = 'none';
+        document.getElementById('usageBtn').classList.remove('active');
       }
-      const pmids = filteredRows.map(r => r.pmid);
-      const ok = confirm(
-        `Run rule-based + LangExtract (free tier) extraction on ${pmids.length} paper(s) currently shown?\n\n` +
-        `Already-cached papers return instantly; new ones call the free Gemini API and are rate-limited, ` +
-        `so this can take a while for large batches.`
-      );
-      if (!ok) return;
-
-      const btn = document.getElementById('statsBtn');
-      btn.disabled = true;
-      openStatsModal();
-      setStatsProgress(`Starting batch analysis of ${pmids.length} paper(s)…`);
-
-      fetch('/research_stats', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Tab-Id': getTabId() },
-        body: JSON.stringify({ pmids })
-      })
-        .then(resp => {
-          if (!resp.ok) {
-            return resp.json().then(d => { throw new Error(d.error || 'Request failed.'); });
-          }
-          const reader = resp.body.getReader();
-          const decoder = new TextDecoder();
-          let buffer = '';
-
-          function pump() {
-            return reader.read().then(({ done, value }) => {
-              if (done) return;
-              buffer += decoder.decode(value, { stream: true });
-              const parts = buffer.split('\n\n');
-              buffer = parts.pop();
-              parts.forEach(part => {
-                const line = part.replace(/^data: /, '').trim();
-                if (!line) return;
-                handleStatsMessage(JSON.parse(line));
-              });
-              return pump();
-            });
-          }
-          return pump();
-        })
-        .catch(err => {
-          setStatsProgress('Error: ' + err.message, true);
-        })
-        .finally(() => {
-          btn.disabled = false;
-        });
-    }
-
-    function handleStatsMessage(msg) {
-      if (msg.type === 'progress') {
-        setStatsProgress(msg.message);
-      } else if (msg.type === 'done') {
-        renderStatsResult(msg);
-      } else if (msg.type === 'error') {
-        setStatsProgress('Error: ' + msg.message, true);
-      }
-    }
-
-    function diffCell(rbCount, lxCount) {
-      const diff = lxCount - rbCount;
-      if (diff === 0) return '<span class="stats-diff-zero">0</span>';
-      const cls = diff > 0 ? 'stats-diff-pos' : 'stats-diff-neg';
-      return `<span class="${cls}">${diff > 0 ? '+' : ''}${diff}</span>`;
-    }
-
-    function renderStatsResult(data) {
-      const rb = data.rulebased, lx = data.langextract;
-      const n = data.papers_analyzed;
-
-      let html = `
-        <div class="stats-summary">
-          <div class="stats-stat-card"><div class="n">${n}</div><div class="l">Papers analyzed</div></div>
-          <div class="stats-stat-card"><div class="n">${rb.total_associations}</div><div class="l">Rule-based associations</div></div>
-          <div class="stats-stat-card"><div class="n">${lx.total_associations}</div><div class="l">LangExtract associations</div></div>
-          <div class="stats-stat-card"><div class="n">${rb.avg_per_paper}</div><div class="l">Rule-based avg / paper</div></div>
-          <div class="stats-stat-card"><div class="n">${lx.avg_per_paper}</div><div class="l">LangExtract avg / paper</div></div>
-          <div class="stats-stat-card"><div class="n">${rb.papers_with_associations} / ${n}</div><div class="l">Rule-based papers w/ findings</div></div>
-          <div class="stats-stat-card"><div class="n">${lx.papers_with_associations} / ${n}</div><div class="l">LangExtract papers w/ findings</div></div>
-        </div>`;
-
-      if (data.skipped && data.skipped.length) {
-        html += `<div class="extract-status error" style="margin-bottom:1rem;">
-          Skipped ${data.skipped.length} paper(s) with no abstract on file for this session.
-        </div>`;
-      }
-
-      const rows = [...data.per_paper].sort((a, b) =>
-        Math.abs(b.langextract_count - b.rulebased_count) - Math.abs(a.langextract_count - a.rulebased_count));
-
-      html += `
-        <div class="stats-table-wrap">
-          <table class="stats-table">
-            <thead>
-              <tr>
-                <th>PMID</th>
-                <th>Title</th>
-                <th>Rule-based</th>
-                <th>LangExtract</th>
-                <th>Diff</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map(r => `
-                <tr>
-                  <td><a href="https://www.ncbi.nlm.nih.gov/pubmed/${esc(r.pmid)}" target="_blank">${esc(r.pmid)}</a></td>
-                  <td>${esc(r.title)}</td>
-                  <td>${r.rulebased_count}</td>
-                  <td>${r.langextract_count}</td>
-                  <td>${diffCell(r.rulebased_count, r.langextract_count)}</td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>`;
-
-      document.getElementById('statsModalBody').innerHTML = html;
-    }
+    });
 
     // ── Extraction side panel ────────────────────────────────
-    const METHOD_LABELS = { rulebased: 'Rule-based', langextract: 'LangExtract' };
-
     function closePanel() {
       document.getElementById('extract-panel').style.display = 'none';
     }
 
-    function runExtract(pmid, title) {
-      const methodSel = document.getElementById('method-' + pmid);
-      const method = methodSel ? methodSel.value : 'rulebased';
-      const methodLabel = METHOD_LABELS[method] || method;
+    function runExtract(btn) {
+      const pmid = btn.dataset.pmid;
+      const title = btn.dataset.title;
 
-      const btn = document.getElementById('extract-btn-' + pmid);
-      if (btn) { btn.disabled = true; btn.textContent = '…'; }
-      if (methodSel) methodSel.disabled = true;
-      document.getElementById('extractPanelTitle').textContent = `${methodLabel} Extraction`;
+      // closing the panel never cancels the request
+      document.getElementById('extractPanelTitle').textContent = 'LangExtract Extraction';
       document.getElementById('extractTitle').textContent = title;
-      document.getElementById('extractContent').innerHTML =
-        `<div class="extract-status loading">Running ${methodLabel} extraction on this abstract… this may take a few seconds.</div>`;
       document.getElementById('extract-panel').style.display = 'block';
+
+      if (extractRunning && extractRunningPmid === pmid) {
+        showExtractWorking();
+        return;
+      }
+
+      const token = ++extractReqToken;
+      extractRunning = true;
+      extractRunningPmid = pmid;
+      extractStartTs = Date.now();
+      markExtractButtonRunning(pmid);
+      startExtractElapsed();
+
+      extractVizHtml = null;
+      extractHasViz = false;
+      extractVizKey = null;
+      panelView = 'table';
+      updateExtractTitleState();
+      showExtractWorking();
 
       fetch('/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Tab-Id': getTabId() },
-        body: JSON.stringify({ pmid, method })
+        body: JSON.stringify({ pmid })
       })
         .then(r => r.json().then(data => ({ ok: r.ok, data })))
         .then(({ ok, data }) => {
-          if (btn) { btn.disabled = false; btn.textContent = 'Extract'; }
-          if (methodSel) methodSel.disabled = false;
+          if (token !== extractReqToken) return;   
+          finishExtractRun();
           if (!ok) {
             document.getElementById('extractContent').innerHTML =
               `<div class="extract-status error">${esc(data.error || 'Extraction failed.')}</div>`;
             return;
           }
-          renderExtractResult(data, methodLabel);
+          renderExtractResult(data, 'LangExtract');
         })
         .catch(err => {
-          if (btn) { btn.disabled = false; btn.textContent = 'Extract'; }
-          if (methodSel) methodSel.disabled = false;
+          if (token !== extractReqToken) return;
+          finishExtractRun();
           document.getElementById('extractContent').innerHTML =
             '<div class="extract-status error">Network error: ' + err.message + '</div>';
         });
     }
 
+    // ── Extraction state ───────────────────────
+    let extractRunning = false;
+    let extractRunningPmid = null;
+    let extractReqToken = 0;
+    let extractStartTs = 0;
+    let _extractElapsedTimer = null;
+
+    function fmtElapsed(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return m > 0 ? `${m}m ${s}s` : `${s}s`;
+    }
+
+    function startExtractElapsed() {
+      if (_extractElapsedTimer) clearInterval(_extractElapsedTimer);
+      _extractElapsedTimer = setInterval(() => {
+        const el = document.getElementById('extractElapsed');
+        if (el) el.textContent = `${fmtElapsed(Math.floor((Date.now() - extractStartTs) / 1000))} elapsed`;
+      }, 1000);
+    }
+
+    function finishExtractRun() {
+      extractRunning = false;
+      extractRunningPmid = null;
+      if (_extractElapsedTimer) { clearInterval(_extractElapsedTimer); _extractElapsedTimer = null; }
+      resetExtractButtons();
+    }
+
+    function showExtractWorking() {
+      const elapsed = extractStartTs ? Math.floor((Date.now() - extractStartTs) / 1000) : 0;
+      document.getElementById('extractContent').innerHTML = `
+        <div class="extract-working">
+          <div class="spinner"></div>
+          <div>
+            <div class="extract-working-title">Extracting SNP associations…</div>
+            <div class="extract-working-hint">
+              The model is reading the whole abstract and pulling out information. This can take a few minutes on a
+              long abstract.
+            </div>
+            <div class="extract-elapsed" id="extractElapsed">${fmtElapsed(elapsed)} elapsed</div>
+          </div>
+        </div>`;
+    }
+
+    function markExtractButtonRunning(pmid) {
+      resetExtractButtons();
+      const b = document.getElementById('extract-btn-' + pmid);
+      if (b) {
+        b.classList.add('running');
+        b.textContent = 'Running…';
+        b.title = 'Extraction running — click to reopen the panel';
+      }
+    }
+
+    function resetExtractButtons() {
+      document.querySelectorAll('.btn-extract.running').forEach(b => {
+        b.classList.remove('running');
+        b.textContent = 'Extract';
+        b.removeAttribute('title');
+      });
+    }
+
+    let extractVizHtml = null;
+    let extractHasViz = false;
+    let extractVizKey = null;   
+    let panelView = 'table';
+
+    function updateExtractTitleState() {
+      const titleEl = document.getElementById('extractTitle');
+      if (extractHasViz) {
+        titleEl.classList.add('clickable');
+        titleEl.onclick = toggleExtractView;
+        titleEl.title = 'Click to view the highlighted LangExtract visualization';
+      } else {
+        titleEl.classList.remove('clickable');
+        titleEl.onclick = null;
+        titleEl.removeAttribute('title');
+      }
+    }
+
+    function toggleExtractView() {
+      if (!extractHasViz) return;
+      panelView = panelView === 'table' ? 'visualization' : 'table';
+      renderPanelView();
+    }
+
+    function renderPanelView() {
+      const contentEl = document.getElementById('extractContent');
+      if (panelView !== 'visualization') {
+        contentEl.innerHTML = _extractStatusHtml + _extractTableHtml;
+        return;
+      }
+      const backLink = '<div class="viz-back-link" onclick="toggleExtractView()">&larr; Back to table</div>';
+      if (extractVizHtml) {
+        contentEl.innerHTML = backLink +
+          '<div class="viz-frame-wrap"><iframe id="extractVizFrame" sandbox="allow-scripts"></iframe></div>';
+        document.getElementById('extractVizFrame').srcdoc = extractVizHtml;
+        return;
+      }
+      // First open of the visualization for the extraction
+      contentEl.innerHTML = backLink + '<div class="extract-status loading">Loading visualization…</div>';
+      const [pmid, model] = (extractVizKey || '|').split('|');
+      const keyAtRequest = extractVizKey;
+      fetch(`/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}`)
+        .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
+        .then(htmlText => {
+          if (extractVizKey !== keyAtRequest || panelView !== 'visualization') return;
+          extractVizHtml = htmlText;
+          renderPanelView();
+        })
+        .catch(() => {
+          if (extractVizKey !== keyAtRequest) return;
+          contentEl.innerHTML = backLink +
+            '<div class="extract-status error">Could not load the visualization.</div>';
+        });
+    }
+
+    let _extractStatusHtml = '';
+    let _extractTableHtml = '';
+
     function renderExtractResult(data, methodLabel) {
       const assoc = data.associations || [];
-      let html = data.cached
-        ? '<div class="extract-status loading" style="background:var(--green-lt);color:var(--green);">Served from cache.</div>'
-        : `<div class="extract-status loading" style="background:var(--green-lt);color:var(--green);">Extracted ${data.elapsed_seconds ? ` in ${data.elapsed_seconds}s` : ''}.</div>`;
+      extractVizHtml = null;
+      extractHasViz = !!data.has_visualization;
+      extractVizKey = `${data.pmid}|${data.model}`;
+      panelView = 'table';
+      updateExtractTitleState();
+
+      _extractStatusHtml = data.cached
+        ? '<div class="extract-status-plain" style="color:var(--green);">Served from cache.</div>'
+        : `<div class="extract-status-plain" style="color:var(--green);">Extracted ${data.elapsed_seconds ? ` in ${data.elapsed_seconds}s` : ''}.</div>`;
+
+      const snpRows = assoc.filter(a => a.SNPID);
+      const studyRow = assoc.find(a => !a.SNPID);
 
       if (assoc.length === 0) {
-        html += `<div class="extract-status">${methodLabel} found no significant SNP associations in this abstract.</div>`;
-        document.getElementById('extractContent').innerHTML = html;
+        _extractTableHtml = `<div class="extract-status">${methodLabel} found no SNP associations or study-level details in this abstract.</div>`;
+        renderPanelView();
         return;
       }
 
-      assoc.forEach((a, idx) => {
+      let html = '';
+      const objective = assoc[0] && assoc[0].StudyObjective;
+      if (objective) {
+        html += `<div class="assoc-block">
+          <table>
+            <tr><th colspan="2">Study objective</th></tr>
+            <tr><td colspan="2">${esc(objective)}</td></tr>
+          </table>
+        </div>`;
+      }
+
+      if (snpRows.length === 0) {
+        html += `<div class="extract-status-plain" style="color:var(--muted);">${methodLabel} found no SNP association in this abstract, study-level details only.</div>`;
+      }
+
+      if (studyRow && (studyRow.CohortSize || studyRow.PatientSize || studyRow.ControlSize || studyRow.Ethnicity)) {
+        html += `<div class="assoc-block">
+          <table>
+            <tr><th colspan="2">Study population</th></tr>
+            <tr><td class="f-label">Patient N</td><td>${esc(studyRow.PatientSize)}</td></tr>
+            <tr><td class="f-label">Control N</td><td>${esc(studyRow.ControlSize)}</td></tr>
+            <tr><td class="f-label">Cohort size</td><td>${esc(studyRow.CohortSize)}</td></tr>
+            <tr><td class="f-label">Ethnicity</td><td>${esc(studyRow.Ethnicity)}</td></tr>
+          </table>
+        </div>`;
+      }
+
+      snpRows.forEach((a, idx) => {
         html += `<div class="assoc-block">
           <table>
             <tr><th colspan="2">Association ${idx + 1}</th></tr>
@@ -1763,8 +1899,8 @@
           </table>
         </div>`;
       });
-
-      document.getElementById('extractContent').innerHTML = html;
+      _extractTableHtml = html;
+      renderPanelView();
     }
 
     // ── Utilities ─────────────────────────────────────────────
@@ -1804,9 +1940,6 @@
     }
   </script>
 
-  <!-- Extract side panel: slides in from the right, shows extraction
-       results (one Field/Value block per association) for one paper at a
-       time. Hidden by default; shown/populated by runExtract(). -->
   <div id="extract-panel">
     <div class="panel-header">
       <h3 id="extractPanelTitle">Extraction</h3>
@@ -1814,24 +1947,6 @@
     </div>
     <div class="extract-title" id="extractTitle"></div>
     <div id="extractContent"></div>
-  </div>
-
-  <!-- Research statistics modal: batch-runs both extraction methods over
-       the currently filtered/visible papers and compares association
-       counts. Populated by runResearchStats(). -->
-  <div class="stats-overlay" id="statsOverlay">
-    <div class="stats-modal">
-      <div class="stats-modal-header">
-        <h3>Research Statistics — Rule-based vs LangExtract</h3>
-        <button class="panel-close" onclick="closeStatsModal()">✕</button>
-      </div>
-      <div class="stats-modal-body" id="statsModalBody">
-        <div class="stats-progress" id="statsProgress">
-          <div class="spinner"></div>
-          <span id="statsProgressMsg">Starting…</span>
-        </div>
-      </div>
-    </div>
   </div>
 
 </body>
