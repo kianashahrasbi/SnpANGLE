@@ -1,0 +1,19 @@
+# Runtime dependencies for the SnpANGLE web app (app.py).
+# Research notebooks have their own, heavier, environment — not needed on the server.
+Flask==3.1.2
+Werkzeug==3.1.5
+python-dotenv==1.2.1
+requests==2.32.5
+biopython==1.86
+nltk==3.9.2
+diskcache==5.6.3
+langextract==1.5.0
+
+# IANA tz database, so cache.py can bucket the Gemini free-tier daily quota
+# by the Pacific date it actually resets on. Ships with the Python installer
+# on macOS/Windows but not on a slim Linux base image.
+tzdata==2025.2
+
+# Production WSGI server. Threaded workers so long Server-Sent-Events
+# streams (a big "All" search runs for minutes) don't block a whole worker.
+gunicorn==23.0.0

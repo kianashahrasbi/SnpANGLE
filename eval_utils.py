@@ -1,6 +1,5 @@
 import re
 from collections import defaultdict
-
 import numpy as np
 import pandas as pd
 
@@ -25,6 +24,14 @@ def extract_numeric_value(text):
     if m:
         return float(m.group(1)) * (10 ** int(m.group(2)))
 
+    # same, but without a caret/paren around the exponent, e.g. "9.10 x 10-8"
+    # -- the form left behind when a source's "10<sup>-8</sup>" gets stripped
+    # of its markup. Must come before the bare (mantissa-less) power-of-ten
+    # case below, or the mantissa here would be silently discarded.
+    m = re.search(r'([+-]?\d*\.?\d+)\s*x\s*10\s*-\s*(\d+)\b', text)
+    if m:
+        return float(m.group(1)) * (10 ** -int(m.group(2)))
+
     # already in Python/e-notation form, e.g. "1.5e-8"
     m = re.search(r'([+-]?\d*\.?\d+e[-+]?\d+)', text)
     if m:
@@ -46,7 +53,7 @@ def extract_numeric_value(text):
     if m:
         return (float(m.group(1)), float(m.group(2)))
 
-    # range written as "a - b" (dash-separated) -> (low, high) tuple;
+    # range written as "a - b" -> (low, high) tuple;
     # negative lookbehind avoids misreading the '-' in e-notation exponents (e.g. "1e-8")
     m = re.search(r'(?<!e)(?<!e-)(\d*\.?\d+)\s*-\s*(\d*\.?\d+)', text)
     if m:
@@ -290,6 +297,18 @@ def evaluate(gt_df, pred_df, p_cmp=equal_numeric):
         (primary_matched, strict_matched,
             unmatched_gt, unmatched_pred) = match_associations(gt_list, pred_list, p_cmp=p_cmp)
 
+        # Primary-level (SNP + P only) unmatched rows, derived from primary_matched rather
+        # than re-running match_associations -- needed for qualitative error analysis
+        # (build_failure_case_table), since strict-level unmatched_gt/unmatched_pred above
+        # also flags rows that only fail on OR, which isn't what "missed"/"extra" means at
+        # the paper's primary <SNP, P-value> granularity.
+        matched_gt_names_primary = {g.name for g, _ in primary_matched}
+        matched_pred_names_primary = {p.name for _, p in primary_matched}
+        unmatched_gt_primary = [g_row for (_, _, _, g_row) in gt_list
+                                 if g_row.name not in matched_gt_names_primary]
+        unmatched_pred_primary = [p_row for (_, _, _, p_row) in pred_list
+                                   if p_row.name not in matched_pred_names_primary]
+
         n_gt = len(gt_list)
         n_pred = len(pred_list)
         n_prim = len(primary_matched)
@@ -316,6 +335,8 @@ def evaluate(gt_df, pred_df, p_cmp=equal_numeric):
             "f1_strict": round(strict_f, 4),
             "unmatched_gt_details": unmatched_gt,
             "unmatched_pred_details": unmatched_pred,
+            "unmatched_gt_primary_details": unmatched_gt_primary,
+            "unmatched_pred_primary_details": unmatched_pred_primary,
         })
 
     results_df = pd.DataFrame(rows)
@@ -398,6 +419,102 @@ def evaluate_per_class(gt_df, pred_df):
         class_scores[cls] = {"precision": p, "recall": r, "f1": f1, "gt": c["gt"], "pred": c["pred"], "match": c["match"]}
 
     return class_scores
+
+
+_ALLELE_SUFFIX_RE = re.compile(r'^(rs\d+)[gcta]$')
+
+
+def _snp_base(snp):
+    """Strip a trailing single-nucleotide allele suffix (e.g. 'rs5770917c' -> 'rs5770917'),
+    mirroring the paper's own note that authors often append G/C/T/A to an rsID and its
+    documented failure case (Table 4: annotators matched 'rs5770917C' while the system
+    detected bare 'rs5770917'). Used only to flag likely allele-suffix mismatches in the
+    qualitative failure table, not for scoring."""
+    if not snp:
+        return snp
+    m = _ALLELE_SUFFIX_RE.match(snp)
+    return m.group(1) if m else snp
+
+
+def build_failure_case_table(gt_df, pred_df, method_name,
+                              gt_evidence_col="SentenceText", gt_abstract_col="AbstractText",
+                              pred_evidence_col="EvidenceSentence"):
+    """Qualitative per-association failure table at the primary <SNP, P-value> level --
+    the modern analogue of the original paper's Table 4 (failed extraction cases).
+
+    One row per false negative (a GT association the method missed) and one row per false
+    positive (an association the method reported that isn't in GT), each carrying the
+    evidence sentence so the case can be read and categorized by hand. Every FN is also
+    auto-tagged with a likely `reason`, using the same distinctions the paper itself drew:
+      - "duplicate GT row for an already-matched association" -- not a real extraction
+        error: SNPPhenA_mod has one row per *supporting sentence*, so the same <SNP,
+        P-value> association can appear several times per abstract, but a correct
+        extractor only needs to report it once. Primary-level matching is greedy
+        one-to-one, so once the single predicted row satisfies the first duplicate GT
+        row, every further duplicate is left "unmatched" even though the value was
+        genuinely and correctly extracted -- this tag catches that artifact so it isn't
+        miscounted as a coupling error.
+      - "P-value mismatch on same SNP"    -- the SNP was found in this abstract's
+        predictions but coupled to a genuinely different P-value (a coupling/
+        normalization error, e.g. Table 4's rs2254298/rs53576 mis-coupling case).
+      - "allele-suffixed SNP mismatch"    -- the SNP was found but missing/carrying a
+        trailing allele letter the GT form has/lacks (e.g. Table 4's rs5770917C case).
+      - "SNP not detected at all"         -- no trace of the SNP anywhere in this
+        abstract's predictions (covers both outright misses and cases where the authors
+        named the SNP a different way entirely, e.g. Table 4's S19W vs rs3135506 case --
+        that distinction still needs a human to read the evidence sentence).
+
+    `gt_df`/`pred_df` must already be in the same prepped form `evaluate()` expects
+    (renamed to PMID/SNP, with `pvalues`/`orvalues` added by clean_values()) -- pass
+    whatever you already hand to `evaluate()`.
+    """
+    results_df, _, _ = evaluate(gt_df, pred_df)
+    pred_idx = build_index(pred_df)
+
+    rows = []
+    for _, r in results_df.iterrows():
+        pmid = r["PMID"]
+        pred_snp_list = pred_idx.get(pmid, [])
+
+        for g_row in r["unmatched_gt_primary_details"]:
+            g_snp_raw = g_row.get("SNP")
+            g_snp = str(g_snp_raw).strip().lower() if pd.notna(g_snp_raw) else None
+            g_base = _snp_base(g_snp)
+
+            same_snp_preds = [p_p for p_snp, p_p, _, _ in pred_snp_list if p_snp == g_snp]
+            same_base_preds = [p_snp for p_snp, _, _, _ in pred_snp_list
+                                if p_snp and _snp_base(p_snp) == g_base and p_snp != g_snp]
+            g_p_value = g_row.get("pvalues")
+
+            if same_snp_preds and any(equal_numeric(g_p_value, p_p) for p_p in same_snp_preds):
+                reason = "duplicate GT row for an already-matched association"
+            elif same_snp_preds:
+                reason = "P-value mismatch on same SNP"
+            elif same_base_preds:
+                reason = "allele-suffixed SNP mismatch"
+            else:
+                reason = "SNP not detected at all"
+
+            rows.append({
+                "method": method_name, "PMID": pmid, "type": "FN (missed)",
+                "SNP": g_snp_raw, "GT_Pvalue": g_p_value,
+                "Pred_Pvalue_same_SNP": same_snp_preds or None,
+                "reason": reason,
+                "EvidenceSentence": g_row.get(gt_evidence_col),
+                "AbstractText": g_row.get(gt_abstract_col),
+            })
+
+        for p_row in r["unmatched_pred_primary_details"]:
+            rows.append({
+                "method": method_name, "PMID": pmid, "type": "FP (extra)",
+                "SNP": p_row.get("SNP"), "GT_Pvalue": None,
+                "Pred_Pvalue_same_SNP": p_row.get("pvalues"),
+                "reason": "predicted association not present in GT",
+                "EvidenceSentence": p_row.get(pred_evidence_col),
+                "AbstractText": None,
+            })
+
+    return pd.DataFrame(rows)
 
 
 def build_abstract_field_df(df, file_col, cohort_col, ethnicity_col):

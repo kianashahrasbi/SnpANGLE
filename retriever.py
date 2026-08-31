@@ -1,4 +1,5 @@
 import datetime
+import html
 import re
 import time
 from http.client import IncompleteRead
@@ -216,6 +217,30 @@ def _extract_keywords(citation):
     return keywords
 
 
+# PubMed's AbstractText carries inline formatting markup (<i> around gene
+# names, <sub>/<sup> in chemical names, <b>, <u>) plus HTML entities and odd
+# Unicode spaces. Left in place they get quoted verbatim into the model's
+# StudyObjective / EvidenceSentence and render as literal "<i>" tags in the
+# app's side panel. clean_abstract() is used ONLY by the live Flask app
+# (app.py) -- the experiment / paper pipeline reads its own frozen CSV corpus
+# and never calls this.
+_PUBMED_TAG_RE = re.compile(r'</?(?:b|i|u|em|strong|sub|sup|a|p|br)\b[^>]*>', re.IGNORECASE)
+_ODD_WS_RE = re.compile('[     ​]')  # nbsp / thin / hair / narrow-nbsp / zero-width
+
+
+def clean_abstract(text: str) -> str:
+    """Strip PubMed inline formatting tags, unescape HTML entities, and
+    normalize exotic whitespace. Deliberately targets only known formatting
+    tag names -- a generic <[^>]+> strip would eat real text like
+    'P<0.05, OR>1'."""
+    if not text:
+        return text
+    text = html.unescape(text)          # &lt;i&gt;, &#8776;, &amp; ...
+    text = _PUBMED_TAG_RE.sub("", text)
+    text = _ODD_WS_RE.sub(" ", text)
+    return re.sub(r"  +", " ", text).strip()
+
+
 def parse_article(record):
     """Pull {pmid, title, date, abstract, journal, authors, keywords} out of
     one raw PubMed record. Returns None for records with no abstract (same
@@ -226,7 +251,7 @@ def parse_article(record):
         return None
 
     article = record['MedlineCitation']['Article']
-    abstract_text = "".join(str(part) for part in abstract_parts)
+    abstract_text = clean_abstract("".join(str(part) for part in abstract_parts))
     pmid = str(record['MedlineCitation']['PMID'])
     title = str(article['ArticleTitle'])
     journal = str(article.get('Journal', {}).get('Title', ''))
