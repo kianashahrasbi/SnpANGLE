@@ -170,6 +170,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
         for assoc in parsed["associations"]:
             rows.append({
                 "SNPID": assoc["SNPID"],
+                "Phenotype": assoc["Phenotype"] or "",
                 "Pvalue": format_pvalue_display(assoc["Pvalue"]),
                 "ORvalue": assoc["OR"],
                 "EvidenceSentence": assoc["Sentence"],
@@ -187,6 +188,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
             pl = pl or {}
             rows.append({
                 "SNPID": None,
+                "Phenotype": "",
                 "Pvalue": "",
                 "ORvalue": "",
                 "EvidenceSentence": "",

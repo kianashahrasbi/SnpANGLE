@@ -19,7 +19,7 @@ def get_api_key(tier: str) -> str:
 
 
 LIVE_FIELDS = [
-    "StudyObjective", "SNPID", "Pvalue", "OR", "Sentence",
+    "StudyObjective", "SNPID", "Phenotype", "Pvalue", "OR", "Sentence",
     "PatientSize", "ControlSize", "Ethnicity",
 ]
 
@@ -37,6 +37,13 @@ PROMPT_LIVE = textwrap.dedent("""\
     phenotype, extract one entry per distinct SNP-result pair:
     - SNPID: the rsID exactly as written (starts with "rs"; no allele letter
       -- "rs4680 G allele" -> "rs4680").
+    - Phenotype: the disease or trait THIS SNP was tested against or found
+      associated with, quoted as written ("type 2 diabetes", "LDL cholesterol
+      levels", "coronary artery disease"). Use the specific phenotype for this
+      SNP-result pair, not an abstract-wide label. When one study tests several
+      SNPs against the same phenotype, repeat that phenotype on every one. When
+      a single SNP is tested against several phenotypes, emit one entry per
+      SNP-phenotype pair. Empty if no phenotype is stated for that SNP.
     - Pvalue: the p-value exactly as written, with any exponent
       ("P=1.16 x 10^-5"). Empty if none is reported for that SNP.
     - OR: the odds ratio exactly as written. Not a hazard ratio, relative
@@ -74,79 +81,97 @@ EX = lx.data.Extraction
 ExD = lx.data.ExampleData
 
 EXAMPLES_LIVE = [
-    # A: two SNPs, one shared cohort -> repeat cohort on both.
+    # A: two SNPs share one cohort but were tested against different
+    #    phenotypes -> repeat the cohort, give each its own Phenotype.
     ExD(
         text=(
-            "OBJECTIVE: To investigate whether variants in the TCF7L2 gene are "
-            "associated with type 2 diabetes risk in a Chinese Han population. "
-            "METHODS: We genotyped rs7903146 and rs12255372 in 480 patients "
-            "with type 2 diabetes and 520 healthy controls. RESULTS: The T "
-            "allele of rs7903146 was associated with increased risk (OR=1.42, "
-            "95% CI 1.18-1.71, P=3.2 x 10^-5). rs12255372 showed a weaker "
-            "association (P=0.04)."
+            "OBJECTIVE: To investigate whether TCF7L2 variants are associated "
+            "with type 2 diabetes risk and with fasting glucose levels in a "
+            "Chinese Han population. METHODS: We genotyped rs7903146 and "
+            "rs12255372 in 480 patients with type 2 diabetes and 520 healthy "
+            "controls. RESULTS: The T allele of rs7903146 was associated with "
+            "increased type 2 diabetes risk (OR=1.42, 95% CI 1.18-1.71, P=3.2 x "
+            "10^-5). rs12255372 was associated with higher fasting glucose "
+            "levels (P=0.04)."
         ),
         extractions=[
             EX(extraction_class="StudyObjective", extraction_text=(
-                "To investigate whether variants in the TCF7L2 gene are "
-                "associated with type 2 diabetes risk in a Chinese Han population."
+                "To investigate whether TCF7L2 variants are associated with "
+                "type 2 diabetes risk and with fasting glucose levels in a "
+                "Chinese Han population."
             )),
             EX(extraction_class="SNPID", extraction_text="rs7903146"),
+            EX(extraction_class="Phenotype", extraction_text="type 2 diabetes"),
             EX(extraction_class="Pvalue", extraction_text="P=3.2 x 10^-5"),
             EX(extraction_class="OR", extraction_text="OR=1.42"),
             EX(extraction_class="Sentence", extraction_text=(
-                "The T allele of rs7903146 was associated with increased risk "
-                "(OR=1.42, 95% CI 1.18-1.71, P=3.2 x 10^-5)."
+                "The T allele of rs7903146 was associated with increased type 2 "
+                "diabetes risk (OR=1.42, 95% CI 1.18-1.71, P=3.2 x 10^-5)."
             )),
             EX(extraction_class="PatientSize", extraction_text="480"),
             EX(extraction_class="ControlSize", extraction_text="520"),
             EX(extraction_class="Ethnicity", extraction_text="Chinese Han"),
 
             EX(extraction_class="SNPID", extraction_text="rs12255372"),
+            EX(extraction_class="Phenotype",
+               extraction_text="fasting glucose levels"),
             EX(extraction_class="Pvalue", extraction_text="P=0.04"),
             EX(extraction_class="Sentence", extraction_text=(
-                "rs12255372 showed a weaker association (P=0.04)."
+                "rs12255372 was associated with higher fasting glucose levels "
+                "(P=0.04)."
             )),
             EX(extraction_class="PatientSize", extraction_text="480"),
             EX(extraction_class="ControlSize", extraction_text="520"),
             EX(extraction_class="Ethnicity", extraction_text="Chinese Han"),
         ],
     ),
-    # B: three SNPs share one combined total -> PatientSize only, repeated.
+    # B: multi-trait analysis, one pooled total shared by every SNP ->
+    #    PatientSize repeated, but a different Phenotype per SNP.
     ExD(
         text=(
-            "We aimed to identify genetic markers of late-onset Alzheimer's "
-            "disease in 1,200 European individuals. Three variants - rs429358, "
-            "rs7412, and rs11136000 - were significantly associated with "
-            "disease status (P=0.008)."
+            "We aimed to identify genetic determinants of blood lipid traits in "
+            "1,200 European individuals. In this cohort, rs429358 was "
+            "associated with LDL cholesterol levels (P=0.008), rs7412 with "
+            "total cholesterol levels (P=2.0 x 10^-4), and rs11136000 with HDL "
+            "cholesterol levels (P=0.03)."
         ),
         extractions=[
             EX(extraction_class="StudyObjective", extraction_text=(
-                "We aimed to identify genetic markers of late-onset Alzheimer's "
-                "disease in 1,200 European individuals."
+                "We aimed to identify genetic determinants of blood lipid "
+                "traits in 1,200 European individuals."
             )),
             EX(extraction_class="SNPID", extraction_text="rs429358"),
+            EX(extraction_class="Phenotype",
+               extraction_text="LDL cholesterol levels"),
             EX(extraction_class="Pvalue", extraction_text="P=0.008"),
             EX(extraction_class="Sentence", extraction_text=(
-                "Three variants - rs429358, rs7412, and rs11136000 - were "
-                "significantly associated with disease status (P=0.008)."
+                "In this cohort, rs429358 was associated with LDL cholesterol "
+                "levels (P=0.008), rs7412 with total cholesterol levels (P=2.0 "
+                "x 10^-4), and rs11136000 with HDL cholesterol levels (P=0.03)."
             )),
             EX(extraction_class="PatientSize", extraction_text="1,200"),
             EX(extraction_class="Ethnicity", extraction_text="European"),
 
             EX(extraction_class="SNPID", extraction_text="rs7412"),
-            EX(extraction_class="Pvalue", extraction_text="P=0.008"),
+            EX(extraction_class="Phenotype",
+               extraction_text="total cholesterol levels"),
+            EX(extraction_class="Pvalue", extraction_text="P=2.0 x 10^-4"),
             EX(extraction_class="Sentence", extraction_text=(
-                "Three variants - rs429358, rs7412, and rs11136000 - were "
-                "significantly associated with disease status (P=0.008)."
+                "In this cohort, rs429358 was associated with LDL cholesterol "
+                "levels (P=0.008), rs7412 with total cholesterol levels (P=2.0 "
+                "x 10^-4), and rs11136000 with HDL cholesterol levels (P=0.03)."
             )),
             EX(extraction_class="PatientSize", extraction_text="1,200"),
             EX(extraction_class="Ethnicity", extraction_text="European"),
 
             EX(extraction_class="SNPID", extraction_text="rs11136000"),
-            EX(extraction_class="Pvalue", extraction_text="P=0.008"),
+            EX(extraction_class="Phenotype",
+               extraction_text="HDL cholesterol levels"),
+            EX(extraction_class="Pvalue", extraction_text="P=0.03"),
             EX(extraction_class="Sentence", extraction_text=(
-                "Three variants - rs429358, rs7412, and rs11136000 - were "
-                "significantly associated with disease status (P=0.008)."
+                "In this cohort, rs429358 was associated with LDL cholesterol "
+                "levels (P=0.008), rs7412 with total cholesterol levels (P=2.0 "
+                "x 10^-4), and rs11136000 with HDL cholesterol levels (P=0.03)."
             )),
             EX(extraction_class="PatientSize", extraction_text="1,200"),
             EX(extraction_class="Ethnicity", extraction_text="European"),
@@ -167,6 +192,7 @@ EXAMPLES_LIVE = [
                 "across populations."
             )),
             EX(extraction_class="SNPID", extraction_text="rs5555"),
+            EX(extraction_class="Phenotype", extraction_text="type 2 diabetes"),
             EX(extraction_class="Pvalue", extraction_text="P=0.0002"),
             EX(extraction_class="Sentence", extraction_text=(
                 "In a discovery cohort of 400 Japanese cases and 400 controls, "
@@ -177,6 +203,7 @@ EXAMPLES_LIVE = [
             EX(extraction_class="Ethnicity", extraction_text="Japanese"),
 
             EX(extraction_class="SNPID", extraction_text="rs5555"),
+            EX(extraction_class="Phenotype", extraction_text="type 2 diabetes"),
             EX(extraction_class="Pvalue", extraction_text="P=0.01"),
             EX(extraction_class="Sentence", extraction_text=(
                 "The association replicated in an independent cohort of 200 "
@@ -203,6 +230,8 @@ EXAMPLES_LIVE = [
                 "promoter variants influence rheumatoid arthritis susceptibility."
             )),
             EX(extraction_class="SNPID", extraction_text="rs1800795"),
+            EX(extraction_class="Phenotype",
+               extraction_text="rheumatoid arthritis"),
             EX(extraction_class="Pvalue", extraction_text="P=0.001"),
             EX(extraction_class="OR", extraction_text="OR=1.18"),
             EX(extraction_class="Sentence", extraction_text=(
@@ -214,6 +243,8 @@ EXAMPLES_LIVE = [
             EX(extraction_class="ControlSize", extraction_text="4,100"),
 
             EX(extraction_class="SNPID", extraction_text="rs1800629"),
+            EX(extraction_class="Phenotype",
+               extraction_text="rheumatoid arthritis"),
             EX(extraction_class="Sentence", extraction_text=(
                 "Across 3,400 cases and 4,100 controls, rs1800795 was "
                 "associated with rheumatoid arthritis (OR=1.18, 95% CI "
@@ -240,8 +271,9 @@ def build_associations(extractions: list) -> dict:
     orphan = {"PatientSize": None, "ControlSize": None, "Ethnicity": None}
 
     def blank():
-        return {"SNPID": None, "Pvalue": None, "OR": None, "Sentence": None,
-                "PatientSize": None, "ControlSize": None, "Ethnicity": None}
+        return {"SNPID": None, "Phenotype": None, "Pvalue": None, "OR": None,
+                "Sentence": None, "PatientSize": None, "ControlSize": None,
+                "Ethnicity": None}
 
     for item in extractions:
         cls, text = item["class"].upper(), item["text"]
@@ -250,6 +282,8 @@ def build_associations(extractions: list) -> dict:
                 associations.append(current)
             current = blank()
             current["SNPID"] = text
+        elif cls == "PHENOTYPE":
+            current["Phenotype"] = text
         elif cls == "PVALUE":
             current["Pvalue"] = text
         elif cls == "OR":
@@ -270,6 +304,7 @@ def build_associations(extractions: list) -> dict:
         associations.append(current)
 
     backfill_shared_cohort(associations)
+    backfill_shared_phenotype(associations)
     for a in associations:
         a["CohortSize"] = compute_cohort_size(a["PatientSize"], a["ControlSize"])
 
@@ -300,6 +335,19 @@ def backfill_shared_cohort(associations: list) -> None:
     for a in associations:
         if not any((a["PatientSize"], a["ControlSize"], a["Ethnicity"])):
             a["PatientSize"], a["ControlSize"], a["Ethnicity"] = ps, cs, eth
+
+
+def backfill_shared_phenotype(associations: list) -> None:
+    """Safety net for weak free-tier models that tag the phenotype on some
+    associations and leave others blank. Only acts when every populated
+    phenotype is identical -- i.e. a single-phenotype study."""
+    populated = {a["Phenotype"] for a in associations if a["Phenotype"]}
+    if len(populated) != 1:
+        return
+    pheno = next(iter(populated))
+    for a in associations:
+        if not a["Phenotype"]:
+            a["Phenotype"] = pheno
 
 
 

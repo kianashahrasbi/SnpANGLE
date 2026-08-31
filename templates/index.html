@@ -227,7 +227,7 @@
 
     .search-card .subtitle {
       font-size: 13px;
-      color: var(--muted);
+      color: #001f5b;
       margin-bottom: 1.5rem;
     }
 
@@ -341,7 +341,7 @@
     .field label {
       font-size: 12px;
       font-weight: 500;
-      color: var(--muted);
+      color: #001f5b;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -546,8 +546,14 @@
     }
 
     /* ── Results table ───────────────────────────────────── */
+    /* Break out of the 1200px .page column so all nine columns
+       (including Extract) fit without horizontal scrolling. */
     #results-section {
       display: none;
+      width: min(1560px, calc(100vw - 2rem));
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
     }
 
     .results-header {
@@ -596,7 +602,7 @@
       flex: 1;
       min-width: 200px;
       height: 34px;
-      border: 1px solid var(--border2);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 0 12px;
       font-size: 13px;
@@ -615,7 +621,7 @@
       gap: 7px;
       height: 34px;
       padding: 0 14px;
-      border: 1px solid var(--border2);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
       font-size: 13px;
@@ -639,7 +645,7 @@
 
     .table-wrap {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       overflow-x: auto;
@@ -870,7 +876,7 @@
       position: fixed;
       top: 60px;
       right: 0;
-      width: min(660px, 94vw);
+      width: min(760px, 96vw);
       height: calc(100vh - 60px);
       background: var(--surface);
       border-left: 1px solid var(--border);
@@ -917,32 +923,50 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .extract-title.clickable {
-      cursor: pointer;
+    .extract-title a {
       color: var(--accent);
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-underline-offset: 2px;
+      text-decoration: none;
     }
 
-    .extract-title.clickable:hover {
-      opacity: 0.8;
+    .extract-title a:hover {
+      text-decoration: underline;
     }
 
     .viz-back-link {
-      display: inline-block;
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--accent);
+      background: var(--accent-lt);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px 5px 11px;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
 
     .viz-back-link:hover {
-      text-decoration: underline;
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .viz-back-arrow {
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.15s;
+    }
+
+    .viz-back-link:hover .viz-back-arrow {
+      transform: translateX(-2px);
     }
 
     .viz-frame-wrap {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
@@ -989,7 +1013,8 @@
       gap: 14px;
       align-items: flex-start;
       background: var(--accent-lt);
-      border: 1px solid var(--border2);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 16px 18px;
       margin-bottom: 1rem;
@@ -999,27 +1024,38 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
+    }
+
+    .extract-working-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .extract-working-title {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       font-size: 14px;
+      letter-spacing: 0.01em;
     }
 
     .extract-working-hint {
       font-size: 12.5px;
       color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.5;
+      margin-top: 5px;
+      line-height: 1.55;
     }
 
     .extract-elapsed {
+      display: inline-block;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--accent-dk);
-      margin-top: 8px;
+      background: #fff;
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-top: 10px;
     }
 
     .btn-extract.running {
@@ -1029,7 +1065,7 @@
     }
 
     .assoc-block {
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       margin-bottom: 12px;
       overflow: hidden;
@@ -1039,19 +1075,22 @@
       table-layout: fixed;
     }
 
+    /* Section headers ("Association 1", "Study population", "Study objective")
+       all share the accent-on-tint treatment. */
     .assoc-block th {
       text-align: left;
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 10px;
-      text-transform: uppercase;
-      background: var(--bg);
+      padding: 7px 8px;
+      border-bottom: 1.5px solid var(--border);
+      color: var(--accent);
+      background: var(--accent-lt);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     .assoc-block td {
       padding: 6px 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
       font-size: 12px;
       word-wrap: break-word;
     }
@@ -1060,10 +1099,48 @@
       border-bottom: none;
     }
 
+    /* Row labels (SNP, Phenotype, Ethnicity, …) get the same accent-on-tint
+       styling as the section headers. */
     .assoc-block .f-label {
-      font-weight: 500;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-lt);
+      letter-spacing: 0.04em;
       width: 32%;
+    }
+
+    .assoc-block-objective td {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .viz-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--accent-lt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .viz-hint-link {
+      display: block;
+      margin-top: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .viz-hint-link:hover {
+      color: var(--accent-dk);
     }
 
     .info-banner {
@@ -1218,7 +1295,7 @@
           <button onclick="clearYearFilter()" id="yearFilterClear" style="display:none; position:absolute; right:6px; background:none; border:none;
                    font-size:13px; color:var(--muted); cursor:pointer; padding:2px 4px;">✕</button>
         </div>
-        <select id="sortMode" onchange="filterTable()" style="height:34px;border:1px solid var(--border2);border-radius:var(--radius);
+        <select id="sortMode" onchange="filterTable()" style="height:34px;border:1.5px solid var(--border);border-radius:var(--radius);
                          font-size:13px;font-family:var(--sans);padding:0 10px;
                          background:var(--surface);color:var(--text);">
           <option value="date">Sort: Most recent</option>
@@ -1673,7 +1750,8 @@
 
       // closing the panel never cancels the request
       document.getElementById('extractPanelTitle').textContent = 'LangExtract Extraction';
-      document.getElementById('extractTitle').textContent = title;
+      document.getElementById('extractTitle').innerHTML =
+        `<a href="https://www.ncbi.nlm.nih.gov/pubmed/${encodeURIComponent(pmid)}" target="_blank" rel="noopener">${esc(title)}</a>`;
       document.getElementById('extract-panel').style.display = 'block';
 
       if (extractRunning && extractRunningPmid === pmid) {
@@ -1751,7 +1829,7 @@
       document.getElementById('extractContent').innerHTML = `
         <div class="extract-working">
           <div class="spinner"></div>
-          <div>
+          <div class="extract-working-body">
             <div class="extract-working-title">Extracting SNP associations…</div>
             <div class="extract-working-hint">
               The model is reading the whole abstract and pulling out information. This can take a few minutes on a
@@ -1786,16 +1864,12 @@
     let panelView = 'table';
 
     function updateExtractTitleState() {
+      // The visualization is reached only through the .viz-hint link now;
+      // the panel title stays a plain, non-interactive heading.
       const titleEl = document.getElementById('extractTitle');
-      if (extractHasViz) {
-        titleEl.classList.add('clickable');
-        titleEl.onclick = toggleExtractView;
-        titleEl.title = 'Click to view the highlighted LangExtract visualization';
-      } else {
-        titleEl.classList.remove('clickable');
-        titleEl.onclick = null;
-        titleEl.removeAttribute('title');
-      }
+      titleEl.classList.remove('clickable');
+      titleEl.onclick = null;
+      titleEl.removeAttribute('title');
     }
 
     function toggleExtractView() {
@@ -1807,10 +1881,11 @@
     function renderPanelView() {
       const contentEl = document.getElementById('extractContent');
       if (panelView !== 'visualization') {
-        contentEl.innerHTML = _extractStatusHtml + _extractTableHtml;
+        contentEl.innerHTML = _extractStatusHtml + _extractVizHintHtml + _extractTableHtml;
         return;
       }
-      const backLink = '<div class="viz-back-link" onclick="toggleExtractView()">&larr; Back to table</div>';
+      const backLink = '<button type="button" class="viz-back-link" onclick="toggleExtractView()">'
+        + '<span class="viz-back-arrow" aria-hidden="true">&larr;</span> Back to table</button>';
       if (extractVizHtml) {
         contentEl.innerHTML = backLink +
           '<div class="viz-frame-wrap"><iframe id="extractVizFrame" sandbox="allow-scripts"></iframe></div>';
@@ -1836,6 +1911,7 @@
     }
 
     let _extractStatusHtml = '';
+    let _extractVizHintHtml = '';
     let _extractTableHtml = '';
 
     function renderExtractResult(data, methodLabel) {
@@ -1845,6 +1921,12 @@
       extractVizKey = `${data.pmid}|${data.model}`;
       panelView = 'table';
       updateExtractTitleState();
+
+      _extractVizHintHtml = extractHasViz
+        ? '<div class="viz-hint">For the highlighted visualization, click the link below.'
+          + '<button type="button" class="viz-hint-link" onclick="toggleExtractView()">Open the LangExtract visualization</button>'
+          + '</div>'
+        : '';
 
       _extractStatusHtml = data.cached
         ? '<div class="extract-status-plain" style="color:var(--green);">Served from cache.</div>'
@@ -1862,16 +1944,12 @@
       let html = '';
       const objective = assoc[0] && assoc[0].StudyObjective;
       if (objective) {
-        html += `<div class="assoc-block">
+        html += `<div class="assoc-block assoc-block-objective">
           <table>
             <tr><th colspan="2">Study objective</th></tr>
             <tr><td colspan="2">${esc(objective)}</td></tr>
           </table>
         </div>`;
-      }
-
-      if (snpRows.length === 0) {
-        html += `<div class="extract-status-plain" style="color:var(--muted);">${methodLabel} found no SNP association in this abstract, study-level details only.</div>`;
       }
 
       if (studyRow && (studyRow.CohortSize || studyRow.PatientSize || studyRow.ControlSize || studyRow.Ethnicity)) {
@@ -1891,6 +1969,7 @@
           <table>
             <tr><th colspan="2">Association ${idx + 1}</th></tr>
             <tr><td class="f-label">SNP</td><td>${esc(a.SNPID)}</td></tr>
+            <tr><td class="f-label">Phenotype</td><td>${esc(a.Phenotype)}</td></tr>
             <tr><td class="f-label">P-value</td><td>${esc(a.Pvalue)}</td></tr>
             <tr><td class="f-label">OR</td><td>${esc(a.ORvalue)}</td></tr>
             <tr><td class="f-label">Patient N</td><td>${esc(a.PatientSize)}</td></tr>
@@ -1900,6 +1979,11 @@
           </table>
         </div>`;
       });
+
+      if (snpRows.length === 0) {
+        html += `<div class="extract-status-plain" style="color:#1e3a8a;font-weight:500;">${methodLabel} found no SNP association in this abstract, study-level details only.</div>`;
+      }
+
       _extractTableHtml = html;
       renderPanelView();
     }
