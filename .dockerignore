@@ -1,0 +1,49 @@
+# --- VCS / editor / OS ---
+.git
+.gitignore
+.claude
+.idea
+.vscode
+**/.DS_Store
+
+# --- Python env / caches ---
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+*.egg-info
+.pytest_cache
+.ipynb_checkpoints
+
+# --- Secrets / local config (keep .env.example out of the image too) ---
+.env
+.env.*
+
+# --- Research notebooks (heavy, not needed at runtime) ---
+*.ipynb
+
+# --- Research/eval pipelines not imported by the web app ---
+eval_utils.py
+rulebased_pipeline.py
+langextract_pipeline.py
+langextract_local_pipeline.py
+
+# --- Datasets / corpora / artifacts ---
+annotated_data/
+annotated_data*.csv
+SNPPhenA_mod.zip
+predictions/
+
+# --- Runtime-generated disk cache (recreated in the container) ---
+cache/
+.snpangle_cache/
+
+# --- Logs / scratch ---
+*.log
+debug.log
+myfile.txt
+test.txt
+
+# --- Docker / plan meta ---
+Dockerfile
+.dockerignore

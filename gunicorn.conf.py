@@ -23,10 +23,20 @@ Memory is the main thing this config protects:
 * `timeout = 0` because a large "All" search is a single Server-Sent-Events
   response that streams for several minutes; the default 30 s would kill it
   mid-stream. Threads keep one slow stream from blocking the other workers.
+
+Env vars: SNPANGLE_HOST / SNPANGLE_PORT (SNPANGLE_PORT supersedes the legacy
+PORT), WEB_WORKERS, WEB_THREADS, LOG_LEVEL. Values in a project-root .env are
+honored (loaded below).
 """
 import os
 
-bind = f"0.0.0.0:{os.environ.get('PORT', '5001')}"
+from dotenv import load_dotenv
+
+load_dotenv()
+
+_host = os.environ.get("SNPANGLE_HOST", "0.0.0.0")
+_port = os.environ.get("SNPANGLE_PORT") or os.environ.get("PORT", "5001")
+bind = f"{_host}:{_port}"
 
 worker_class = "gthread"
 workers = int(os.environ.get("WEB_WORKERS", "1"))

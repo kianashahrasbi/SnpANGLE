@@ -9,4 +9,6 @@ from app import app
 
 if __name__ == "__main__":
     import os
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5001")))
+    host = os.environ.get("SNPANGLE_HOST", "0.0.0.0")
+    port = int(os.environ.get("SNPANGLE_PORT") or os.environ.get("PORT", "5001"))
+    app.run(host=host, port=port)

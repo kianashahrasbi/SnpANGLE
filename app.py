@@ -4,6 +4,7 @@ import re
 import time
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, Response, stream_with_context, jsonify, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 import langextract as lx
 import retriever
 import cache
@@ -12,6 +13,10 @@ from live_pipeline import (PROMPT_LIVE, EXAMPLES_LIVE, LIVE_FIELDS,
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv()
 app = Flask(__name__)
+
+# Behind nginx: honor X-Forwarded-{For,Proto,Host,Prefix} so url_for /
+# request.script_root reflect the public URL when served under a sub-path.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 # regex pre-filter for the result table: does the abstract name at least one rsID anywhere. 
 SNP_ID_RE = re.compile(r'\brs\d+\b', re.IGNORECASE)
@@ -384,6 +389,8 @@ def server_error(e):
 
 if __name__ == "__main__":
 
-    debug = os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true", "yes")
-    port = int(os.environ.get("PORT", "5001"))
-    app.run(debug=debug, threaded=True, port=port, use_reloader=False)
+    debug_raw = os.environ.get("SNPANGLE_DEBUG") or os.environ.get("FLASK_DEBUG", "")
+    debug = debug_raw.lower() in ("1", "true", "yes")
+    host = os.environ.get("SNPANGLE_HOST", "0.0.0.0")
+    port = int(os.environ.get("SNPANGLE_PORT") or os.environ.get("PORT", "5001"))
+    app.run(debug=debug, host=host, threaded=True, port=port, use_reloader=False)

@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SnpANGLE</title>
+  <script>window.APP_ROOT = "{{ request.script_root }}";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
@@ -45,7 +46,7 @@
     body {
       font-family: var(--sans);
       background: linear-gradient(rgba(247, 248, 250, 0.28), rgba(247, 248, 250, 0.28)),
-        url("/dna.jpg");
+        url("{{ url_for('dna_image') }}");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -58,7 +59,7 @@
 
     body.results-visible {
       background: linear-gradient(rgba(247, 248, 250, 0.75), rgba(247, 248, 250, 0.75)),
-        url("/dna.jpg");
+        url("{{ url_for('dna_image') }}");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -1106,8 +1107,8 @@
 <body>
 
   <header>
-    <a class="logo" href="/">
-      <img src="/dna-logo.png" alt="">
+    <a class="logo" href="{{ url_for('index') }}">
+      <img src="{{ url_for('dna_logo_image') }}" alt="">
       SnpANGLE
     </a>
     <div class="usage-wrap">
@@ -1363,7 +1364,7 @@
 
       currentMeta = { disease_label: disease, year1, year2 };
 
-      const url = `/search?mode=${searchMode}&q=${encodeURIComponent(disease)}&year1=${year1}&year2=${year2}&max_results=${maxRes}&tab_id=${encodeURIComponent(getTabId())}`;
+      const url = `${APP_ROOT}/search?mode=${searchMode}&q=${encodeURIComponent(disease)}&year1=${year1}&year2=${year2}&max_results=${maxRes}&tab_id=${encodeURIComponent(getTabId())}`;
       es = new EventSource(url);
 
       es.onmessage = function (evt) {
@@ -1635,7 +1636,7 @@
 
     function loadUsage() {
       document.getElementById('usageContent').textContent = 'Loading…';
-      fetch('/usage')
+      fetch(`${APP_ROOT}/usage`)
         .then(r => r.json())
         .then(data => {
           const rows = (data.models || []).map(m => `
@@ -1694,7 +1695,7 @@
       updateExtractTitleState();
       showExtractWorking();
 
-      fetch('/extract', {
+      fetch(`${APP_ROOT}/extract`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Tab-Id': getTabId() },
         body: JSON.stringify({ pmid })
@@ -1820,7 +1821,7 @@
       contentEl.innerHTML = backLink + '<div class="extract-status loading">Loading visualization…</div>';
       const [pmid, model] = (extractVizKey || '|').split('|');
       const keyAtRequest = extractVizKey;
-      fetch(`/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}`)
+      fetch(`${APP_ROOT}/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}`)
         .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
         .then(htmlText => {
           if (extractVizKey !== keyAtRequest || panelView !== 'visualization') return;
