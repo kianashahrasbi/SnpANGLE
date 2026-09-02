@@ -117,11 +117,13 @@ def build_snp_query(snp_id: str, year1: str, year2: str) -> str:
     )
 
 
-def _esearch_with_retry(term, retmax, retstart=0, max_retries=3):
+def _esearch_with_retry(term, retmax, retstart=0, sort="pub_date", max_retries=3):
     attempt = 1
     while True:
         try:
-            handle = Entrez.esearch(db="pubmed", term=term, RetMax=retmax, RetStart=retstart)
+            handle = Entrez.esearch(
+                db="pubmed", term=term, RetMax=retmax, RetStart=retstart, sort=sort
+            )
             return Entrez.read(handle)
         except HTTPError as err:
             if not (500 <= err.code <= 599) or attempt >= max_retries:
@@ -141,7 +143,8 @@ PUBMED_ESEARCH_HARD_LIMIT = 9999
 
 
 def get_pubmed_ids(query: str, max_results: int = 10000):
-    
+    """PMIDs for query, newest publication date first (sort="pub_date"), so a
+    caller that wants only the newest N can stop after the first N."""
     total = int(_esearch_with_retry(query, retmax=1)["Count"])
 
     want = min(total, max_results, PUBMED_ESEARCH_HARD_LIMIT)
@@ -197,6 +200,17 @@ def _format_authors(article):
     return ", ".join(names)
 
 
+def _extract_doi(record):
+   
+    for aid in record.get('PubmedData', {}).get('ArticleIdList', []) or []:
+        if getattr(aid, 'attributes', {}).get('IdType') == 'doi':
+            return str(aid).strip().lower()
+    for el in record['MedlineCitation']['Article'].get('ELocationID', []) or []:
+        if getattr(el, 'attributes', {}).get('IdType') == 'doi':
+            return str(el).strip().lower()
+    return ""
+
+
 def _extract_keywords(citation):
     keywords = []
     for group in citation.get('KeywordList') or []:
@@ -210,8 +224,7 @@ def _extract_keywords(citation):
 
 
 # PubMed's AbstractText carries inline formatting markup (<i> around gene
-# names, <sub>/<sup> in chemical names, <b>, <u>) plus HTML entities and odd
-# Unicode spaces.
+# names, <sub>/<sup> in chemical names, <b>, <u>) plus HTML entities and odd Unicode spaces.
 _PUBMED_TAG_RE = re.compile(r'</?(?:b|i|u|em|strong|sub|sup|a|p|br)\b[^>]*>', re.IGNORECASE)
 _ODD_WS_RE = re.compile('[     ​]')  # nbsp / thin / hair / narrow-nbsp / zero-width
 
@@ -225,6 +238,50 @@ def clean_abstract(text: str) -> str:
     text = _PUBMED_TAG_RE.sub("", text)
     text = _ODD_WS_RE.sub(" ", text)
     return re.sub(r"  +", " ", text).strip()
+
+
+_MONTH_NUM = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun",
+     "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
+
+
+def _ymd_to_iso(year, month, day) -> str:
+    y = str(year or "").strip()
+    if not y.isdigit():
+        return ""
+    mon = str(month or "").strip().lower()
+    if mon.isdigit():
+        m = max(1, min(12, int(mon)))
+    else:
+        m = _MONTH_NUM.get(mon[:3], 1)
+    dd = str(day or "").strip()
+    d = max(1, min(31, int(dd))) if dd.isdigit() else 1
+    try:
+        return datetime.date(int(y), m, d).isoformat()
+    except ValueError:
+        return f"{int(y):04d}-{m:02d}-01"
+
+
+def _parse_pub_date(article) -> str:
+    for d in article.get('ArticleDate') or []:
+        iso = _ymd_to_iso(d.get('Year'), d.get('Month'), d.get('Day'))
+        if iso:
+            return iso
+
+    pub = article.get('Journal', {}).get('JournalIssue', {}).get('PubDate', {})
+    iso = _ymd_to_iso(pub.get('Year'), pub.get('Month'), pub.get('Day'))
+    if iso:
+        return iso
+
+    medline = str(pub.get('MedlineDate', '')).strip()
+    year_match = re.search(r'\b(\d{4})\b', medline)
+    if year_match:
+        mon_match = re.search(
+            r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)', medline, re.IGNORECASE
+        )
+        return _ymd_to_iso(year_match.group(1),
+                           mon_match.group(1) if mon_match else None, None)
+    return ""
 
 
 def parse_article(record):
@@ -241,19 +298,11 @@ def parse_article(record):
     authors = _format_authors(article)
     keywords = _extract_keywords(record['MedlineCitation'])
 
-    date = ""
-    article_dates = article.get('ArticleDate')
-    if article_dates:
-        d = article_dates[0]
-        raw = d.get('Day', '').zfill(2) + d.get('Month', '').zfill(2) + d.get('Year', '')
-        for fmt in ("%d%b%Y", "%d%m%Y"):
-            try:
-                date = datetime.datetime.strptime(raw, fmt).date().isoformat()
-                break
-            except Exception:
-                continue
+    date = _parse_pub_date(article)
 
     return {
         "pmid": pmid, "title": title, "date": date, "abstract": abstract_text,
         "journal": journal, "authors": authors, "keywords": keywords,
+        "doi": _extract_doi(record), "source": "pubmed",
+        "url": f"https://www.ncbi.nlm.nih.gov/pubmed/{pmid}",
     }

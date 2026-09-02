@@ -9,6 +9,7 @@ from flask import Flask, render_template, request, Response, stream_with_context
 from werkzeug.middleware.proxy_fix import ProxyFix
 import langextract as lx
 import retriever
+import europe_pmc
 import cache
 from live_pipeline import (PROMPT_LIVE, EXAMPLES_LIVE, LIVE_FIELDS,
                            build_associations, get_api_key, normalize_p)
@@ -26,6 +27,14 @@ SNP_ID_RE = re.compile(r'\brs\d+\b', re.IGNORECASE)
 
 def has_snp_evidence(abstract: str) -> bool:
     return bool(abstract) and bool(SNP_ID_RE.search(abstract))
+
+
+_TITLE_NORM_RE = re.compile(r'[^a-z0-9]+')
+
+
+def _norm_title(title: str) -> str:
+    """Collapse a title to lowercase alphanumerics for cross-source matching."""
+    return _TITLE_NORM_RE.sub("", (title or "").lower())
 
 
 LANGEXTRACT_FIELDS = LIVE_FIELDS
@@ -256,7 +265,7 @@ def search():
     query_input = request.args.get("q", request.args.get("disease", "")).strip()
     year1 = request.args.get("year1", "2000").strip() or "2000"
     year2 = request.args.get("year2", "2026").strip() or "2026"
-    max_results = int(request.args.get("max_results", 10000))
+    max_results = int(request.args.get("max_results", 11999))
 
     if not query_input:
         def err():
@@ -275,18 +284,31 @@ def search():
                 retriever.build_snp_query(query_input, year1, year2) if mode == "snp"
                 else retriever.build_disease_query(query_input, year1, year2)
             )
-            yield sse({"type": "progress", "message": "Query built. Contacting PubMed…"})
+            epmc_query = (
+                europe_pmc.build_snp_query(query_input, year1, year2) if mode == "snp"
+                else europe_pmc.build_disease_query(query_input, year1, year2)
+            ) if europe_pmc.ENABLED else ""
 
-            id_list, total = retriever.get_pubmed_ids(query, max_results=max_results)
-            yield sse({"type": "progress", "message": f"Found {total} records. Fetching {len(id_list)}…"})
+            yield sse({"type": "progress", "message": (
+                "Query built. Searching PubMed & Europe PMC…"
+                if europe_pmc.ENABLED else "Query built. Searching PubMed…"
+            )})
 
-            if not id_list:
-                yield sse({"type": "done", "total": 0, "fetched": 0, "query": query})
-                return
+            # max_results is a combined budget across both sources. Each source is queried newest-first and capped at the full budget
+            # then the two streams are merged by date and the newest max_results are kept, the trim happens client-side once both have arrived.
+            budget = max_results
 
-            
-            batches = [id_list[i:i + 200] for i in range(0, len(id_list), 200)]
+            id_list, pubmed_total = retriever.get_pubmed_ids(query, max_results=budget)
+            yield sse({"type": "progress", "message": (
+                f"Retrieving {len(id_list)} papers from PubMed…"
+            )})
+
+            # PubMed titles / DOIs / PMIDs seen so far, so a preprint that has
+            # since been published (or that Europe PMC returns twice) is only counted once.
+            seen_pmids, seen_dois, seen_titles = set(), set(), set()
             fetched = 0
+
+            batches = [id_list[i:i + 200] for i in range(0, len(id_list), 200)]
             for idx, batch in enumerate(batches, 1):
                 already = cache.get_articles(batch)
                 to_fetch = [pid for pid in batch if pid not in already]
@@ -299,9 +321,18 @@ def search():
                 citation_counts = retriever.get_citation_counts([a["pmid"] for a in articles])
                 for a in articles:
                     a["citation_count"] = citation_counts.get(a["pmid"], 0)
-                    
+
                     a["abstract"] = retriever.clean_abstract(a["abstract"])
                     a["has_snp_evidence"] = has_snp_evidence(a["abstract"])
+                    # Backfill fields absent on articles cached before the multi-source change.
+                    a.setdefault("source", "pubmed")
+                    a.setdefault("doi", "")
+                    a.setdefault("url", f"https://www.ncbi.nlm.nih.gov/pubmed/{a['pmid']}")
+                    seen_pmids.add(str(a["pmid"]))
+                    if a.get("doi"):
+                        seen_dois.add(a["doi"])
+                    if a.get("title"):
+                        seen_titles.add(_norm_title(a["title"]))
 
                 fetched += len(articles)
                 pct = int(idx / len(batches) * 100)
@@ -310,12 +341,72 @@ def search():
                     "articles": articles,
                     "fetched": fetched,
                     "pct": pct,
-                    "message": f"Batch {idx}/{len(batches)} — {fetched} papers fetched ({pct}%)",
+                    "message": f"Batch {idx}/{len(batches)}, {fetched} papers fetched ({pct}%)",
                 })
-               
+
                 del already, to_fetch, raw, fresh, articles, citation_counts
 
-            yield sse({"type": "done", "total": total, "fetched": fetched, "query": query})
+            # Europe PMC preprint 
+            preprints = []
+            preprint_total = 0
+            if europe_pmc.ENABLED:
+                yield sse({"type": "progress", "message": "Searching Europe PMC preprints…"})
+                try:
+                    raw_ppr, preprint_total = europe_pmc.search(epmc_query, max_results=budget)
+                    print(
+                        f"[Europe PMC] {preprint_total} preprint match(es); "
+                        f"retrieved {len(raw_ppr)} (cap {europe_pmc.HARD_CAP})"
+                    )
+                except Exception as exc:
+                    raw_ppr = []
+                    print(f"[Europe PMC] search failed: {exc}")
+                    yield sse({"type": "progress", "message": (
+                        f"Europe PMC unavailable ({exc}); showing PubMed results only."
+                    )})
+
+                for p in raw_ppr:
+                    published = p.pop("published_pmids", [])
+                    norm_title = _norm_title(p["title"])
+                    if p["doi"] and p["doi"] in seen_dois:
+                        continue
+                    if norm_title and norm_title in seen_titles:
+                        continue
+                    if any(pid in seen_pmids for pid in published):
+                        continue
+                    if p["doi"]:
+                        seen_dois.add(p["doi"])
+                    if norm_title:
+                        seen_titles.add(norm_title)
+                    p["abstract"] = retriever.clean_abstract(p["abstract"])
+                    p["has_snp_evidence"] = has_snp_evidence(p["abstract"])
+                    preprints.append(p)
+
+                print(
+                    f"[Europe PMC] {len(preprints)} preprint(s) kept after "
+                    f"de-duplication against PubMed"
+                )
+                cache.save_articles(preprints)
+                if preprints:
+                    yield sse({
+                        "type": "articles",
+                        "articles": preprints,
+                        "fetched": fetched + len(preprints),
+                        "pct": 100,
+                        "message": (
+                            f"Found {len(preprints)} preprint(s) from Europe PMC."
+                        ),
+                    })
+
+            yield sse({
+                "type": "done",
+                "budget": budget,
+                "pubmed_total": pubmed_total,
+                "preprint_total": preprint_total,
+                "pubmed_fetched": fetched,
+                "preprint_fetched": len(preprints),
+                "query": query,
+                "epmc_query": epmc_query,
+            })
 
         except Exception as e:
             yield sse({"type": "error", "message": str(e)})
@@ -337,7 +428,7 @@ def extract_route():
     article = cache.get_articles([pmid]).get(pmid)
 
     if not article or not article.get("abstract"):
-        return jsonify(error=f"No abstract on file for PMID {pmid}. Run a search again."), 404
+        return jsonify(error=f"No abstract on file for {pmid}. Run a search again."), 404
 
 
     # Fast path: a previous run already cached an extraction for this abstract.

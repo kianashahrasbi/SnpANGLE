@@ -743,6 +743,21 @@
       text-decoration: underline;
     }
 
+    .source-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #fdf1e3;
+      color: #b5641b;
+      border: 1px solid #f0d3ad;
+    }
+
     .td-title {
       font-weight: 500;
       line-height: 1.4;
@@ -1271,10 +1286,10 @@
             <option value="100">100</option>
             <option value="500">500</option>
             <option value="1000">1 000</option>
-            <option value="10000" selected>All</option>
+            <option value="11999" selected>All</option>
             <option value="custom">Custom…</option>
           </select>
-          <input type="number" id="maxResultsCustom" placeholder="Enter number (max 10 000)" min="1" max="10000">
+          <input type="number" id="maxResultsCustom" placeholder="Enter number (max 11 999)" min="1" max="11999">
         </div>
         <button class="btn-search" id="searchBtn" onclick="runSearch()" disabled>
           Search PubMed
@@ -1287,7 +1302,7 @@
     <div id="progress-section">
       <div class="progress-header">
         <div class="spinner"></div>
-        <span class="progress-label" id="progressLabel">Connecting to PubMed…</span>
+        <span class="progress-label" id="progressLabel">Searching PubMed &amp; Europe PMC…</span>
         <span class="progress-timer" id="progressTimer">0s</span>
       </div>
       <div class="progress-track">
@@ -1297,12 +1312,14 @@
     </div>
 
     <div id="stats-bar">
-      <p class="result-summary">
-        Showing <strong id="statFetched">—</strong> of <strong id="statTotal">—</strong> results in PubMed.
-      </p>
+      <p class="result-summary" id="resultSummary">—</p>
       <div class="query-box">
         <div class="q-label">PubMed query</div>
         <div class="q-text" id="queryText"></div>
+      </div>
+      <div class="query-box" id="epmcQueryBox" style="display:none;">
+        <div class="q-label">Europe PMC query (preprints)</div>
+        <div class="q-text" id="epmcQueryText"></div>
       </div>
     </div>
 
@@ -1342,7 +1359,7 @@
         <table id="resultsTable">
           <thead>
             <tr>
-              <th>PMID</th>
+              <th>ID</th>
               <th>Title</th>
               <th>Journal</th>
               <th>Authors</th>
@@ -1363,8 +1380,10 @@
 
   <script>
     // ── State ─────────────────────────────────────────────────
-    let allRows = [];         
+    let allRows = [];
     let filteredRows = [];
+    // pmids that survive the combined max_results trim across PubMed + Europe PMC; null means nothing was trimmed (keep everything).
+    let budgetKeptIds = null;
     let currentPage = 1;
     const PAGE_SIZE = 100;
     let currentMeta = {};
@@ -1402,7 +1421,7 @@
           showError('Please enter a valid number for Max results.');
           return null;
         }
-        return Math.min(v, 10000);
+        return Math.min(v, 11999);
       }
       return sel.value;
     }
@@ -1452,6 +1471,7 @@
       showError('');
       allRows = [];
       filteredRows = [];
+      budgetKeptIds = null;
       currentPage = 1;
       document.getElementById('tableSearch').value = '';
       document.getElementById('tableSearchClear').style.display = 'none';
@@ -1465,7 +1485,7 @@
       document.body.classList.remove('results-visible');
       document.getElementById('progress-section').style.display = 'block';
       document.getElementById('searchBtn').disabled = true;
-      setProgress(0, 'Connecting to PubMed…');
+      setProgress(0, 'Searching PubMed & Europe PMC…');
       startTimer();
 
       let year1 = document.getElementById('year1').value || '2000';
@@ -1489,7 +1509,8 @@
           stopTimer();
           document.getElementById('progress-section').style.display = 'none';
           document.getElementById('searchBtn').disabled = false;
-          showStats(msg.total, msg.fetched, msg.query);
+          applyBudgetCut(msg.budget);
+          showStats(msg);
           filterTable();
         } else if (msg.type === 'error') {
           es.close();
@@ -1523,10 +1544,52 @@
       else { box.style.display = 'none'; }
     }
 
-    function showStats(total, fetched, query) {
-      document.getElementById('statTotal').textContent = total.toLocaleString();
-      document.getElementById('statFetched').textContent = fetched.toLocaleString();
-      document.getElementById('queryText').textContent = query;
+    // Trim the merged PubMed + Europe PMC set to the budget papers by date.
+    function applyBudgetCut(budget) {
+      if (!budget || allRows.length <= budget) { budgetKeptIds = null; return; }
+      const byDate = [...allRows].sort((a, b) => {
+        const da = a.date || '', db = b.date || '';
+        return db > da ? 1 : (db < da ? -1 : 0);
+      });
+      budgetKeptIds = new Set(byDate.slice(0, budget).map(r => r.pmid));
+    }
+
+    function showStats(msg) {
+      const pubmedTotal = msg.pubmed_total || 0;       // PubMed records matching the query
+      const preprintTotal = msg.preprint_total || 0;   // Europe PMC preprints matching the query
+      const pubmedFetched = msg.pubmed_fetched || 0;   // PubMed papers retrieved (<= budget)
+      const preprintFetched = msg.preprint_fetched || 0;
+      const n = v => v.toLocaleString();
+
+      // How many of each source actually survive 
+      let shownPubmed = pubmedFetched, shownPreprint = preprintFetched;
+      if (budgetKeptIds) {
+        shownPubmed = 0; shownPreprint = 0;
+        for (const r of allRows) {
+          if (!budgetKeptIds.has(r.pmid)) continue;
+          if (r.source === 'preprint') shownPreprint++; else shownPubmed++;
+        }
+      }
+      const shownTotal = shownPubmed + shownPreprint;
+
+      let summary;
+      if (!preprintTotal && !preprintFetched) {
+        summary = `Showing ${n(shownPubmed)} papers from PubMed.`;
+      } else {
+        summary = `Showing ${n(shownTotal)} papers`
+                + `, ${n(shownPubmed)} from PubMed, ${n(shownPreprint)} preprints from Europe PMC.`;
+      }
+      document.getElementById('resultSummary').textContent = summary;
+      document.getElementById('queryText').textContent = msg.query || '';
+
+      const epmcBox = document.getElementById('epmcQueryBox');
+      if (msg.epmc_query) {
+        document.getElementById('epmcQueryText').textContent = msg.epmc_query;
+        epmcBox.style.display = 'block';
+      } else {
+        epmcBox.style.display = 'none';
+      }
+
       document.getElementById('stats-bar').style.display = 'flex';
     }
 
@@ -1555,6 +1618,7 @@
       document.getElementById('tableSearchClear').style.display = q ? 'block' : 'none';
 
       filteredRows = allRows.filter(r => {
+        if (budgetKeptIds && !budgetKeptIds.has(r.pmid)) return false;
         const textMatch = !q || (
           (r.title || '').toLowerCase().includes(q) ||
           (r.journal || '').toLowerCase().includes(q) ||
@@ -1596,7 +1660,7 @@
       if (filteredRows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state"><p>No results found.</p></div></td></tr>`;
         document.getElementById('results-section').style.display = 'block';
-        document.getElementById('resultsHeading').textContent = `0 papers — ${currentMeta.disease_label || ''}`;
+        document.getElementById('resultsHeading').textContent = `0 papers for ${currentMeta.disease_label || ''}`;
         renderPagination();
         return;
       }
@@ -1608,7 +1672,10 @@
         const hasMore = absFull.length > ABSTRACT_PREVIEW_LEN;
         return `
         <tr>
-          <td class="td-pmid"><a href="https://www.ncbi.nlm.nih.gov/pubmed/${esc(r.pmid)}" target="_blank">${esc(r.pmid)}</a></td>
+          <td class="td-pmid">
+            <a href="${esc(r.url || ('https://www.ncbi.nlm.nih.gov/pubmed/' + encodeURIComponent(r.pmid)))}" target="_blank" rel="noopener">${esc(r.pmid)}</a>
+            ${r.source === 'preprint' ? '<br><span class="source-badge">preprint</span>' : ''}
+          </td>
           <td class="td-title">${esc(r.title)}</td>
           <td class="td-journal">${esc(r.journal)}</td>
           <td class="td-authors">${esc(r.authors)}</td>
@@ -1620,7 +1687,7 @@
             ${hasMore ? `<span class="text-toggle" data-id="${absId}" data-full="${escJs(absFull)}" onclick="toggleText(this)">Show more</span>` : ''}
           </td>
           <td class="td-extract">
-            <button class="btn-extract" id="extract-btn-${esc(r.pmid)}" data-pmid="${esc(r.pmid)}" data-title="${esc(r.title)}" onclick="runExtract(this)">
+            <button class="btn-extract" id="extract-btn-${esc(r.pmid)}" data-pmid="${esc(r.pmid)}" data-title="${esc(r.title)}" data-url="${esc(r.url || '')}" onclick="runExtract(this)">
               Extract
             </button>
           </td>
@@ -1628,7 +1695,7 @@
       }).join('');
 
       document.getElementById('resultsHeading').textContent =
-        `${filteredRows.length.toLocaleString()} papers — ${currentMeta.disease_label || ''}`;
+        `${filteredRows.length.toLocaleString()} papers for ${currentMeta.disease_label || ''}`;
       document.getElementById('results-section').style.display = 'block';
       renderPagination();
 
@@ -1701,7 +1768,10 @@
 
     function exportCSV() {
       const columns = [
-        ['pmid', r => r.pmid],
+        ['id', r => r.pmid],
+        ['source', r => r.source || 'pubmed'],
+        ['doi', r => r.doi || ''],
+        ['url', r => r.url || ''],
         ['title', r => r.title],
         ['journal', r => r.journal],
         ['authors', r => r.authors],
@@ -1779,11 +1849,12 @@
     function runExtract(btn) {
       const pmid = btn.dataset.pmid;
       const title = btn.dataset.title;
+      const recordUrl = btn.dataset.url || `https://www.ncbi.nlm.nih.gov/pubmed/${encodeURIComponent(pmid)}`;
 
       // closing the panel never cancels the request
       document.getElementById('extractPanelTitle').textContent = 'Extraction details';
       document.getElementById('extractTitle').innerHTML =
-        `<a href="https://www.ncbi.nlm.nih.gov/pubmed/${encodeURIComponent(pmid)}" target="_blank" rel="noopener">${esc(title)}</a>`;
+        `<a href="${esc(recordUrl)}" target="_blank" rel="noopener">${esc(title)}</a>`;
       document.getElementById('extract-panel').style.display = 'block';
 
       if (extractRunning && extractRunningPmid === pmid) {
