@@ -1,3 +1,4 @@
+import concurrent.futures
 import json
 import os
 import re
@@ -40,19 +41,26 @@ def format_pvalue_display(raw: str | None) -> str:
 
 FIELDS_SIGNATURE = cache.fields_signature(PROMPT_LIVE, LANGEXTRACT_FIELDS)
 
+EXTRACT_TIMEOUT_SECONDS = int(os.environ.get("EXTRACT_TIMEOUT_SECONDS", "120"))
+GEMINI_HTTP_TIMEOUT_MS = int(
+    float(os.environ.get("GEMINI_HTTP_TIMEOUT_SECONDS", "30")) * 1000)
+_extract_pool = concurrent.futures.ThreadPoolExecutor(
+    max_workers=int(os.environ.get("EXTRACT_WORKERS", "4")),
+    thread_name_prefix="extract",
+)
+
 
 GEMINI_FALLBACK_MODELS = [
-    "gemini-3.1-pro-preview",
-    "gemini-2.5-pro",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-3-flash-preview",
-    "gemini-2.5-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.1-pro-preview",
 ]
+
+DEFAULT_START_MODEL = os.environ.get("GEMINI_START_MODEL", "gemini-3.5-flash")
 
 def is_quota_error(exc: Exception) -> bool:
     msg = str(exc).lower()
@@ -92,8 +100,10 @@ def call_gemini_model(model_id: str, text: str, tier: str, max_retries: int = 2)
                 api_key=get_api_key(tier),
                 temperature=0.0,
                 max_char_buffer=4000,
-            
-                language_model_params={"max_retries": 0},
+                language_model_params={
+                    "max_retries": 0,
+                    "http_options": {"timeout": GEMINI_HTTP_TIMEOUT_MS},
+                },
             )
             cache.clear_model_exhausted(model_id)
             cache.clear_model_cooldown(model_id)
@@ -142,10 +152,9 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
 
     
     preferred = cache.get_preferred_model()
-    if preferred in GEMINI_FALLBACK_MODELS:
-        attempt_order = [preferred] + [m for m in GEMINI_FALLBACK_MODELS if m != preferred]
-    else:
-        attempt_order = GEMINI_FALLBACK_MODELS
+    if preferred not in GEMINI_FALLBACK_MODELS:
+        preferred = DEFAULT_START_MODEL
+    attempt_order = [preferred] + [m for m in GEMINI_FALLBACK_MODELS if m != preferred]
 
     last_exc = None
     for model_id in attempt_order:
@@ -320,8 +329,19 @@ def extract_route():
     abstract = retriever.clean_abstract(article["abstract"])
 
     t0 = time.time()
-    model_id, rows, visualization_html, cached = extract_with_gemini_fallback(
-        pmid, abstract, tier="free")
+    try:
+        future = _extract_pool.submit(
+            extract_with_gemini_fallback, pmid, abstract, "free")
+        model_id, rows, visualization_html, cached = future.result(
+            timeout=EXTRACT_TIMEOUT_SECONDS)
+    except concurrent.futures.TimeoutError:
+        return jsonify(error=(
+            f"Extraction timed out after {EXTRACT_TIMEOUT_SECONDS}s. The model "
+            "is slow or unreachable right now. Try again shortly; a result may "
+            "already be cached by then."
+        )), 504
+    except Exception as exc:
+        return jsonify(error=f"Extraction failed: {exc}"), 502
 
     return jsonify({
         "pmid": pmid,
