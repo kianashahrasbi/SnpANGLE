@@ -7,8 +7,9 @@
   <title>SnpANGLE</title>
   <script>window.APP_ROOT = "{{ request.script_root }}";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <style>
     *,
@@ -20,32 +21,36 @@
     }
 
     :root {
-      --bg: #f7f8fa;
-      --surface: #eef4fd;
-      --border: #8fb8f0;
-      --border2: #a9bde3;
-      --text: #1a1d23;
-      --muted: #6b7280;
-      --accent: #1874ce;
-      --accent-lt: #eff4ff;
-      --accent-dk: #125a9e;
+      --bg: #e9eef7;
+      --surface: #f4f7fd;
+      --surface-solid: #ffffff;
+      --border: #dbe3f1;
+      --border2: #c6d2e8;
+      --text: #16203a;
+      --muted: #5f6b85;
+      --accent: #2f6fed;
+      --accent-lt: #eef3ff;
+      --accent-dk: #1b4bb8;
       --green: #059669;
       --green-lt: #ecfdf5;
       --amber: #b45309;
       --amber-lt: #fffbeb;
       --red: #dc2626;
       --red-lt: #fef2f2;
-      --mono: 'JetBrains Mono', monospace;
-      --sans: sans-serif;
-      --heading: 'Georgia', serif;
-      --heading-color: #1874ce;
-      --radius: 6px;
-      --radius-lg: 10px;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --heading: 'Fraunces', 'Georgia', serif;
+      --heading-color: #1c3c73;
+      --radius: 9px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 2px 6px rgba(16, 24, 40, 0.05), 0 20px 44px -24px rgba(19, 38, 78, 0.38);
     }
 
     body {
       font-family: var(--sans);
-      background: linear-gradient(rgba(247, 248, 250, 0.28), rgba(247, 248, 250, 0.28)),
+      background:
+        linear-gradient(180deg, rgba(233, 238, 247, 0.35), rgba(226, 233, 246, 0.5)),
         url("{{ url_for('dna_image') }}");
       background-size: cover;
       background-position: center;
@@ -54,11 +59,15 @@
       min-height: 100vh;
       font-size: 15px;
       line-height: 1.6;
-      transition: background 0.2s;
+      letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.25s ease;
     }
 
     body.results-visible {
-      background: linear-gradient(rgba(247, 248, 250, 0.75), rgba(247, 248, 250, 0.75)),
+      background:
+        linear-gradient(180deg, rgba(233, 238, 247, 0.82), rgba(224, 231, 245, 0.9)),
         url("{{ url_for('dna_image') }}");
       background-size: cover;
       background-position: center;
@@ -67,26 +76,40 @@
 
     /* ── Header ─────────────────────────────────────────── */
     header {
-      background: var(--surface);
-      border-bottom: 3px solid var(--heading-color);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px -16px rgba(19, 38, 78, 0.55);
       padding: 0 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      height: 62px;
       position: sticky;
       top: 0;
       z-index: 300;
     }
 
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #6f9bff 55%, transparent);
+    }
+
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-family: var(--heading);
       font-weight: 600;
-      font-size: 19px;
-      color: var(--text);
+      font-size: 21px;
+      letter-spacing: 0.01em;
+      color: var(--heading-color);
       text-decoration: none;
     }
 
@@ -202,27 +225,30 @@
 
     /* ── Layout ─────────────────────────────────────────── */
     .page {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 2.5rem 2rem;
+      padding: 3rem 2rem 3.5rem;
     }
 
     /* ── Search card ─────────────────────────────────────── */
     .search-card {
-      background: #fcfdff;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-top: 5px solid var(--heading-color);
+      border-top: 4px solid var(--accent);
       border-radius: var(--radius-lg);
-      padding: 2rem;
+      padding: 2.25rem 2.25rem 2rem;
       margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
     }
 
     .search-card h1 {
       font-family: var(--heading);
       color: var(--heading-color);
-      font-size: 21px;
+      font-size: 27px;
       font-weight: 600;
-      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
     .search-card .subtitle {
@@ -406,9 +432,9 @@
     }
 
     .btn-search {
-      height: 38px;
-      padding: 0 24px;
-      background: var(--accent);
+      height: 40px;
+      padding: 0 26px;
+      background: linear-gradient(180deg, #3b7bf5, var(--accent));
       color: #fff;
       border: none;
       border-radius: var(--radius);
@@ -416,11 +442,14 @@
       font-weight: 600;
       font-family: var(--sans);
       cursor: pointer;
-      transition: background 0.15s;
+      box-shadow: 0 1px 2px rgba(19, 38, 78, 0.2), 0 10px 22px -12px rgba(47, 111, 237, 0.85);
+      transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
     }
 
     .btn-search:hover {
-      background: var(--accent-dk);
+      background: linear-gradient(180deg, var(--accent), var(--accent-dk));
+      box-shadow: 0 1px 2px rgba(19, 38, 78, 0.25), 0 14px 26px -12px rgba(47, 111, 237, 0.95);
+      transform: translateY(-1px);
     }
 
     .btn-search:disabled {
@@ -431,11 +460,12 @@
     /* ── Progress bar ────────────────────────────────────── */
     #progress-section {
       display: none;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.5rem 2rem;
       margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
     }
 
     .progress-header {
@@ -519,10 +549,11 @@
     }
 
     .query-box {
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     .query-box .q-label {
@@ -546,8 +577,6 @@
     }
 
     /* ── Results table ───────────────────────────────────── */
-    /* Break out of the 1200px .page column so all nine columns
-       (including Extract) fit without horizontal scrolling. */
     #results-section {
       display: none;
       width: min(1560px, calc(100vw - 2rem));
@@ -568,8 +597,9 @@
     .results-header h2 {
       font-family: var(--heading);
       color: var(--heading-color);
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .btn-export {
@@ -644,12 +674,12 @@
     }
 
     .table-wrap {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       overflow-x: auto;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+      box-shadow: var(--shadow-md);
     }
 
     table {
@@ -657,7 +687,7 @@
       border-collapse: collapse;
       table-layout: fixed;
       font-size: 13px;
-      background: var(--surface);
+      background: var(--surface-solid);
     }
 
     thead th:nth-child(1) { width: 90px; }   /* PMID */
@@ -671,24 +701,24 @@
     thead th:nth-child(9) { width: 150px; }  /* Extract */
 
     thead th {
-      background: var(--heading-color);
-      padding: 10px 14px;
+      background: linear-gradient(180deg, #234a86, var(--heading-color));
+      padding: 11px 14px;
       text-align: left;
-      font-weight: 500;
-      font-size: 11px;
+      font-weight: 600;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #fff;
+      letter-spacing: 0.07em;
+      color: #eaf1ff;
       white-space: nowrap;
     }
 
     tbody tr {
-      background: var(--surface);
-      transition: background 0.1s;
+      background: var(--surface-solid);
+      transition: background 0.12s;
     }
 
     tbody tr:nth-child(even) {
-      background: #dde9fa;
+      background: #eef3fc;
     }
 
     tbody tr:hover {
@@ -874,16 +904,16 @@
     #extract-panel {
       display: none;
       position: fixed;
-      top: 60px;
+      top: 62px;
       right: 0;
       width: min(760px, 96vw);
-      height: calc(100vh - 60px);
-      background: var(--surface);
+      height: calc(100vh - 62px);
+      background: var(--surface-solid);
       border-left: 1px solid var(--border);
       z-index: 200;
       overflow-y: auto;
-      padding: 1.5rem;
-      box-shadow: -4px 0 16px rgba(0, 0, 0, 0.08);
+      padding: 1.75rem;
+      box-shadow: -12px 0 40px -12px rgba(19, 38, 78, 0.3);
     }
 
     .panel-header {
@@ -895,8 +925,10 @@
 
     .panel-header h3 {
       font-family: var(--heading);
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 600;
+      color: var(--heading-color);
+      letter-spacing: -0.01em;
     }
 
     .panel-close {
@@ -1075,8 +1107,7 @@
       table-layout: fixed;
     }
 
-    /* Section headers ("Association 1", "Study population", "Study objective")
-       all share the accent-on-tint treatment. */
+    /* Section headers */
     .assoc-block th {
       text-align: left;
       padding: 7px 8px;
@@ -1099,8 +1130,7 @@
       border-bottom: none;
     }
 
-    /* Row labels (SNP, Phenotype, Ethnicity, …) get the same accent-on-tint
-       styling as the section headers. */
+    /* Row labels (SNP, Phenotype, Ethnicity, …) */
     .assoc-block .f-label {
       font-weight: 700;
       color: var(--accent);
@@ -1749,7 +1779,7 @@
       const title = btn.dataset.title;
 
       // closing the panel never cancels the request
-      document.getElementById('extractPanelTitle').textContent = 'LangExtract Extraction';
+      document.getElementById('extractPanelTitle').textContent = 'Extraction details';
       document.getElementById('extractTitle').innerHTML =
         `<a href="https://www.ncbi.nlm.nih.gov/pubmed/${encodeURIComponent(pmid)}" target="_blank" rel="noopener">${esc(title)}</a>`;
       document.getElementById('extract-panel').style.display = 'block';
@@ -1787,7 +1817,7 @@
               `<div class="extract-status error">${esc(data.error || 'Extraction failed.')}</div>`;
             return;
           }
-          renderExtractResult(data, 'LangExtract');
+          renderExtractResult(data, 'The extraction');
         })
         .catch(err => {
           if (token !== extractReqToken) return;
@@ -1923,8 +1953,8 @@
       updateExtractTitleState();
 
       _extractVizHintHtml = extractHasViz
-        ? '<div class="viz-hint">For the highlighted visualization, click the link below.'
-          + '<button type="button" class="viz-hint-link" onclick="toggleExtractView()">Open the LangExtract visualization</button>'
+        ? '<div class="viz-hint">For the highlighted-text view, click the link below.'
+          + '<button type="button" class="viz-hint-link" onclick="toggleExtractView()">Open the highlighted-text view</button>'
           + '</div>'
         : '';
 
@@ -1970,7 +2000,7 @@
             <tr><th colspan="2">Association ${idx + 1}</th></tr>
             <tr><td class="f-label">SNP</td><td>${esc(a.SNPID)}</td></tr>
             <tr><td class="f-label">Phenotype</td><td>${esc(a.Phenotype)}</td></tr>
-            <tr><td class="f-label">P-value</td><td>${esc(a.Pvalue)}</td></tr>
+            <tr><td class="f-label">P-value</td><td>${esc(a.Pvalue === 'Not reported' ? '' : a.Pvalue)}</td></tr>
             <tr><td class="f-label">OR</td><td>${esc(a.ORvalue)}</td></tr>
             <tr><td class="f-label">Patient N</td><td>${esc(a.PatientSize)}</td></tr>
             <tr><td class="f-label">Control N</td><td>${esc(a.ControlSize)}</td></tr>
@@ -2027,7 +2057,7 @@
 
   <div id="extract-panel">
     <div class="panel-header">
-      <h3 id="extractPanelTitle">Extraction</h3>
+      <h3 id="extractPanelTitle">Extraction details</h3>
       <button class="panel-close" onclick="closePanel()">✕</button>
     </div>
     <div class="extract-title" id="extractTitle"></div>

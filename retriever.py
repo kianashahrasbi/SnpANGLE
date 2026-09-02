@@ -135,21 +135,13 @@ def _esearch_with_retry(term, retmax, retstart=0, max_retries=3):
         attempt += 1
 
 
-# Keep each esearch response small enough that a flaky connection doesn't
-# truncate it mid-transfer (the IncompleteRead failure mode) — same
-# motivation as the 200-id batching already used for efetch below.
 ESEARCH_PAGE_SIZE = 5000
 
-# PubMed's ESearch will not page past this many hits no matter what
-# RetStart is requested (RetStart > 9998 is rejected outright), so this is
-# the true ceiling on how many IDs a single query can ever return.
 PUBMED_ESEARCH_HARD_LIMIT = 9999
 
 
 def get_pubmed_ids(query: str, max_results: int = 10000):
-    """Returns (id_list, total_count_reported_by_pubmed). Note total may
-    exceed len(id_list) even when max_results isn't the limiting factor,
-    since PubMed caps ESearch pagination at PUBMED_ESEARCH_HARD_LIMIT."""
+    
     total = int(_esearch_with_retry(query, retmax=1)["Count"])
 
     want = min(total, max_results, PUBMED_ESEARCH_HARD_LIMIT)
@@ -219,20 +211,14 @@ def _extract_keywords(citation):
 
 # PubMed's AbstractText carries inline formatting markup (<i> around gene
 # names, <sub>/<sup> in chemical names, <b>, <u>) plus HTML entities and odd
-# Unicode spaces. Left in place they get quoted verbatim into the model's
-# StudyObjective / EvidenceSentence and render as literal "<i>" tags in the
-# app's side panel. clean_abstract() is used ONLY by the live Flask app
-# (app.py) -- the experiment / paper pipeline reads its own frozen CSV corpus
-# and never calls this.
+# Unicode spaces.
 _PUBMED_TAG_RE = re.compile(r'</?(?:b|i|u|em|strong|sub|sup|a|p|br)\b[^>]*>', re.IGNORECASE)
 _ODD_WS_RE = re.compile('[     ​]')  # nbsp / thin / hair / narrow-nbsp / zero-width
 
 
 def clean_abstract(text: str) -> str:
     """Strip PubMed inline formatting tags, unescape HTML entities, and
-    normalize exotic whitespace. Deliberately targets only known formatting
-    tag names -- a generic <[^>]+> strip would eat real text like
-    'P<0.05, OR>1'."""
+    normalize exotic whitespace."""
     if not text:
         return text
     text = html.unescape(text)          # &lt;i&gt;, &#8776;, &amp; ...
@@ -242,9 +228,6 @@ def clean_abstract(text: str) -> str:
 
 
 def parse_article(record):
-    """Pull {pmid, title, date, abstract, journal, authors, keywords} out of
-    one raw PubMed record. Returns None for records with no abstract (same
-    skip rule the original tool applied)."""
     try:
         abstract_parts = record['MedlineCitation']['Article']['Abstract']['AbstractText']
     except KeyError:

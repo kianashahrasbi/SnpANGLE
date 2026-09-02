@@ -24,13 +24,17 @@ venv
 
 # --- Research/eval pipelines not imported by the web app ---
 eval_utils.py
+stats_utils.py
 rulebased_pipeline.py
 langextract_pipeline.py
 langextract_local_pipeline.py
 
+# --- Error analysis (heavy, not needed at runtime) ---
+error analysis/
+
 # --- Datasets / corpora / artifacts ---
 annotated_data/
-annotated_data*.csv
+*.csv
 SNPPhenA_mod.zip
 predictions/
 

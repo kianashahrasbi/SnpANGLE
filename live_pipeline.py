@@ -37,7 +37,7 @@ PROMPT_LIVE = textwrap.dedent("""\
     phenotype, extract one entry per distinct SNP-result pair:
     - SNPID: the rsID exactly as written (starts with "rs"; no allele letter
       -- "rs4680 G allele" -> "rs4680").
-    - Phenotype: the disease or trait THIS SNP was tested against or found
+    - Phenotype: the disease or trait this SNP was tested against or found
       associated with, quoted as written ("type 2 diabetes", "LDL cholesterol
       levels", "coronary artery disease"). Use the specific phenotype for this
       SNP-result pair, not an abstract-wide label. When one study tests several
@@ -322,8 +322,7 @@ def build_associations(extractions: list) -> dict:
 
 def backfill_shared_cohort(associations: list) -> None:
     """Safety net for weak free-tier models that fill the cohort on some
-    associations and leave others blank. Only acts when every populated
-    cohort is identical."""
+    associations and leave others blank."""
     populated = {
         (a["PatientSize"], a["ControlSize"], a["Ethnicity"])
         for a in associations
@@ -339,8 +338,7 @@ def backfill_shared_cohort(associations: list) -> None:
 
 def backfill_shared_phenotype(associations: list) -> None:
     """Safety net for weak free-tier models that tag the phenotype on some
-    associations and leave others blank. Only acts when every populated
-    phenotype is identical -- i.e. a single-phenotype study."""
+    associations and leave others blank."""
     populated = {a["Phenotype"] for a in associations if a["Phenotype"]}
     if len(populated) != 1:
         return

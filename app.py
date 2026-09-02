@@ -31,7 +31,7 @@ LANGEXTRACT_FIELDS = LIVE_FIELDS
 
 def format_pvalue_display(raw: str | None) -> str:
     if not raw:
-        return "Not reported"
+        return ""
     numeric = normalize_p(raw)
     if numeric is not None and numeric >= 0.05:
         return f"{raw} (not significant)"
@@ -181,8 +181,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
                 "CohortSize": assoc["CohortSize"],
             })
 
-        # No SNP association found, but the abstract still stated a study
-        # objective and/or an overall cohort.
+        # No SNP association found, but the abstract still stated a study objective and/or an overall cohort.
         pl = parsed.get("paper_level")
         if not rows and (study_objective or pl):
             pl = pl or {}
@@ -229,9 +228,7 @@ def dna_logo_image():
 
 @app.route("/search")
 def search():
-    """Stream a disease- or SNP-ID-based search over SSE: build query ->
-    fetch IDs -> fetch citation metadata in batches of 200. No extraction
-    happens here — that now only runs per-row, on demand, via /extract."""
+    
     mode = request.args.get("mode", "disease").strip().lower()
     query_input = request.args.get("q", request.args.get("disease", "")).strip()
     year1 = request.args.get("year1", "2000").strip() or "2000"
@@ -292,8 +289,7 @@ def search():
                     "pct": pct,
                     "message": f"Batch {idx}/{len(batches)} — {fetched} papers fetched ({pct}%)",
                 })
-                # Drop the batch before the next network round-trip so it isn't
-                # held across the wait.
+               
                 del already, to_fetch, raw, fresh, articles, citation_counts
 
             yield sse({"type": "done", "total": total, "fetched": fetched, "query": query})
@@ -310,11 +306,6 @@ def search():
 
 @app.route("/extract", methods=["POST"])
 def extract_route():
-    """Run LangExtract on one abstract, on demand, for the side panel. Looks
-    the abstract up from the disk article cache by PMID — every abstract the
-    client can see was persisted there by /search, so the client never has to
-    resend the text — and checks the extraction diskcache before redoing
-    Gemini work."""
     data = request.get_json(silent=True) or {}
     pmid = str(data.get("pmid", "")).strip()
     if not pmid:
@@ -345,8 +336,7 @@ def extract_route():
 @app.route("/extract/viz")
 def extract_viz_route():
     """The stored LangExtract visualization HTML for one (pmid, model), read
-    straight from the extraction cache. /extract always persists it, so by the
-    time the client asks for it here it is on disk."""
+    straight from the extraction cache."""
     pmid = request.args.get("pmid", "").strip()
     model = request.args.get("model", "").strip()
     if not pmid or not model:
@@ -360,10 +350,8 @@ def extract_viz_route():
 
 @app.route("/usage")
 def usage_route():
-    """Per-model Gemini status for the current quota day, derived from what
-    this app has actually observed (Google doesn't expose live quota numbers
-    to a plain API key): "exhausted" once a real 429/RESOURCE_EXHAUSTED or a
-    404/not-found has come back for that model on this Pacific-time day,
+    """Per-model Gemini status for the current quota day:
+    "exhausted" once a real 429/RESOURCE_EXHAUSTED or a 404/not-found has come back for that model,
     "in_use" for the model that last served a request successfully within the
     past couple of minutes, otherwise "available". All state lives in the
     shared disk cache, so every gunicorn worker reports the same thing.
