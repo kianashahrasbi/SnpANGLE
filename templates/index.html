@@ -1805,40 +1805,67 @@
       updateExtractTitleState();
       showExtractWorking();
 
+      pollExtract(pmid, token);
+    }
+
+    // The extraction job runs server-side and outlives any single HTTP request:
+    // /extract returns 202 {status:"running"} while it works and the finished
+    // result once it's cached. We poll until it's ready, treating gateway pages
+    // (non-JSON 502/504) and network blips as "still working" rather than errors.
+    const EXTRACT_POLL_MS = 4000;
+    const EXTRACT_MAX_MS = 12 * 60 * 1000;
+
+    function keepPollingExtract(pmid, token, gaveUpMsg) {
+      if (token !== extractReqToken) return;
+      if (Date.now() - extractStartTs > EXTRACT_MAX_MS) {
+        finishExtractRun();
+        document.getElementById('extractContent').innerHTML =
+          `<div class="extract-status error">${esc(gaveUpMsg)}</div>`;
+        return;
+      }
+      if (!document.querySelector('.extract-working')) showExtractWorking();
+      setTimeout(() => pollExtract(pmid, token), EXTRACT_POLL_MS);
+    }
+
+    function pollExtract(pmid, token) {
+      if (token !== extractReqToken) return;
+
       fetch(`${APP_ROOT}/extract`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Tab-Id': getTabId() },
         body: JSON.stringify({ pmid })
       })
         .then(r => r.text().then(body => {
-          let data;
-          try {
-            data = JSON.parse(body);
-          } catch (_) {
-            // A non-JSON body is a gateway/proxy error page, not an app response.
-            throw new Error(
-              r.status === 504 || r.status === 502
-                ? 'the server took too long to respond (gateway timeout). Try again shortly; a result may already be cached.'
-                : `unexpected server response (HTTP ${r.status || 'error'}).`
-            );
-          }
-          return { ok: r.ok, data };
+          let data = null;
+          try { data = JSON.parse(body); } catch (_) { /* gateway/proxy page */ }
+          return { status: r.status, ok: r.ok, data };
         }))
-        .then(({ ok, data }) => {
+        .then(({ status, ok, data }) => {
           if (token !== extractReqToken) return;
+
+          const stillRunning =
+            status === 202 ||
+            (data && data.status === 'running') ||
+            (!data && (status === 502 || status === 504 || status === 0));
+
+          if (stillRunning) {
+            keepPollingExtract(pmid, token,
+              'Extraction is taking too long. Try again in a few minutes; the result may be ready by then.');
+            return;
+          }
+
           finishExtractRun();
-          if (!ok) {
+          if (!ok || !data) {
             document.getElementById('extractContent').innerHTML =
-              `<div class="extract-status error">${esc(data.error || 'Extraction failed.')}</div>`;
+              `<div class="extract-status error">${esc((data && data.error) || `Extraction failed (HTTP ${status || 'error'}).`)}</div>`;
             return;
           }
           renderExtractResult(data, 'The extraction');
         })
-        .catch(err => {
-          if (token !== extractReqToken) return;
-          finishExtractRun();
-          document.getElementById('extractContent').innerHTML =
-            '<div class="extract-status error">Extraction request failed: ' + esc(err.message) + '</div>';
+        .catch(() => {
+          // Connection dropped mid-request, the job is likely still running.
+          keepPollingExtract(pmid, token,
+            'Extraction request failed repeatedly. Try again shortly; a result may already be cached.');
         });
     }
 

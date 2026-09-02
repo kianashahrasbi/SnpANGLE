@@ -2,6 +2,7 @@ import concurrent.futures
 import json
 import os
 import re
+import threading
 import time
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, Response, stream_with_context, jsonify, send_from_directory
@@ -41,13 +42,26 @@ def format_pvalue_display(raw: str | None) -> str:
 
 FIELDS_SIGNATURE = cache.fields_signature(PROMPT_LIVE, LANGEXTRACT_FIELDS)
 
-EXTRACT_TIMEOUT_SECONDS = int(os.environ.get("EXTRACT_TIMEOUT_SECONDS", "120"))
+# How long one /extract HTTP call waits on the job before telling the client to poll again.
+EXTRACT_WAIT_SECONDS = int(os.environ.get("EXTRACT_WAIT_SECONDS", "15"))
+# Hard ceiling on a single job's wall time; past this the client is told to give up rather than keep polling.
+EXTRACT_TIMEOUT_SECONDS = int(os.environ.get("EXTRACT_TIMEOUT_SECONDS", "300"))
 GEMINI_HTTP_TIMEOUT_MS = int(
     float(os.environ.get("GEMINI_HTTP_TIMEOUT_SECONDS", "30")) * 1000)
 _extract_pool = concurrent.futures.ThreadPoolExecutor(
     max_workers=int(os.environ.get("EXTRACT_WORKERS", "4")),
     thread_name_prefix="extract",
 )
+
+# pmid -> (future, started_at). One shared extraction job per pmid so repeated
+# client polls ride the same future instead of fanning out into duplicate Gemini calls.
+_inflight_lock = threading.Lock()
+_inflight: dict[str, tuple] = {}
+
+
+def _remove_inflight(pmid: str) -> None:
+    with _inflight_lock:
+        _inflight.pop(pmid, None)
 
 
 GEMINI_FALLBACK_MODELS = [
@@ -326,20 +340,44 @@ def extract_route():
         return jsonify(error=f"No abstract on file for PMID {pmid}. Run a search again."), 404
 
 
+    # Fast path: a previous run already cached an extraction for this abstract.
+    for model_id in GEMINI_FALLBACK_MODELS:
+        hit = cache.get_extraction(pmid, model_id, FIELDS_SIGNATURE)
+        if hit is not None:
+            return jsonify({
+                "pmid": pmid,
+                "cached": True,
+                "model": model_id,
+                "elapsed_seconds": 0.0,
+                "associations": hit["rows"],
+                "has_visualization": bool(hit["visualization"]),
+            })
+
     abstract = retriever.clean_abstract(article["abstract"])
 
-    t0 = time.time()
+    with _inflight_lock:
+        entry = _inflight.get(pmid)
+        if entry is None:
+            future = _extract_pool.submit(
+                extract_with_gemini_fallback, pmid, abstract, "free")
+            entry = (future, time.time())
+            _inflight[pmid] = entry
+            future.add_done_callback(lambda f, k=pmid: _remove_inflight(k))
+        future, started_at = entry
+
     try:
-        future = _extract_pool.submit(
-            extract_with_gemini_fallback, pmid, abstract, "free")
         model_id, rows, visualization_html, cached = future.result(
-            timeout=EXTRACT_TIMEOUT_SECONDS)
+            timeout=EXTRACT_WAIT_SECONDS)
     except concurrent.futures.TimeoutError:
-        return jsonify(error=(
-            f"Extraction timed out after {EXTRACT_TIMEOUT_SECONDS}s. The model "
-            "is slow or unreachable right now. Try again shortly; a result may "
-            "already be cached by then."
-        )), 504
+        age = time.time() - started_at
+        if age > EXTRACT_TIMEOUT_SECONDS:
+            return jsonify(error=(
+                f"Extraction still unfinished after {int(age)}s. The model is "
+                "slow or unreachable right now. Try again later; a result may be "
+                "cached by then."
+            )), 504
+        return jsonify(status="running", pmid=pmid,
+                       elapsed_seconds=round(age, 1)), 202
     except Exception as exc:
         return jsonify(error=f"Extraction failed: {exc}"), 502
 
@@ -347,7 +385,7 @@ def extract_route():
         "pmid": pmid,
         "cached": cached,
         "model": model_id,
-        "elapsed_seconds": round(time.time() - t0, 2),
+        "elapsed_seconds": round(time.time() - started_at, 2),
         "associations": rows,
         "has_visualization": bool(visualization_html),
     })
