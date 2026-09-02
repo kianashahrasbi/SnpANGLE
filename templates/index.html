@@ -443,13 +443,11 @@
       font-family: var(--sans);
       cursor: pointer;
       box-shadow: 0 1px 2px rgba(19, 38, 78, 0.2), 0 10px 22px -12px rgba(47, 111, 237, 0.85);
-      transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+      transition: box-shadow 0.15s;
     }
 
     .btn-search:hover {
-      background: linear-gradient(180deg, var(--accent), var(--accent-dk));
       box-shadow: 0 1px 2px rgba(19, 38, 78, 0.25), 0 14px 26px -12px rgba(47, 111, 237, 0.95);
-      transform: translateY(-1px);
     }
 
     .btn-search:disabled {
@@ -1335,9 +1333,9 @@
           <option value="date">Sort: Most recent</option>
           <option value="citations">Sort: Most cited</option>
         </select>
-        <label class="evidence-toggle" id="evidenceToggleLabel" title="Only show papers whose abstract names a SNP (rsID).">
+        <label class="evidence-toggle" id="evidenceToggleLabel" title="Only show papers with an rs ID in the abstract.">
           <input type="checkbox" id="evidenceFilter" onchange="onEvidenceToggleChange()">
-          Mentions a SNP (rsID)
+          Papers with rs ID
         </label>
       </div>
       <div class="table-wrap">
@@ -1820,7 +1818,7 @@
             // A non-JSON body is a gateway/proxy error page, not an app response.
             throw new Error(
               r.status === 504 || r.status === 502
-                ? 'the server took too long to respond (gateway timeout). Try again shortly — a result may already be cached.'
+                ? 'the server took too long to respond (gateway timeout). Try again shortly; a result may already be cached.'
                 : `unexpected server response (HTTP ${r.status || 'error'}).`
             );
           }
