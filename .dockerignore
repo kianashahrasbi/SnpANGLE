@@ -47,6 +47,7 @@ cache/
 debug.log
 myfile.txt
 test.txt
+notes.txt
 
 # --- Docker / plan meta ---
 Dockerfile

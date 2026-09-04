@@ -2107,7 +2107,7 @@
             <tr><th colspan="2">Association ${idx + 1}</th></tr>
             <tr><td class="f-label">SNP</td><td>${esc(a.SNPID)}</td></tr>
             <tr><td class="f-label">Phenotype</td><td>${esc(a.Phenotype)}</td></tr>
-            <tr><td class="f-label">P-value</td><td>${esc(a.Pvalue === 'Not reported' ? '' : a.Pvalue)}</td></tr>
+            <tr><td class="f-label">P-value</td><td>${formatPvalueCell(a.Pvalue)}</td></tr>
             <tr><td class="f-label">OR</td><td>${esc(a.ORvalue)}</td></tr>
             <tr><td class="f-label">Patient N</td><td>${esc(a.PatientSize)}</td></tr>
             <tr><td class="f-label">Control N</td><td>${esc(a.ControlSize)}</td></tr>
@@ -2131,6 +2131,16 @@
       return String(s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function formatPvalueCell(raw) {
+      if (raw === null || raw === undefined || raw === '' || raw === 'Not reported') return '—';
+      const s = String(raw);
+      const suffix = ' (not significant)';
+      if (s.endsWith(suffix)) {
+        return `${esc(s.slice(0, -suffix.length))}<span style="color:var(--red);font-weight:600;">${esc(suffix)}</span>`;
+      }
+      return esc(s);
     }
     function escJs(s) {
       return String(s || '')

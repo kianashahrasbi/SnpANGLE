@@ -1,0 +1,37 @@
+Key Findings
+
+Headline: Gemini decisively outperforms
+
+F1 ≈ 0.95 (Gemini) vs 0.66 (Rule-Based) vs 0.46 (Local) on 342 associations
+Gemini achieves near-perfect precision (2 false positives in 314 predictions)
++0.29 F1 over rule-based — significant across all fields
+
+Consistency matters
+
+Gemini has short error bars across all fields — stable, reproducible results
+Rule-based shows medium variance — decent when it works, but inconsistent
+Local model has wide error bars — unstable and unreliable (high variance)
+
+Where each fails
+
+Rule-Based: loses on p-value extraction (21 FN) and cross-sentence linking (66 FN)
+Gemini: residual errors are edge cases (multiple p-values per SNP, enumeration)
+Local: under-extracts entire abstracts (141 FN) and hallucinates SNPs (55 FP)
+
+Per-field breakdown
+
+OR extraction is rule-based's worst point (F1 0.58 vs Gemini 0.97) — needs semantic judgment
+Cohort size & ethnicity: Gemini +37 and +19 points respectively
+All semantic fields favor Gemini; simple regex fields still favor rule-based but gap is narrow
+
+Ensemble doesn't help
+
+Rule-Based + Gemini union: −0.08 F1 vs Gemini alone (significantly worse)
+Gemini's correct set nearly contains rule-based's → union adds noise, not signal
+Lesson: strong model's errors don't align with weak model's strengths
+
+Privacy-preserving local model: promise vs reality
+
+MedGemma-4B offers offline deployment (no API, no quota limits, no data sent)
+Trade-off: F1 0.46 vs 0.95, high variance, frequent under-extraction (24 % of abstracts yield nothing)
+Viable only if privacy >> accuracy — not suitable for primary extraction in clinical settings
