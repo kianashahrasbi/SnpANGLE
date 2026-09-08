@@ -235,6 +235,22 @@ def greedy_primary_match(gt_list, pred_list, p_cmp=equal_numeric):
     return matched, used_pred
 
 
+def greedy_strict_match(gt_list, pred_list, p_cmp=equal_numeric):
+    """The association-matching primitive: greedy first-match on SNP + P-value + OR,
+    each predicted row consumed by at most one GT row."""
+    matched = {}
+    used_pred = set()
+    for gi, (g_snp, g_p, g_or, _) in enumerate(gt_list):
+        for pj, (p_snp, p_p, p_or, _) in enumerate(pred_list):
+            if pj in used_pred:
+                continue
+            if g_snp == p_snp and p_cmp(g_p, p_p) and equal_numeric(g_or, p_or):
+                used_pred.add(pj)
+                matched[gi] = pj
+                break
+    return matched, used_pred
+
+
 def match_associations(gt_list, pred_list, p_cmp=equal_numeric):
     """Match one abstract's GT associations against its predicted associations at two
     levels: strict (SNP + P + OR) and primary (SNP + P). Matching is greedy first-match —
@@ -242,27 +258,13 @@ def match_associations(gt_list, pred_list, p_cmp=equal_numeric):
     predictions don't inflate the match count."""
 
     # --- Strict match: SNP + P + OR ---
-    used_pred_strict = set()
-    strict_matched = []
-    unmatched_gt = []
-
-    for g_snp, g_p, g_or, g_row in gt_list:
-        found = False
-        for j, (p_snp, p_p, p_or, p_row) in enumerate(pred_list):
-            if j in used_pred_strict:
-                continue
-            if (g_snp == p_snp and
-                p_cmp(g_p, p_p) and
-                equal_numeric(g_or, p_or)):
-                used_pred_strict.add(j)
-                strict_matched.append((g_row, p_row))
-                found = True
-                break
-        if not found:
-            unmatched_gt.append(g_row)
-
-    unmatched_pred = [pred_list[j][3] for j in range(len(pred_list))
-                      if j not in used_pred_strict]
+    strict_map, used_pred_strict = greedy_strict_match(gt_list, pred_list, p_cmp=p_cmp)
+    strict_matched = [(gt_list[gi][3], pred_list[pj][3])
+                      for gi, pj in strict_map.items()]
+    unmatched_gt = [gt_list[gi][3] for gi in range(len(gt_list))
+                    if gi not in strict_map]
+    unmatched_pred = [pred_list[pj][3] for pj in range(len(pred_list))
+                      if pj not in used_pred_strict]
 
     # --- Primary match: SNP + P (shared primitive) ---
     primary_map, _ = greedy_primary_match(gt_list, pred_list, p_cmp=p_cmp)
@@ -413,9 +415,17 @@ def evaluate_per_class(gt_df, pred_df):
 def build_error_table(gt_df, pred_df, method_name,
                       gt_evidence_col="SentenceText",
                       gt_abstract_col="AbstractText",
-                      pred_evidence_col="EvidenceSentence"):
+                      pred_evidence_col="EvidenceSentence",
+                      level="primary"):
     """One flat row per association, labelled TP / FP / FN with a plain reason.
-    FN, FP: either the snp was not found or the p/or was not found (consumed by another one)."""
+    FN, FP: either the snp was not found or the p/or was not found (consumed by another one).
+
+    level="primary" matches on SNP + P-value; OR is reported on TP rows but never
+    required. level="strict" additionally requires OR to match — a row whose SNP + P
+    matched but OR didn't becomes FN/FP instead of TP, with a reason that says so
+    ("OR wrong" / "OR not detected")."""
+
+    match_fn = greedy_primary_match if level == "primary" else greedy_strict_match
 
     gt_idx = build_index(gt_df)
     pred_idx = build_index(pred_df)
@@ -434,8 +444,8 @@ def build_error_table(gt_df, pred_df, method_name,
         gt_snps = {g_snp for g_snp, _, _, _ in gt_list}
         pred_snps = {p_snp for p_snp, _, _, _ in pred_list}
 
-        # greedy SNP + P match; each predicted row consumed at most once.
-        matched, used_pred = greedy_primary_match(gt_list, pred_list)  
+        # greedy match at the requested level; each predicted row consumed at most once.
+        matched, used_pred = match_fn(gt_list, pred_list)
 
         def emit(etype, reason, gt_row, g_snp, p_snp, g_p, p_p, g_or, p_or, evidence):
             rows.append({
@@ -453,7 +463,11 @@ def build_error_table(gt_df, pred_df, method_name,
         for gi, (g_snp, g_p, g_or, g_row) in enumerate(gt_list):
             if gi in matched:
                 p_snp, p_p, p_or, _ = pred_list[matched[gi]]
-                if g_or is None:
+                if level == "strict":
+                    # OR was required to get here, so it's either absent on both
+                    # sides or equal — no "wrong"/"not detected" case is possible.
+                    reason = "match (no OR in GT)" if g_or is None else "match + OR"
+                elif g_or is None:
                     reason = "match (no OR in GT)"
                 elif p_or is None:
                     reason = "OR not detected"
@@ -496,8 +510,11 @@ def build_error_table(gt_df, pred_df, method_name,
                           else "association missed, SNP found elsewhere")
             elif g_p is None:
                 reason = "GT OR-only; no P-value to match on"
-            elif p_p is None:   
+            elif p_p is None:
                 reason = "P-value not detected"
+            elif level == "strict" and equal_numeric(g_p, p_p):
+                # SNP + P are right; only OR is what kept this out of the strict match.
+                reason = "OR not detected" if p_or is None else "OR wrong"
             else:
                 reason = "P-value wrong"
             emit("FN", reason, g_row.name, g_snp, p_snp, g_p, p_p, g_or, p_or,
@@ -537,6 +554,9 @@ def build_error_table(gt_df, pred_df, method_name,
                 reason = "SNP correct; GT OR-only, no P-value to match on"
             elif p_p is None:
                 reason = "SNP correct; P-value not detected"
+            elif level == "strict" and equal_numeric(g_p, p_p):
+                # SNP + P are right; only OR is what kept this out of the strict match.
+                reason = "SNP correct; OR not detected" if p_or is None else "SNP correct; OR wrong"
             else:
                 reason = "SNP correct; P-value wrong"
             emit("FP", reason, np.nan, g_snp, p_snp, g_p, p_p, g_or, p_or,

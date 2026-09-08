@@ -368,8 +368,7 @@
       font-size: 12px;
       font-weight: 500;
       color: #001f5b;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
     }
 
     .field input,
@@ -559,8 +558,7 @@
       color: #fff;
       font-size: 10px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
       padding: 4px 16px;
     }
 
@@ -1056,8 +1054,7 @@
       gap: 14px;
       align-items: flex-start;
       background: var(--accent-lt);
-      border: 1.5px solid var(--border);
-      border-left: 4px solid var(--accent);
+      border: 1.5px solid var(--accent);
       border-radius: var(--radius);
       padding: 16px 18px;
       margin-bottom: 1rem;
@@ -1141,7 +1138,7 @@
       border-bottom: none;
     }
 
-    /* Row labels (SNP, Phenotype, Ethnicity, …) */
+    /* Row labels (SNP, Phenotype, Ethnicity, ...) */
     .assoc-block .f-label {
       font-weight: 700;
       color: var(--accent);
@@ -1233,7 +1230,7 @@
       <button class="btn-usage" id="usageBtn" onclick="toggleUsagePanel()">Usage</button>
       <div class="usage-panel" id="usagePanel">
         <div class="usage-panel-header">Gemini free-tier usage today</div>
-        <div id="usageContent">Loading…</div>
+        <div id="usageContent">Loading ...</div>
       </div>
     </div>
   </header>
@@ -1257,7 +1254,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
           <input type="text" id="diseaseInput" class="disease-text-input"
-            placeholder="e.g. diabetes, polycystic ovary syndrome, lung cancer …" oninput="onDiseaseInput()"
+            placeholder="e.g. diabetes, polycystic ovary syndrome, lung cancer ..." oninput="onDiseaseInput()"
             onkeydown="if(event.key==='Enter') runSearch()" autocomplete="off">
           <button class="clear-btn" id="clearBtn" onclick="clearInput()" style="display:none">✕</button>
         </div>
@@ -1266,22 +1263,22 @@
       <p class="subtitle">If no year range is selected, it defaults to 2000–2026.</p>
       <div class="filters">
         <div class="field">
-          <label>From year</label>
+          <label>From Year</label>
           <input type="number" id="year1" placeholder="e.g. 2000" min="2000" max="2026">
         </div>
         <div class="field">
-          <label>To year</label>
+          <label>To Year</label>
           <input type="number" id="year2" placeholder="e.g. 2026" min="2000" max="2026">
         </div>
         <div class="field">
-          <label>Max results</label>
+          <label>Max Results</label>
           <select id="maxResults" onchange="onMaxResultsChange()">
             <option value="10">10</option>
             <option value="100">100</option>
             <option value="500">500</option>
             <option value="1000">1 000</option>
             <option value="11999" selected>All</option>
-            <option value="custom">Custom…</option>
+            <option value="custom">Custom...</option>
           </select>
           <input type="number" id="maxResultsCustom" placeholder="Enter number (max 11 999)" min="1" max="11999">
         </div>
@@ -1296,7 +1293,7 @@
     <div id="progress-section">
       <div class="progress-header">
         <div class="spinner"></div>
-        <span class="progress-label" id="progressLabel">Searching PubMed &amp; Europe PMC…</span>
+        <span class="progress-label" id="progressLabel">Searching PubMed &amp; Europe PMC...</span>
         <span class="progress-timer" id="progressTimer">0s</span>
       </div>
       <div class="progress-track">
@@ -1308,11 +1305,11 @@
     <div id="stats-bar">
       <p class="result-summary" id="resultSummary">—</p>
       <div class="query-box">
-        <div class="q-label">PubMed query</div>
+        <div class="q-label">PubMed Query</div>
         <div class="q-text" id="queryText"></div>
       </div>
       <div class="query-box" id="epmcQueryBox" style="display:none;">
-        <div class="q-label">Europe PMC query (preprints)</div>
+        <div class="q-label">Europe PMC Query (Preprints)</div>
         <div class="q-text" id="epmcQueryText"></div>
       </div>
     </div>
@@ -1328,7 +1325,7 @@
       <div class="table-controls">
         <div style="position:relative; display:inline-flex; align-items:center; flex:1; min-width:200px;">
           <input class="table-search" type="text" id="tableSearch"
-            placeholder="Filter by title, journal, author, keyword, PMID …" oninput="filterTable()" style="width:100%; padding-right:28px;">
+            placeholder="Filter by title, journal, author, keyword, PMID ..." oninput="filterTable()" style="width:100%; padding-right:28px;">
           <button onclick="clearTableSearch()" id="tableSearchClear" style="display:none; position:absolute; right:6px; background:none; border:none;
                    font-size:13px; color:var(--muted); cursor:pointer; padding:2px 4px;">✕</button>
         </div>
@@ -1441,7 +1438,7 @@
       document.getElementById('modeSnpBtn').classList.toggle('active', mode === 'snp');
       document.getElementById('diseaseInput').placeholder = mode === 'snp'
         ? 'e.g. rs28937569'
-        : 'e.g. diabetes, polycystic ovary syndrome, lung cancer …';
+        : 'e.g. diabetes, polycystic ovary syndrome, lung cancer ...';
       document.getElementById('searchSubtitle').textContent = mode === 'snp'
         ? 'Enter a SNP ID (rsID) to find literature that mentions it.'
         : 'Enter a disease or trait.';
@@ -1479,7 +1476,7 @@
       document.body.classList.remove('results-visible');
       document.getElementById('progress-section').style.display = 'block';
       document.getElementById('searchBtn').disabled = true;
-      setProgress(0, 'Searching PubMed & Europe PMC…');
+      setProgress(0, 'Searching PubMed & Europe PMC...');
       startTimer();
 
       let year1 = document.getElementById('year1').value || '2000';
@@ -1677,7 +1674,7 @@
           <td class="td-citations">${r.citation_count ?? 0}</td>
           <td class="td-keywords">${renderKeywords(r.keywords)}</td>
           <td class="td-abstract">
-            <div class="text-preview" id="${absId}">${esc(absShort)}${hasMore ? '…' : ''}</div>
+            <div class="text-preview" id="${absId}">${esc(absShort)}${hasMore ? '...' : ''}</div>
             ${hasMore ? `<span class="text-toggle" data-id="${absId}" data-full="${escJs(absFull)}" onclick="toggleText(this)">Show more</span>` : ''}
           </td>
           <td class="td-extract">
@@ -1708,7 +1705,7 @@
         el.style.lineClamp = 'unset';
         btn.textContent = 'Show less';
       } else {
-        el.textContent = full.slice(0, ABSTRACT_PREVIEW_LEN) + (full.length > ABSTRACT_PREVIEW_LEN ? '…' : '');
+        el.textContent = full.slice(0, ABSTRACT_PREVIEW_LEN) + (full.length > ABSTRACT_PREVIEW_LEN ? '...' : '');
         el.style.webkitLineClamp = '2';
         el.style.lineClamp = '2';
         btn.textContent = 'Show more';
@@ -1721,7 +1718,7 @@
       if (total <= 1) { pag.innerHTML = ''; return; }
       let html = `<button class="pg-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
       pageRange(currentPage, total).forEach(p => {
-        if (p === '…') html += `<span style="padding:0 4px;color:var(--muted)">…</span>`;
+        if (p === '...') html += `<span style="padding:0 4px;color:var(--muted)">...</span>`;
         else html += `<button class="pg-btn ${p === currentPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
       });
       html += `<button class="pg-btn" onclick="goPage(${currentPage + 1})" ${currentPage === total ? 'disabled' : ''}>→</button>`;
@@ -1730,9 +1727,9 @@
 
     function pageRange(cur, total) {
       if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-      if (cur <= 4) return [1, 2, 3, 4, 5, '…', total];
-      if (cur >= total - 3) return [1, '…', total - 4, total - 3, total - 2, total - 1, total];
-      return [1, '…', cur - 1, cur, cur + 1, '…', total];
+      if (cur <= 4) return [1, 2, 3, 4, 5, '...', total];
+      if (cur >= total - 3) return [1, '...', total - 4, total - 3, total - 2, total - 1, total];
+      return [1, '...', cur - 1, cur, cur + 1, '...', total];
     }
 
     function goPage(p) {
@@ -1808,7 +1805,7 @@
     const USAGE_STATUS_LABEL = { available: 'Available', in_use: 'Recently used', exhausted: 'Exhausted' };
 
     function loadUsage() {
-      document.getElementById('usageContent').textContent = 'Loading…';
+      document.getElementById('usageContent').textContent = 'Loading...';
       fetch(`${APP_ROOT}/usage`)
         .then(r => r.json())
         .then(data => {
@@ -1967,7 +1964,7 @@
         <div class="extract-working">
           <div class="spinner"></div>
           <div class="extract-working-body">
-            <div class="extract-working-title">Extracting SNP associations…</div>
+            <div class="extract-working-title">Extracting SNP associations...</div>
             <div class="extract-working-hint">
               The model is reading the whole abstract and pulling out information. This can take a few minutes on a
               long abstract.
@@ -1982,7 +1979,7 @@
       const b = document.getElementById('extract-btn-' + pmid);
       if (b) {
         b.classList.add('running');
-        b.textContent = 'Running…';
+        b.textContent = 'Running...';
         b.title = 'Extraction running — click to reopen the panel';
       }
     }
@@ -2030,7 +2027,7 @@
         return;
       }
       // First open of the visualization for the extraction
-      contentEl.innerHTML = backLink + '<div class="extract-status loading">Loading visualization…</div>';
+      contentEl.innerHTML = backLink + '<div class="extract-status loading">Loading visualization...</div>';
       const [pmid, model] = (extractVizKey || '|').split('|');
       const keyAtRequest = extractVizKey;
       fetch(`${APP_ROOT}/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}`)
