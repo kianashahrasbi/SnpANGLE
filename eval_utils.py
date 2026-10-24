@@ -505,16 +505,29 @@ def build_error_table(gt_df, pred_df, method_name,
             elif not snp_detected:
                 reason = "SNP not detected"
             elif not leftover:
-                reason = ("association missed, SNP found elsewhere (GT OR-only)"
-                          if g_p is None
-                          else "association missed, SNP found elsewhere")
-            elif g_p is None:
-                reason = "GT OR-only; no P-value to match on"
+                # No spare prediction for this SNP at all — including when g_p is None
+                # (GT reports this row as OR-only): the system simply didn't produce
+                # enough distinct entries for this SNP to also cover the P-less
+                # finding, the same enumeration miss as any other GT row it ran out of
+                # predictions for. Not treated as unscorable — Gemini demonstrates
+                # elsewhere that a correctly-blank-P prediction is achievable and
+                # scores as a TP (equal_numeric(None, None) is True), so a system that
+                # fails to produce one here is missing something real.
+                reason = "association missed, SNP found elsewhere"
+            elif level == "strict" and equal_numeric(g_p, p_p):
+                # SNP + P are right (P may be None on both sides — that's still a real
+                # match); only OR is what kept this out of the strict match.
+                reason = "OR not detected" if p_or is None else "OR wrong"
             elif p_p is None:
                 reason = "P-value not detected"
-            elif level == "strict" and equal_numeric(g_p, p_p):
-                # SNP + P are right; only OR is what kept this out of the strict match.
-                reason = "OR not detected" if p_or is None else "OR wrong"
+            elif any(pred_list[pj][0] == g_snp and equal_numeric(g_p, pred_list[pj][1])
+                     for pj in used_pred):
+                # GT lists this exact SNP+P combo more than once (usually with a
+                # different OR per row); the system extracted it once and that
+                # prediction was already consumed by an earlier duplicate GT row, so
+                # the "leftover" compared above belongs to an unrelated finding — not
+                # a wrong P-value.
+                reason = "association missed, SNP found elsewhere (GT duplicate row)"
             else:
                 reason = "P-value wrong"
             emit("FN", reason, g_row.name, g_snp, p_snp, g_p, p_p, g_or, p_or,
@@ -550,13 +563,12 @@ def build_error_table(gt_df, pred_df, method_name,
                           else "abstract has no association in GT")
             elif not leftover_gt:
                 reason = "SNP correct; extra prediction, all GT rows for it matched"
-            elif g_p is None:
-                reason = "SNP correct; GT OR-only, no P-value to match on"
+            elif level == "strict" and equal_numeric(g_p, p_p):
+                # Mirror of the FN-side fix: P may be None on both sides and still be
+                # a real match, so this must be checked before assuming a mismatch.
+                reason = "SNP correct; OR not detected" if p_or is None else "SNP correct; OR wrong"
             elif p_p is None:
                 reason = "SNP correct; P-value not detected"
-            elif level == "strict" and equal_numeric(g_p, p_p):
-                # SNP + P are right; only OR is what kept this out of the strict match.
-                reason = "SNP correct; OR not detected" if p_or is None else "SNP correct; OR wrong"
             else:
                 reason = "SNP correct; P-value wrong"
             emit("FP", reason, np.nan, g_snp, p_snp, g_p, p_p, g_or, p_or,
