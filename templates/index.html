@@ -2550,11 +2550,25 @@
 
       let html = '';
       const objective = assoc[0] && assoc[0].StudyObjective;
-      if (objective) {
+      const outcome = assoc[0] && assoc[0].StudyOutcome;
+      let phenotypes = ((assoc[0] && assoc[0].StudyPhenotype) || '')
+        .split(';').map(p => p.trim()).filter(Boolean);
+      if (phenotypes.length === 0) {
+        const seen = new Set();
+        snpRows.forEach(a => {
+          const p = (a.Phenotype || '').trim();
+          if (p && !seen.has(p.toLowerCase())) { seen.add(p.toLowerCase()); phenotypes.push(p); }
+        });
+      }
+      if (objective || phenotypes.length || outcome) {
         html += `<div class="assoc-block assoc-block-objective">
           <table>
-            <tr><th colspan="2">Study objective</th></tr>
-            <tr><td colspan="2">${esc(objective)}</td></tr>
+            ${objective ? `<tr><th colspan="2">Study objective</th></tr>
+            <tr><td colspan="2">${esc(objective)}</td></tr>` : ''}
+            ${phenotypes.length ? `<tr><th colspan="2">Disease / phenotype studied</th></tr>
+            <tr><td colspan="2">${phenotypes.map(p => esc(p)).join('; ')}</td></tr>` : ''}
+            ${outcome ? `<tr><th colspan="2">Study outcome</th></tr>
+            <tr><td colspan="2">${esc(outcome)}</td></tr>` : ''}
           </table>
         </div>`;
       }
@@ -2588,7 +2602,7 @@
       });
 
       if (snpRows.length === 0) {
-        html += `<div class="extract-note">${methodLabel} found no SNP association in this abstract. Only study-level details are shown.</div>`;
+        html += `<div class="extract-note">${methodLabel} found no SNP association in this abstract.</div>`;
       }
 
       _extractTableHtml = html;

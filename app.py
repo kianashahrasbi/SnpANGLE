@@ -12,7 +12,8 @@ import retriever
 import europe_pmc
 import cache
 from live_pipeline import (PROMPT_LIVE, EXAMPLES_LIVE, LIVE_FIELDS,
-                           build_associations, get_api_key, normalize_p)
+                           build_associations, get_api_key, normalize_p,
+                           order_rows_by_appearance)
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv()
 app = Flask(__name__)
@@ -44,6 +45,9 @@ def format_pvalue_display(raw: str | None) -> str:
     if not raw:
         return ""
     numeric = normalize_p(raw)
+    # "P<0.05" / "p ≤ 0.05" is an upper bound: the true p is below it, so it is significant.
+    if re.match(r'^\s*p\s*[<≤]', raw, re.IGNORECASE) and numeric is not None and numeric <= 0.05:
+        return raw
     if numeric is not None and numeric >= 0.05:
         return f"{raw} (not significant)"
     return raw
@@ -192,11 +196,14 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
             continue
 
         extractions = [
-            {"class": e.extraction_class, "text": e.extraction_text}
+            {"class": e.extraction_class, "text": e.extraction_text,
+             "start": e.char_interval.start_pos}
             for e in result.extractions if e.char_interval is not None
         ]
         parsed = build_associations(extractions)
         study_objective = parsed["study_objective"] or ""
+        study_phenotypes = "; ".join(parsed["study_phenotypes"])
+        study_outcome = parsed["study_outcome"] or ""
 
         rows = []
         for assoc in parsed["associations"]:
@@ -207,6 +214,8 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
                 "ORvalue": assoc["OR"],
                 "EvidenceSentence": assoc["Sentence"],
                 "StudyObjective": study_objective,
+                "StudyPhenotype": study_phenotypes,
+                "StudyOutcome": study_outcome,
                 "Ethnicity": assoc["Ethnicity"] or "",
                 "PatientSize": assoc["PatientSize"] or "",
                 "ControlSize": assoc["ControlSize"] or "",
@@ -215,7 +224,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
 
         # No SNP association found, but the abstract still stated a study objective and/or an overall cohort.
         pl = parsed.get("paper_level")
-        if not rows and (study_objective or pl):
+        if not rows and (study_objective or study_phenotypes or study_outcome or pl):
             pl = pl or {}
             rows.append({
                 "SNPID": None,
@@ -224,6 +233,8 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
                 "ORvalue": "",
                 "EvidenceSentence": "",
                 "StudyObjective": study_objective,
+                "StudyPhenotype": study_phenotypes,
+                "StudyOutcome": study_outcome,
                 "Ethnicity": pl.get("Ethnicity") or "",
                 "PatientSize": pl.get("PatientSize") or "",
                 "ControlSize": pl.get("ControlSize") or "",
@@ -431,6 +442,8 @@ def extract_route():
         return jsonify(error=f"No abstract on file for {pmid}. Run a search again."), 404
 
 
+    abstract = retriever.clean_abstract(article["abstract"])
+
     # Fast path: a previous run already cached an extraction for this abstract.
     for model_id in GEMINI_FALLBACK_MODELS:
         hit = cache.get_extraction(pmid, model_id, FIELDS_SIGNATURE)
@@ -440,11 +453,9 @@ def extract_route():
                 "cached": True,
                 "model": model_id,
                 "elapsed_seconds": 0.0,
-                "associations": hit["rows"],
+                "associations": order_rows_by_appearance(hit["rows"], abstract),
                 "has_visualization": bool(hit["visualization"]),
             })
-
-    abstract = retriever.clean_abstract(article["abstract"])
 
     with _inflight_lock:
         entry = _inflight.get(pmid)
@@ -477,7 +488,7 @@ def extract_route():
         "cached": cached,
         "model": model_id,
         "elapsed_seconds": round(time.time() - started_at, 2),
-        "associations": rows,
+        "associations": order_rows_by_appearance(rows, abstract),
         "has_visualization": bool(visualization_html),
     })
 

@@ -19,62 +19,60 @@ def get_api_key(tier: str) -> str:
 
 
 LIVE_FIELDS = [
-    "StudyObjective", "SNPID", "Phenotype", "Pvalue", "OR", "Sentence",
+    "StudyObjective", "StudyPhenotype", "StudyOutcome", "SNPID", "Phenotype", "Pvalue", "OR", "Sentence",
     "PatientSize", "ControlSize", "Ethnicity",
 ]
 
 
 PROMPT_LIVE = textwrap.dedent("""\
-    Extract SNP-phenotype associations from biomedical text.
+    You are a biomedical literature curator specializing in genetic association
+    studies. Your role is to read abstracts and extract what each study
+    is about and its SNP-phenotype associations, accurately and without
+    inventing anything not in the text, for clinicians and researchers.
 
-    Extract the study's objective once:
-    - StudyObjective: the exact sentence or clause stating what the study set
-      out to do, quoted verbatim (usually after "OBJECTIVE:", "AIM:",
-      "PURPOSE:", "BACKGROUND:", or the first sentence: "We aimed to...",
-      "We conducted a meta-analysis to..."). Empty if none is stated.
+    Once per abstract, first:
+    - StudyObjective: the sentence in which the authors state their own aim,
+      quoted verbatim (e.g. after "OBJECTIVE:", "AIM:", or "We aimed to...",
+      "This paper seeks to...", "This study reports...", "to investigate..."). Use the
+      authors' explicit aim statement over any later hypothesis or result
+      sentence. If no aim is stated, quote the sentence that best gives the
+      study's question or design. Always include it, even when no SNP is
+      mentioned.
+    - StudyPhenotype: each disease or trait the study is about, as a short
+      name taken from the text (e.g. "type 2 diabetes", "polycystic ovary
+      syndrome"). One entry per disease/trait, once per abstract, so a reader
+      sees at a glance what is being studied. Include it even when no SNP is
+      mentioned.
+    - StudyOutcome: the study's main finding or conclusion, quoted verbatim
+      (usually a RESULTS or CONCLUSION sentence). One sentence, once per
+      abstract. Include it even when no SNP is mentioned.
 
-    Then, for every SNP mentioned as tested, genotyped, or associated with the
-    phenotype, extract one entry per distinct SNP-result pair:
-    - SNPID: the rsID exactly as written (starts with "rs"; no allele letter
-      -- "rs4680 G allele" -> "rs4680").
-    - Phenotype: the disease or trait this SNP was tested against or found
-      associated with, quoted as written ("type 2 diabetes", "LDL cholesterol
-      levels", "coronary artery disease"). Use the specific phenotype for this
-      SNP-result pair, not an abstract-wide label. When one study tests several
-      SNPs against the same phenotype, repeat that phenotype on every one. When
-      a single SNP is tested against several phenotypes, emit one entry per
-      SNP-phenotype pair. Empty if no phenotype is stated for that SNP.
-    - Pvalue: the p-value exactly as written, with any exponent
-      ("P=1.16 x 10^-5"). Empty if none is reported for that SNP.
-    - OR: the odds ratio exactly as written. Not a hazard ratio, relative
-      risk, or confidence interval. Empty if none is reported for that SNP.
-    - Sentence: the sentence(s) containing the SNP and its evidence.
-    - PatientSize: number of patients/cases in the cohort THIS association was
-      measured in, exactly as written. If only one combined total is given,
-      put it here. Empty if not stated for that cohort.
-    - ControlSize: number of controls in that same cohort, exactly as written.
-      Empty if not reported.
-    - Ethnicity: the ethnicity/ancestry of that same cohort. Empty if not
-      stated.
+    For each association, extract:
+    - SNPID: the rsID exactly as it appears (must start with "rs"); extract the
+      rsID only, never the allele label (e.g. "rs4680" not "rs4680 G allele")
+    - Phenotype: the disease or trait this SNP was tested against, as written;
+      one entry per SNP-phenotype pair. Empty if not stated.
+    - Pvalue: the complete p-value including any exponent, as written
+    - OR: the odds ratio only (not hazard ratio, relative risk, or CI); if OR
+      appears as "1.36 (95% CI 1.12-1.87)" the OR is the number before the CI
+    - Sentence: the sentence(s) containing the SNP and its evidence
+    - PatientSize: the number of patients/cases in the cohort this association
+      was measured in, exactly as written. For meta-analyses, the pooled N,
+      never a count of studies.
+    - ControlSize: the number of controls in that same cohort, if reported
+    - Ethnicity: the ethnicity/ancestry of that same cohort
 
-    Attach PatientSize / ControlSize / Ethnicity to each association from the
-    cohort that association was actually measured in. Never a single
-    abstract-wide cohort. When a discovery and a replication cohort are both
-    reported, give each association its own cohort. When several associations
-    share one cohort, repeat that cohort's PatientSize / ControlSize /
-    Ethnicity on every one of them.
+    Keep every SNP even without a p-value or OR. If the same SNP has different
+    results in different subgroups or cohorts, or multiple SNPs share one
+    result, create one entry per SNP per distinct result.
 
-    Keep every SNP even with no p-value or OR, leave those empty rather than
-    dropping it. 
-    Same SNP in two subgroups -> two entries; 
-    one shared result across several SNPs -> one entry per SNP with the result duplicated.
-
-    If the text mentions no SNP at all, still extract StudyObjective, and if
-    an overall study population is described, emit one PatientSize /
-    ControlSize / Ethnicity for that whole-study cohort (no SNPID).
+    If no SNP is mentioned, still extract StudyObjective, plus PatientSize /
+    ControlSize / Ethnicity once for the whole study if described.
 
     Extract in order of appearance.
 """)
+
+
 
 
 EX = lx.data.Extraction
@@ -99,6 +97,12 @@ EXAMPLES_LIVE = [
                 "To investigate whether TCF7L2 variants are associated with "
                 "type 2 diabetes risk and with fasting glucose levels in a "
                 "Chinese Han population."
+            )),
+            EX(extraction_class="StudyPhenotype", extraction_text="type 2 diabetes"),
+            EX(extraction_class="StudyPhenotype", extraction_text="fasting glucose levels"),
+            EX(extraction_class="StudyOutcome", extraction_text=(
+                "The T allele of rs7903146 was associated with increased type 2 "
+                "diabetes risk (OR=1.42, 95% CI 1.18-1.71, P=3.2 x 10^-5)."
             )),
             EX(extraction_class="SNPID", extraction_text="rs7903146"),
             EX(extraction_class="Phenotype", extraction_text="type 2 diabetes"),
@@ -139,6 +143,12 @@ EXAMPLES_LIVE = [
             EX(extraction_class="StudyObjective", extraction_text=(
                 "We aimed to identify genetic determinants of blood lipid "
                 "traits in 1,200 European individuals."
+            )),
+            EX(extraction_class="StudyPhenotype", extraction_text="blood lipid traits"),
+            EX(extraction_class="StudyOutcome", extraction_text=(
+                "In this cohort, rs429358 was associated with LDL cholesterol "
+                "levels (P=0.008), rs7412 with total cholesterol levels (P=2.0 "
+                "x 10^-4), and rs11136000 with HDL cholesterol levels (P=0.03)."
             )),
             EX(extraction_class="SNPID", extraction_text="rs429358"),
             EX(extraction_class="Phenotype",
@@ -191,6 +201,11 @@ EXAMPLES_LIVE = [
                 "To test whether rs5555 is associated with type 2 diabetes risk "
                 "across populations."
             )),
+            EX(extraction_class="StudyPhenotype", extraction_text="type 2 diabetes"),
+            EX(extraction_class="StudyOutcome", extraction_text=(
+                "The association replicated in an independent cohort of 200 "
+                "European cases and 180 controls (P=0.01)."
+            )),
             EX(extraction_class="SNPID", extraction_text="rs5555"),
             EX(extraction_class="Phenotype", extraction_text="type 2 diabetes"),
             EX(extraction_class="Pvalue", extraction_text="P=0.0002"),
@@ -228,6 +243,12 @@ EXAMPLES_LIVE = [
             EX(extraction_class="StudyObjective", extraction_text=(
                 "We conducted a meta-analysis to clarify whether IL6 and TNF "
                 "promoter variants influence rheumatoid arthritis susceptibility."
+            )),
+            EX(extraction_class="StudyPhenotype", extraction_text="rheumatoid arthritis"),
+            EX(extraction_class="StudyOutcome", extraction_text=(
+                "Across 3,400 cases and 4,100 controls, rs1800795 was associated "
+                "with rheumatoid arthritis (OR=1.18, 95% CI 1.07-1.30, P=0.001), "
+                "whereas rs1800629 showed no association."
             )),
             EX(extraction_class="SNPID", extraction_text="rs1800795"),
             EX(extraction_class="Phenotype",
@@ -268,6 +289,8 @@ def build_associations(extractions: list) -> dict:
     """
     associations, current = [], {}
     study_objective = None
+    study_outcome = None
+    study_phenotypes = []
     orphan = {"PatientSize": None, "ControlSize": None, "Ethnicity": None}
 
     def blank():
@@ -282,6 +305,7 @@ def build_associations(extractions: list) -> dict:
                 associations.append(current)
             current = blank()
             current["SNPID"] = text
+            current["_snp_pos"] = item.get("start")
         elif cls == "PHENOTYPE":
             current["Phenotype"] = text
         elif cls == "PVALUE":
@@ -290,18 +314,33 @@ def build_associations(extractions: list) -> dict:
             current["OR"] = text
         elif cls == "SENTENCE":
             current["Sentence"] = text
+            current["_sent_pos"] = item.get("start")
         elif cls == "PATIENTSIZE":
             (current if current.get("SNPID") else orphan)["PatientSize"] = text
         elif cls == "CONTROLSIZE":
             (current if current.get("SNPID") else orphan)["ControlSize"] = text
         elif cls == "ETHNICITY":
             (current if current.get("SNPID") else orphan)["Ethnicity"] = text
+        elif cls == "STUDYPHENOTYPE":
+            if text.lower() not in {p.lower() for p in study_phenotypes}:
+                study_phenotypes.append(text)
+        elif cls == "STUDYOUTCOME":
+            if study_outcome is None:
+                study_outcome = text
         elif cls == "STUDYOBJECTIVE":
             if study_objective is None:
                 study_objective = text
 
     if current.get("SNPID"):
         associations.append(current)
+
+    # The model emits SNPs at their first mention (often the objective
+    # sentence), so group rows by where their evidence sentence sits in the
+    # abstract, then by the SNP's own position within it.
+    def pos(a, key):
+        v = a.pop(key, None)
+        return v if v is not None else float("inf")
+    associations.sort(key=lambda a: (pos(a, "_sent_pos"), pos(a, "_snp_pos")))
 
     backfill_shared_cohort(associations)
     backfill_shared_phenotype(associations)
@@ -317,7 +356,24 @@ def build_associations(extractions: list) -> dict:
         }
 
     return {"associations": associations, "study_objective": study_objective,
-            "paper_level": paper_level}
+            "study_phenotypes": study_phenotypes,
+            "study_outcome": study_outcome, "paper_level": paper_level}
+
+
+def order_rows_by_appearance(rows: list, abstract: str) -> list:
+    """Order rows by where their EvidenceSentence first occurs in the abstract.
+    LangExtract offsets are unreliable for repeated or lightly-reworded
+    sentences, so locate the sentence ourselves. Stable: rows sharing a
+    sentence (or whose sentence isn't found) keep their emitted order."""
+    squash = lambda t: re.sub(r"\s+", " ", t or "").strip().lower()
+    text = squash(abstract)
+
+    def key(row):
+        sent = squash(row.get("EvidenceSentence"))
+        i = text.find(sent) if sent else -1
+        return i if i >= 0 else float("inf")
+
+    return sorted(rows, key=key)
 
 
 def backfill_shared_cohort(associations: list) -> None:
