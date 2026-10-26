@@ -1,0 +1,44 @@
+Error category,Method,PMID,Ground truth,Prediction,Reason
+Abstract-level errors,Rule-Based,11,"rs4680
+P=0.03, OR=1.42",No output,nothing extracted from abstract
+Abstract-level errors,LangExtract Gemini,104,"rs12255372
+P=0.013, OR=1.69",No output,nothing extracted from abstract
+Abstract-level errors,LangExtract Local,12,"rs1056836
+P=0.04, OR=0.31",No output,nothing extracted from abstract
+SNP identification errors,Rule-Based,34,"rs4680
+P=0.015, OR=0.6",No output,SNP not detected
+SNP identification errors,LangExtract Gemini,118,"rs1255372
+P=0.021, OR=1.5",No output,SNP not detected
+SNP identification errors,LangExtract Local,118,"rs1255372
+P=0.021, OR=1.5",No output,SNP not detected
+Incorrect P-values,Rule-Based,12,"rs2551188
+P=0.008, OR=0.64","rs2551188
+P=0.04, OR=–",P-value wrong
+Incorrect P-values,LangExtract Gemini,95,"rs2066845
+P=0.000262, OR=14.117","rs2066845
+P=2.62, OR=14.117",P-value wrong
+Incorrect P-values,LangExtract Local,2,"rs7521902
+P=0.0119, OR=1.56","rs7521902
+P=2.23e-09, OR=1.56",P-value wrong
+Incorrect odds ratios,Rule-Based,4,"rs62638690
+P=0.02, OR=0.47","rs62638690
+P=0.02, OR=–",OR not detected
+Incorrect odds ratios,LangExtract Local,31,"rs12255372
+P=7.6e-28, OR=1.6","rs12255372
+P=7.6e-28, OR=–",OR not detected
+Multiple-association errors,Rule-Based,2,"rs1250248 (3 GT associations)
+P=3.89e-09, OR=–
+P=0.0119, OR=1.56
+P=0.000312, OR=2.15","rs1250248 (2 of 3 extracted)
+P=3.89e-09, OR=–
+P=0.000312, OR=2.15",Association missed; SNP found elsewhere
+Multiple-association errors,LangExtract Gemini,67,"rs17782313 (3 GT associations)
+P=0.007, OR=1.22
+P=0.000517, OR=–
+P=6.07e-06, OR=1.22","rs17782313 (1 of 3 extracted)
+P=0.007, OR=1.22",Association missed; SNP found elsewhere
+Multiple-association errors,LangExtract Local,30,"rs7903146 (3 GT associations)
+P=0.009, OR=1.55
+P=0.005, OR=–
+P=0.007, OR=–","rs7903146 (1 of 3 extracted)
+P=0.009, OR=1.55",Association missed; SNP found elsewhere
