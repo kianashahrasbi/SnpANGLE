@@ -486,11 +486,19 @@ def build_error_table(gt_df, pred_df, method_name,
             leftover = [pred_list[pj] for pj in range(n_pred)
                         if pj not in used_pred and pred_list[pj][0] == g_snp]
 
-            # sorting based on whether the OR matches
-            # Sort the predictions in leftover so that the prediction with an OR matching the GT OR comes first.
-            # If OR doesn't distinguish them, prefer the one that has a P-value.
-            # looking at the prediction
-            leftover.sort(key=lambda t: (not equal_numeric(g_or, t[2]), t[1] is None))
+            # Sort leftover so the prediction carrying this GT row's own P-value comes first (a row
+            # whose P was extracted correctly but whose OR failed is never "P-value wrong"), then
+            # one whose OR matches, then one that has a P-value at all.
+            leftover.sort(key=lambda t: (not equal_numeric(g_p, t[1]),
+                                         not equal_numeric(g_or, t[2]), t[1] is None))
+            if leftover and not equal_numeric(g_p, leftover[0][1]):
+                # No leftover carries this row's P. Drop leftovers that carry the P of another
+                # still-unmatched GT row of this SNP: they belong to that row, so this row has
+                # no prediction of its own (a missed association, not a wrong P-value).
+                other_ps = [o_p for gj, (o_snp, o_p, _, _) in enumerate(gt_list)
+                            if gj != gi and o_snp == g_snp]
+                leftover = [t for t in leftover
+                            if not any(equal_numeric(t[1], o_p) for o_p in other_ps)]
 
 
             # If the model found the SNP, show the SNP. 
@@ -550,7 +558,15 @@ def build_error_table(gt_df, pred_df, method_name,
             # Find all GT associations that have the same SNP as the current prediction AND haven't already been matched.
             leftover_gt = [gt_list[gi] for gi in range(n_gt)
                            if gi not in matched_gi and gt_list[gi][0] == p_snp]
-            leftover_gt.sort(key=lambda t: (not equal_numeric(p_or, t[2]), t[1] is None))
+            leftover_gt.sort(key=lambda t: (not equal_numeric(p_p, t[1]),
+                                            not equal_numeric(p_or, t[2]), t[1] is None))
+            if leftover_gt and not equal_numeric(p_p, leftover_gt[0][1]):
+                # Mirror of the FN side: drop GT rows whose P is carried by another unused
+                # prediction of this SNP; they are that prediction's, not this one's.
+                other_ps = [o_p for pk, (o_snp, o_p, _, _) in enumerate(pred_list)
+                            if pk != pj and o_snp == p_snp]
+                leftover_gt = [t for t in leftover_gt
+                               if not any(equal_numeric(t[1], o_p) for o_p in other_ps)]
 
 
             g_snp = p_snp if snp_in_gt else None
@@ -567,6 +583,12 @@ def build_error_table(gt_df, pred_df, method_name,
                 # Mirror of the FN-side fix: P may be None on both sides and still be
                 # a real match, so this must be checked before assuming a mismatch.
                 reason = "SNP correct; OR not detected" if p_or is None else "SNP correct; OR wrong"
+            elif any(gt_list[gi][0] == p_snp and equal_numeric(p_p, gt_list[gi][1])
+                     for gi in matched_gi):
+                # Mirror of the FN-side duplicate branch: this prediction repeats the SNP+P
+                # of a GT row that is already matched, so it is a redundant copy of a
+                # correct association — not a wrong P-value for some other GT row.
+                reason = "SNP correct; extra prediction, all GT rows for it matched"
             elif p_p is None:
                 reason = "SNP correct; P-value not detected"
             else:

@@ -11,15 +11,15 @@ SNP identification errors,LangExtract Gemini,118,"rs1255372
 P=0.021, OR=1.5",No output,SNP not detected
 SNP identification errors,LangExtract Local,118,"rs1255372
 P=0.021, OR=1.5",No output,SNP not detected
-Incorrect P-values,Rule-Based,12,"rs2551188
-P=0.008, OR=0.64","rs2551188
-P=0.04, OR=–",P-value wrong
+Incorrect P-values,Rule-Based,30,"rs7901695
+P=0.009, OR=1.55","rs7901695
+P=0.008, OR=1.53",P-value wrong
 Incorrect P-values,LangExtract Gemini,95,"rs2066845
 P=0.000262, OR=14.117","rs2066845
 P=2.62, OR=14.117",P-value wrong
-Incorrect P-values,LangExtract Local,2,"rs7521902
-P=0.0119, OR=1.56","rs7521902
-P=2.23e-09, OR=1.56",P-value wrong
+Incorrect P-values,LangExtract Local,30,"rs7901695
+P=0.009, OR=1.55","rs7901695
+P=0.05, OR=1.51",P-value wrong
 Incorrect odds ratios,Rule-Based,4,"rs62638690
 P=0.02, OR=0.47","rs62638690
 P=0.02, OR=–",OR not detected
