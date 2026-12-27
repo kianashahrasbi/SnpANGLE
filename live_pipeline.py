@@ -423,25 +423,54 @@ def compute_cohort_size(patient_size, control_size):
     return (p or 0) + (c or 0)
 
 
-_P_PREFIX_RE = re.compile(r'^\s*p\s*[<=>≤≥]\s*', re.IGNORECASE)
+_P_CHARS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻×*·−–", "0123456789-xx.--")
+_P_MARKUP_RE = re.compile(r'</?(?:formula|sup|sub)\b[^>]*>')
+_NUM = r'\d*\.?\d+'
+# "3.2 x 10^-5", "3.2 x 10(-5)", "3.2 x 10-5", "3.2 x 10^{-5}"
+_P_SCI_RE = re.compile(rf'({_NUM})\s*x\s*10\s*[\^({{]*\s*([+-]?)\s*(\d+)[)}}]*')
+# "7.77e(-7)", "7.77 e-7"
+_P_ENOTE_RE = re.compile(rf'({_NUM})\s*e\s*\(?\s*([+-]?)\s*(\d+)\)?')
+# "10^-5", "10(-17)", "10-20" (a p-value cannot be 10 to 20, so this is 10^-20)
+_P_POW10_RE = re.compile(r'(?<![\d.])10\s*[\^({]*\s*-\s*(\d+)(?![\d.])[)}]*')
+_PNUM = rf'({_NUM}(?:e[+-]?\d+)?)'
+_P_BETWEEN_RE = re.compile(rf'{_PNUM}\s*[<≤]=?\s*p[^<≤>≥=]*[<≤]=?\s*{_PNUM}')
+_P_RANGE_RE = re.compile(rf'{_PNUM}\s*(?:-|to|and)\s*{_PNUM}')
+_P_AFTER_OP_RE = re.compile(rf'[<>=≤≥]\s*{_PNUM}')
+_P_NUM_RE = re.compile(_PNUM)
+
+
+def parse_p_bounds(raw):
+    """Parse a p-value as written into (low, high); a single value gives
+    low == high. None if there is no number that can be a p-value (0 to 1)."""
+    if raw is None:
+        return None
+    s = _P_MARKUP_RE.sub("", str(raw).lower().translate(_P_CHARS))
+    # Rewrite every exponent style as plain e-notation before looking for ranges,
+    # so the exponent is never mistaken for the end of a range.
+    s = _P_SCI_RE.sub(r'\1e\2\3', s)
+    s = _P_ENOTE_RE.sub(r'\1e\2\3', s)
+    s = _P_POW10_RE.sub(r'1e-\1', s)
+
+    m = _P_BETWEEN_RE.search(s)
+    if not m and "respectively" not in s:
+        m = _P_RANGE_RE.search(s)
+        # "0.045 and 0.032" lists two results; only "between a and b" is a range.
+        if m and "and" in m.group(0) and "between" not in s:
+            m = None
+    if m:
+        low, high = sorted((float(m.group(1)), float(m.group(2))))
+    else:
+        m = _P_AFTER_OP_RE.search(s) or _P_NUM_RE.search(s)
+        if not m:
+            return None
+        low = high = float(m.group(1))
+    return (low, high) if high <= 1 else None
 
 
 def normalize_p(raw):
-    if raw is None:
+    """A p-value as one float; a range becomes its midpoint."""
+    bounds = parse_p_bounds(raw)
+    if bounds is None:
         return None
-    s = _P_PREFIX_RE.sub("", str(raw).strip())
-    try:
-        return float(s)
-    except ValueError:
-        pass
-    m = re.search(r'([\d.]+)\s*[x×*]\s*10\s*[\^(]?\s*(-?\d+)', s, re.IGNORECASE)
-    if m:
-        try:
-            return float(m.group(1)) * (10 ** int(m.group(2)))
-        except ValueError:
-            return None
-    nums = re.findall(r'\d+(?:\.\d+)?(?:[eE]-?\d+)?', s)
-    if nums:  # e.g. "0.01 < P < 0.05" -> midpoint
-        vals = [float(n) for n in nums]
-        return (min(vals) + max(vals)) / 2
-    return None
+    low, high = bounds
+    return low if low == high else (low + high) / 2

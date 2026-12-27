@@ -12,7 +12,7 @@ import retriever
 import europe_pmc
 import cache
 from live_pipeline import (PROMPT_LIVE, EXAMPLES_LIVE, LIVE_FIELDS,
-                           build_associations, get_api_key, normalize_p,
+                           build_associations, get_api_key, parse_p_bounds,
                            order_rows_by_appearance)
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv()
@@ -41,16 +41,32 @@ def _norm_title(title: str) -> str:
 LANGEXTRACT_FIELDS = LIVE_FIELDS
 
 
+_P_LABEL_RE = re.compile(r'\s*\((?:not significant|borderline)\)$')
+
+
 def format_pvalue_display(raw: str | None) -> str:
+    """The p-value as written, labelled if it is not clearly below 0.05. Safe to
+    re-apply to an already labelled value."""
     if not raw:
         return ""
-    numeric = normalize_p(raw)
-    # "P<0.05" / "p ≤ 0.05" is an upper bound: the true p is below it, so it is significant.
-    if re.match(r'^\s*p\s*[<≤]', raw, re.IGNORECASE) and numeric is not None and numeric <= 0.05:
+    raw = _P_LABEL_RE.sub("", raw)
+    bounds = parse_p_bounds(raw)
+    if bounds is None:
         return raw
-    if numeric is not None and numeric >= 0.05:
+    low, high = bounds
+    if low < 0.05 < high:  # a range that crosses the threshold
+        return f"{raw} (borderline)"
+    # "P<0.05" / "p ≤ 0.05" is an upper bound: the true p is below it, so it is significant.
+    if re.match(r'^\s*p\s*[<≤]', raw, re.IGNORECASE) and high <= 0.05:
+        return raw
+    if low >= 0.05:
         return f"{raw} (not significant)"
     return raw
+
+
+def relabel_pvalues(rows: list) -> list:
+    """Refresh labels on cached rows, which were stored with the label of their day."""
+    return [{**row, "Pvalue": format_pvalue_display(row.get("Pvalue"))} for row in rows]
 
 
 FIELDS_SIGNATURE = cache.fields_signature(PROMPT_LIVE, LANGEXTRACT_FIELDS)
@@ -175,7 +191,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
     for model_id in GEMINI_FALLBACK_MODELS:
         cached = cache.get_extraction(pmid, model_id, FIELDS_SIGNATURE)
         if cached is not None:
-            return model_id, cached["rows"], cached["visualization"], True
+            return model_id, relabel_pvalues(cached["rows"]), cached["visualization"], True
 
     
     preferred = cache.get_preferred_model()
@@ -453,7 +469,7 @@ def extract_route():
                 "cached": True,
                 "model": model_id,
                 "elapsed_seconds": 0.0,
-                "associations": order_rows_by_appearance(hit["rows"], abstract),
+                "associations": order_rows_by_appearance(relabel_pvalues(hit["rows"]), abstract),
                 "has_visualization": bool(hit["visualization"]),
             })
 

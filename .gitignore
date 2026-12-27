@@ -10,3 +10,15 @@ predictions/*
 !predictions/*.csv
 .snpangle_cache/
 cache/
+
+# Timing & cost experiment (local only)
+TIMING_COST_EXPERIMENT.md
+timing_cost_final_table.py
+timing_cost_final_table_48.py
+cost_time_efficiency_new.ipynb
+predictions/timing_95_all_methods.csv
+predictions/timing_cost_final_table.csv
+predictions/timing_cost_final_table_48.csv
+
+# Paper drafts (local only)
+paper/

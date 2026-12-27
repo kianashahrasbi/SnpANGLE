@@ -189,6 +189,62 @@
       z-index: 250;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions .btn-usage {
+      white-space: nowrap;
+    }
+
+    .usage-panel.help-panel {
+      width: 400px;
+      padding: 18px 20px;
+    }
+
+    .help-panel .usage-panel-header {
+      font-size: 17px;
+      color: var(--heading-color);
+    }
+
+    .help-steps {
+      padding-left: 20px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .help-steps li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .help-steps li::marker {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .help-note {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 0 1rem; }
+      .header-actions { gap: 6px; }
+      .header-actions .btn-usage { padding: 0 9px; font-size: 12px; }
+      .usage-panel.help-panel {
+        position: fixed;
+        top: 56px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+      }
+    }
+
     .usage-panel-header {
       font-family: var(--heading);
       font-weight: 600;
@@ -495,8 +551,6 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
 
     .field input,
@@ -703,6 +757,26 @@
       border-radius: 12px;
       padding: 8px 16px;
       box-shadow: var(--shadow-sm);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .stat:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .stat:focus-visible {
+      outline: 3px solid rgba(26, 124, 198, 0.4);
+      outline-offset: 2px;
+    }
+
+    .stat:disabled {
+      cursor: default;
+      opacity: 0.6;
     }
 
     .stat b {
@@ -713,18 +787,18 @@
       line-height: 1;
     }
 
-    .stat.stat-primary {
-      background: var(--grad);
-      border-color: transparent;
+    .stat.stat-preprint b {
+      color: #c2410c;
+    }
+
+    .stat.active {
+      background: var(--heading-color);
+      border-color: var(--heading-color);
       color: rgba(255, 255, 255, 0.85);
     }
 
-    .stat.stat-primary b {
+    .stat.active b {
       color: #fff;
-    }
-
-    .stat.stat-preprint b {
-      color: #c2410c;
     }
 
     .query-details {
@@ -777,8 +851,6 @@
       color: var(--muted);
       font-size: 10.5px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
       padding: 8px 14px 0;
     }
 
@@ -934,7 +1006,7 @@
       background: var(--surface-solid);
     }
 
-    thead th:nth-child(1) { width: 90px; }   /* PMID */
+    thead th:nth-child(1) { width: 120px; }   /* PMID */
     thead th:nth-child(2) { width: 220px; }  /* Title */
     thead th:nth-child(3) { width: 140px; }  /* Journal */
     thead th:nth-child(4) { width: 160px; }  /* Authors */
@@ -951,8 +1023,6 @@
       text-align: left;
       font-weight: 600;
       font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: #4a5878;
       white-space: nowrap;
     }
@@ -991,19 +1061,18 @@
       text-decoration: underline;
     }
 
-    .source-badge {
-      display: inline-block;
+    .source-label {
+      display: block;
       margin-top: 6px;
       font-family: var(--sans);
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .source-label.preprint {
       color: #c2410c;
-      background: #fff4ea;
-      border: 1px solid #fed7b5;
-      border-radius: 999px;
-      padding: 1px 8px;
     }
 
     .td-title {
@@ -1014,26 +1083,11 @@
     }
 
     .rs-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      display: inline-block;
       margin-top: 6px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.03em;
       color: var(--green);
-      background: var(--green-lt);
-      border: 1px solid #a7f3d0;
-      border-radius: 999px;
-      padding: 1px 8px;
-    }
-
-    .rs-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
     }
 
     .td-journal {
@@ -1210,6 +1264,7 @@
       border-left: 1px solid var(--border);
       z-index: 350;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 0 1.5rem 1.75rem;
       box-shadow: -12px 0 32px -24px rgba(19, 38, 78, 0.35);
       animation: slideIn 0.25s ease both;
@@ -1243,6 +1298,18 @@
       body.panel-open #results-section {
         width: min(1560px, calc(100vw - 2rem));
       }
+    }
+
+    /* Keeps the panel 1px scrollable even when its content is short: some browsers
+       only apply overscroll-behavior to elements that can actually scroll. */
+    #extract-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: calc(100% + 1px);
+      pointer-events: none;
     }
 
     #extract-panel::before {
@@ -1320,8 +1387,6 @@
       font-family: var(--sans);
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 4px;
     }
@@ -1358,33 +1423,6 @@
       border-radius: var(--radius);
       line-height: 1.5;
       margin-bottom: 1rem;
-    }
-
-    .extract-status-plain {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      margin-bottom: 1rem;
-    }
-
-    .extract-status-plain.ok {
-      color: var(--green);
-      background: var(--green-lt);
-      border-color: #a7f3d0;
-    }
-
-    .extract-status-plain.ok::before {
-      content: "✓";
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1;
     }
 
     .extract-note {
@@ -1451,15 +1489,11 @@
     }
 
     .extract-elapsed {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       color: var(--accent-dk);
-      background: #fff;
-      border: 1px solid var(--border2);
-      border-radius: 999px;
-      padding: 2px 10px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .btn-extract.running {
@@ -1507,23 +1541,6 @@
       letter-spacing: 0;
     }
 
-    .assoc-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      margin-right: 8px;
-      border-radius: 999px;
-      background: var(--grad);
-      color: #fff;
-      font-family: var(--sans);
-      font-size: 11.5px;
-      font-weight: 700;
-      vertical-align: 1px;
-    }
-
     .assoc-block td {
       padding: 9px 14px;
       border-bottom: 1px solid #eef2f8;
@@ -1549,23 +1566,16 @@
     .assoc-block .f-label {
       font-size: 10.5px;
       font-weight: 600;
-      text-transform: uppercase;
       color: var(--muted);
       background: #fafbfe;
-      letter-spacing: 0.07em;
       width: 28%;
     }
 
     .snp-chip {
-      display: inline-block;
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--accent-dk);
-      background: var(--accent-lt);
-      border: 1px solid #bcdcf2;
-      border-radius: 6px;
-      padding: 1px 8px;
     }
 
     .evidence-quote {
@@ -1691,12 +1701,37 @@
       <img src="{{ url_for('dna_logo_image') }}" alt="">
       SnpANGLE
     </a>
+    <div class="header-actions">
+    <div class="usage-wrap" id="helpWrap">
+      <button type="button" class="btn-usage" id="helpBtn" aria-expanded="false" aria-controls="helpPanel"
+        onclick="setHelpOpen(!helpOpen)">How it works</button>
+      <div class="usage-panel help-panel" id="helpPanel">
+        <div class="usage-panel-header">How it works</div>
+        <ol class="help-steps">
+          <li><strong>Search.</strong> Choose Disease / Trait or SNP ID, type your term (e.g. diabetes or
+            rs7903146) and click Search PubMed. You can also set a year range, or use Max results
+            to get only the latest papers (e.g. 100 for the 100 newest). Europe PMC preprints are searched too.</li>
+          <li><strong>Narrow the results.</strong> Click the counts above the table to show all papers, only PubMed
+            or only Europe PMC preprints. You can also filter by text or year, sort, or show only papers that
+            mention a SNP.</li>
+          <li><strong>Extract.</strong> Click Extract next to a paper. AI reads its abstract and lists the SNPs,
+            phenotypes, p-values, odds ratios and cohort details it finds. This can take a few minutes.</li>
+          <li><strong>Check the highlights.</strong> Below the extracted details, use Play, Previous and Next to see
+            where each one was found in the abstract.</li>
+          <li><strong>Export.</strong> Click Export CSV to download the papers currently listed. Extracted details
+            are not included in the file.</li>
+        </ol>
+        <p class="help-note">Only abstracts are read, not full papers. AI can make mistakes, so check important
+          values against the original paper.</p>
+      </div>
+    </div>
     <div class="usage-wrap">
       <button class="btn-usage" id="usageBtn" onclick="toggleUsagePanel()">Usage</button>
       <div class="usage-panel" id="usagePanel">
         <div class="usage-panel-header">Gemini free-tier usage today</div>
         <div id="usageContent">Loading ...</div>
       </div>
+    </div>
     </div>
   </header>
 
@@ -1733,15 +1768,15 @@
 
       <div class="filters">
         <div class="field">
-          <label>From Year</label>
+          <label>From year</label>
           <input type="number" id="year1" placeholder="e.g. 2000" min="2000" max="2026">
         </div>
         <div class="field">
-          <label>To Year</label>
+          <label>To year</label>
           <input type="number" id="year2" placeholder="e.g. 2026" min="2000" max="2026">
         </div>
         <div class="field">
-          <label>Max Results</label>
+          <label>Max results</label>
           <select id="maxResults" onchange="onMaxResultsChange()">
             <option value="10">10</option>
             <option value="100">100</option>
@@ -1784,11 +1819,11 @@
         <summary>Show search queries</summary>
         <div class="query-details-body">
           <div class="query-box">
-            <div class="q-label">PubMed Query</div>
+            <div class="q-label">PubMed query</div>
             <div class="q-text" id="queryText"></div>
           </div>
           <div class="query-box" id="epmcQueryBox" style="display:none;">
-            <div class="q-label">Europe PMC Query (Preprints)</div>
+            <div class="q-label">Europe PMC query (preprints)</div>
             <div class="q-text" id="epmcQueryText"></div>
           </div>
         </div>
@@ -1828,9 +1863,9 @@
           <option value="date">Sort: Most recent</option>
           <option value="citations">Sort: Most cited</option>
         </select>
-        <label class="evidence-toggle" id="evidenceToggleLabel" title="Only show papers with an rs ID in the abstract.">
+        <label class="evidence-toggle" id="evidenceToggleLabel" title="Show only papers whose abstract mentions at least one SNP ID, e.g. rs7903146.">
           <input type="checkbox" id="evidenceFilter" onchange="onEvidenceToggleChange()">
-          Papers with rs ID
+          Only papers that mention a SNP
         </label>
       </div>
       <div class="table-wrap">
@@ -1862,6 +1897,7 @@
     let filteredRows = [];
     // pmids that survive the combined max_results trim across PubMed + Europe PMC; null means nothing was trimmed (keep everything).
     let budgetKeptIds = null;
+    let sourceFilter = 'all';
     let currentPage = 1;
     const PAGE_SIZE = 100;
     let currentMeta = {};
@@ -1950,6 +1986,7 @@
       allRows = [];
       filteredRows = [];
       budgetKeptIds = null;
+      sourceFilter = 'all';
       currentPage = 1;
       document.getElementById('tableSearch').value = '';
       document.getElementById('tableSearchClear').style.display = 'none';
@@ -2050,12 +2087,16 @@
       }
       const shownTotal = shownPubmed + shownPreprint;
 
-      let summary = `<span class="stat stat-primary"><b>${n(shownTotal)}</b> papers shown</span>`
-                  + `<span class="stat"><b>${n(shownPubmed)}</b> from PubMed</span>`;
+      const statBtn = (source, count, label, cls = '') =>
+        `<button type="button" class="stat ${cls}" data-source="${source}" onclick="setSourceFilter('${source}')"`
+        + `${count ? '' : ' disabled'}><b>${n(count)}</b> ${label}</button>`;
+      let summary = statBtn('all', shownTotal, 'papers in total')
+                  + statBtn('pubmed', shownPubmed, 'from PubMed');
       if (preprintTotal || preprintFetched) {
-        summary += `<span class="stat stat-preprint"><b>${n(shownPreprint)}</b> preprints · Europe PMC</span>`;
+        summary += statBtn('preprint', shownPreprint, 'preprints from Europe PMC', 'stat-preprint');
       }
       document.getElementById('resultSummary').innerHTML = summary;
+      markActiveSource();
       document.getElementById('queryText').textContent = msg.query || '';
 
       const epmcBox = document.getElementById('epmcQueryBox');
@@ -2080,6 +2121,21 @@
       return [...rows].sort((a, b) => (b.citation_count || 0) - (a.citation_count || 0));
     }
 
+    // Source filter: the three count buttons above the table ('all' | 'pubmed' | 'preprint').
+    function setSourceFilter(source) {
+      sourceFilter = source;
+      markActiveSource();
+      filterTable();
+    }
+
+    function markActiveSource() {
+      document.querySelectorAll('#resultSummary .stat').forEach(b => {
+        const on = b.dataset.source === sourceFilter;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    }
+
     function onEvidenceToggleChange() {
       document.getElementById('evidenceToggleLabel').classList.toggle(
         'active', document.getElementById('evidenceFilter').checked);
@@ -2095,6 +2151,7 @@
 
       filteredRows = allRows.filter(r => {
         if (budgetKeptIds && !budgetKeptIds.has(r.pmid)) return false;
+        if (sourceFilter !== 'all' && (r.source || 'pubmed') !== sourceFilter) return false;
         const textMatch = !q || (
           (r.title || '').toLowerCase().includes(q) ||
           (r.journal || '').toLowerCase().includes(q) ||
@@ -2150,7 +2207,9 @@
         <tr>
           <td class="td-pmid">
             <a href="${esc(r.url || ('https://www.ncbi.nlm.nih.gov/pubmed/' + encodeURIComponent(r.pmid)))}" target="_blank" rel="noopener">${esc(r.pmid)}</a>
-            ${r.source === 'preprint' ? '<br><span class="source-badge">preprint</span>' : ''}
+            ${r.source === 'preprint'
+              ? '<span class="source-label preprint">Europe PMC<br>(preprint)</span>'
+              : '<span class="source-label">PubMed</span>'}
           </td>
           <td class="td-title">${esc(r.title)}${r.has_snp_evidence ? '<br><span class="rs-badge" title="An rs ID appears in the abstract">rsID in abstract</span>' : ''}</td>
           <td class="td-journal">${esc(r.journal)}</td>
@@ -2277,6 +2336,24 @@
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
+    let helpOpen = false;
+
+    function setHelpOpen(open) {
+      helpOpen = open;
+      document.getElementById('helpPanel').style.display = open ? 'block' : 'none';
+      const btn = document.getElementById('helpBtn');
+      btn.classList.toggle('active', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (helpOpen && !document.getElementById('helpWrap').contains(e.target)) setHelpOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (helpOpen && e.key === 'Escape') setHelpOpen(false);
+    });
 
     let usagePanelOpen = false;
 
@@ -2482,6 +2559,77 @@
     let extractHasViz = false;
     let extractVizKey = null;
 
+    // LangExtract ships its own button styling. Restyle the controls at display time
+    // so cached visualizations match the app too.
+    const VIZ_THEME = `
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+      <style>
+        .lx-controls { background: #f4f7fd; border: 1px solid #dbe3f1; border-radius: 9px; margin-bottom: 0;
+          font-family: 'Inter', system-ui, sans-serif; }
+        .lx-control-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+          height: 36px; padding: 0 14px; background: #fff; color: #1c3c73; border: 1.5px solid #1c3c73;
+          border-radius: 10px; font: 600 13px 'Inter', system-ui, sans-serif; white-space: nowrap;
+          transition: background 0.15s, color 0.15s; }
+        .lx-control-btn:hover { background: #e8f3fb; }
+        .lx-control-btn:focus-visible { outline: 3px solid rgba(26, 124, 198, 0.4); outline-offset: 2px; }
+        .lx-control-btn:first-child { min-width: 92px; background: #1c3c73; color: #fff; }
+        .lx-control-btn:first-child:hover { background: #0c4f82; border-color: #0c4f82; }
+        .lx-control-btn svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+        .lx-progress-slider { background: #dbe3f1; accent-color: #1a7cc6; }
+        .lx-progress-slider::-webkit-slider-thumb { background: #1a7cc6; }
+        .lx-progress-slider::-moz-range-thumb { background: #1a7cc6; }
+        .lx-status-text { color: #5f6b85; }
+      </style>
+      <script>
+        (function () {
+          const icon = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+          const PLAY = icon('M7 4l13 8-13 8z') + 'Play';
+          const PAUSE = icon('M6 4h4v16H6zM14 4h4v16h-4z') + 'Pause';
+          const [play, prev, next] = document.querySelectorAll('.lx-control-btn');
+          if (!play || !prev || !next) return;
+          prev.innerHTML = icon('M5 4h3v16H5zM20 4v16L9 12z') + 'Previous';
+          next.innerHTML = 'Next' + icon('M16 4h3v16h-3zM4 4l11 8-11 8z');
+          // LangExtract rewrites the Play label as plain text on every step, so put the icon back each time.
+          const paint = () => {
+            if (!play.querySelector('svg')) play.innerHTML = play.textContent.includes('Pause') ? PAUSE : PLAY;
+          };
+          new MutationObserver(paint).observe(play, { childList: true });
+          paint();
+        })();
+      <\/script>`;
+
+    // LangExtract creates one step per association, so a phrase shared by several associations
+    // yields several steps on the same words and Next looks stuck. Merge them into one step.
+    function mergeVizSteps(html) {
+      const m = html.match(/const extractions = (\[.*\]);$/m);
+      if (!m) return html;
+      let steps;
+      try { steps = JSON.parse(m[1]); } catch (_) { return html; }
+
+      const bySpan = new Map();
+      const newIndex = new Map();
+      steps.forEach((x, i) => {
+        const key = `${x.startPos}-${x.endPos}`;
+        if (!bySpan.has(key)) {
+          newIndex.set(i, bySpan.size);
+          bySpan.set(key, { ...x, index: bySpan.size, details: new Set() });
+        }
+        bySpan.get(key).details.add(x.attributesHtml);
+      });
+      const merged = [...bySpan.values()].map(({ details, ...x }) =>
+        ({ ...x, attributesHtml: [...details].join('') }));
+
+      return html
+        .replace(m[0], () => `const extractions = ${JSON.stringify(merged)};`)
+        .replace(/(<span class="lx-highlight[^"]*") data-idx="(\d+)"/g, (_, tag, i) =>
+          newIndex.has(+i) ? `${tag} data-idx="${newIndex.get(+i)}"` : tag)
+        .replace(/(id="progressSlider"[^>]*max=")\d+/, (_, tag) => tag + (merged.length - 1));
+    }
+
+    function themeViz(html) {
+      return mergeVizSteps(html) + VIZ_THEME;
+    }
+
     function updateExtractTitleState() {
       // The visualization is shown inline under the table;
       // the panel title stays a plain, non-interactive heading.
@@ -2493,7 +2641,7 @@
 
     function renderPanelView() {
       const contentEl = document.getElementById('extractContent');
-      contentEl.innerHTML = _extractStatusHtml + _extractTableHtml;
+      contentEl.innerHTML = _extractTableHtml;
       if (!extractHasViz) return;
 
       const section = document.createElement('div');
@@ -2506,7 +2654,7 @@
 
       if (extractVizHtml) {
         body.innerHTML = '<div class="viz-frame-wrap"><iframe sandbox="allow-scripts"></iframe></div>';
-        body.querySelector('iframe').srcdoc = extractVizHtml;
+        body.querySelector('iframe').srcdoc = themeViz(extractVizHtml);
         return;
       }
       body.innerHTML = '<div class="extract-status loading">Loading visualization...</div>';
@@ -2525,7 +2673,6 @@
         });
     }
 
-    let _extractStatusHtml = '';
     let _extractTableHtml = '';
 
     function renderExtractResult(data, methodLabel) {
@@ -2534,10 +2681,6 @@
       extractHasViz = !!data.has_visualization;
       extractVizKey = `${data.pmid}|${data.model}`;
       updateExtractTitleState();
-
-      _extractStatusHtml = data.cached
-        ? '<div class="extract-status-plain ok">Served from cache</div>'
-        : `<div class="extract-status-plain ok">Extracted${data.elapsed_seconds ? ` in ${data.elapsed_seconds}s` : ''}</div>`;
 
       const snpRows = assoc.filter(a => a.SNPID);
       const studyRow = assoc.find(a => !a.SNPID);
@@ -2588,7 +2731,7 @@
       snpRows.forEach((a, idx) => {
         html += `<div class="assoc-block">
           <table>
-            <tr><th colspan="2"><span class="assoc-num">${idx + 1}</span>Association</th></tr>
+            <tr><th colspan="2">Association ${idx + 1}</th></tr>
             <tr><td class="f-label">SNP</td><td><span class="snp-chip">${esc(a.SNPID)}</span></td></tr>
             <tr><td class="f-label">Phenotype</td><td>${esc(a.Phenotype)}</td></tr>
             <tr><td class="f-label">P-value</td><td>${formatPvalueCell(a.Pvalue)}</td></tr>
@@ -2620,9 +2763,11 @@
     function formatPvalueCell(raw) {
       if (raw === null || raw === undefined || raw === '' || raw === 'Not reported') return '—';
       const s = String(raw);
-      const suffix = ' (not significant)';
-      if (s.endsWith(suffix)) {
-        return `${esc(s.slice(0, -suffix.length))}<span style="color:var(--red);font-weight:600;">${esc(suffix)}</span>`;
+      const labels = { ' (not significant)': 'var(--red)', ' (borderline)': '#b45309' };
+      for (const [suffix, color] of Object.entries(labels)) {
+        if (s.endsWith(suffix)) {
+          return `${esc(s.slice(0, -suffix.length))}<span style="color:${color};font-weight:600;">${esc(suffix)}</span>`;
+        }
       }
       return esc(s);
     }
