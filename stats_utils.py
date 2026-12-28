@@ -1,17 +1,3 @@
-"""Statistical confidence
-
-Cluster (abstract-level) bootstrap for confidence intervals on
-precision/recall/F1, plus a paired bootstrap for system-vs-system comparisons
-(ΔF1 with a 95% CI; a CI excluding 0 is the significance call).
-
-Why bootstrap:
-  - F1 is a ratio of pooled match counts, it has no closed-form standard error.
-  - The intrinsic eval set is small (89 abstracts), so asymptotic CIs are
-    unreliable.
-  - Associations are clustered within abstracts (a model tends to get a whole
-    abstract right or wrong), so the resampling unit must be the abstract (PMID),
-    not the individual association row.
-"""
 import numpy as np
 import pandas as pd
 
@@ -24,8 +10,7 @@ LEVELS = ("primary", "strict")
 
 
 def per_pmid_stats(gt_df, pred_df, p_cmp=equal_numeric):
-    """One row per abstract holding the raw counts the bootstrap resamples.
-    """
+    """One row per abstract holding the raw counts the bootstrap resamples."""
     gt_idx, pred_idx = build_index(gt_df), build_index(pred_df)
     pmids = sorted(set(gt_idx) | set(pred_idx))
     recs = []
@@ -73,7 +58,7 @@ def resample_metric(M, G, P, idx, metric, agg):
     if agg == "micro":
         return vec_metric(M[idx].sum(1), G[idx].sum(1), P[idx].sum(1), metric)
     if agg == "macro":
-        per_abstract = vec_metric(M, G, P, metric)      # one value per abstract
+        per_abstract = vec_metric(M, G, P, metric)     
         return per_abstract[idx].mean(1)
     raise ValueError(f"agg must be 'micro' or 'macro', got {agg!r}")
 
@@ -86,8 +71,7 @@ def point(M, G, P, metric, agg):
 
 def bootstrap_ci(stats, level="primary", metric="f1", agg="micro",
                  n_boot=10000, seed=0, ci=95):
-    """Percentile CI for one metric at one match level, resampling abstracts.
-    """
+    """Percentile CI for one metric at one match level, resampling abstracts."""
     M, G, P = count_cols(stats, level)
     n = len(stats)
     idx = np.random.default_rng(seed).integers(0, n, size=(n_boot, n))
@@ -170,7 +154,6 @@ def abstract_field_bootstrap_table(gt_abs_df, method_abs_preds, fields=ABSTRACT_
 
 
 def _align_on_pmid(a, b):
-    """Reindex two per_pmid_stats frames onto their shared PMID list (0-filled)."""
     pmids = sorted(set(a["PMID"]) | set(b["PMID"]))
     a = a.set_index("PMID").reindex(pmids).fillna(0.0).reset_index()
     b = b.set_index("PMID").reindex(pmids).fillna(0.0).reset_index()
@@ -198,7 +181,7 @@ def paired_bootstrap(gt_df, pred_a, pred_b, level="primary", metric="f1",
 
 
 def mean_ci(values, n_boot=10000, seed=0, ci=95):
-    """Bootstrap CI for a plain mean (per-abstract seconds, USD, ...)."""
+    """Bootstrap CI for a plain mean."""
     v = np.asarray(values, float)
     v = v[~np.isnan(v)]
     idx = np.random.default_rng(seed).integers(0, len(v), size=(n_boot, len(v)))

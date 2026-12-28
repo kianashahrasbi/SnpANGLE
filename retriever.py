@@ -95,8 +95,6 @@ def build_disease_query(disease: str, year1: str, year2: str) -> str:
     )
 
 
-# rsID lookup: same identifier format SNPcurator's original regex targeted
-# (optional whitespace between "rs" and the digits).
 SNP_ID_PATTERN = re.compile(r'^\s*rs\s*\d+\s*$', re.IGNORECASE)
 
 
@@ -143,8 +141,6 @@ PUBMED_ESEARCH_HARD_LIMIT = 9999
 
 
 def get_pubmed_ids(query: str, max_results: int = 10000):
-    """PMIDs for query, newest publication date first (sort="pub_date"), so a
-    caller that wants only the newest N can stop after the first N."""
     total = int(_esearch_with_retry(query, retmax=1)["Count"])
 
     want = min(total, max_results, PUBMED_ESEARCH_HARD_LIMIT)
@@ -223,10 +219,24 @@ def _extract_keywords(citation):
     return keywords
 
 
-# PubMed's AbstractText carries inline formatting markup (<i> around gene
-# names, <sub>/<sup> in chemical names, <b>, <u>) plus HTML entities and odd Unicode spaces.
+_KEYWORD_COMMA_RE = re.compile(r',\s+(?![^()]*\))')
+
+
+def clean_keywords(keywords: list) -> list:
+    cleaned, seen = [], set()
+    for keyword in keywords or []:
+        parts = _KEYWORD_COMMA_RE.split(keyword)
+        parts = [p.strip().rstrip(".") for p in parts] if len(parts) >= 5 else [keyword]
+        for part in parts:
+            if part and part.lower() not in seen:
+                seen.add(part.lower())
+                cleaned.append(part)
+    return cleaned
+
+
+# PubMed's AbstractText carries inline formatting markup plus HTML entities and odd Unicode spaces.
 _PUBMED_TAG_RE = re.compile(r'</?(?:b|i|u|em|strong|sub|sup|a|p|br)\b[^>]*>', re.IGNORECASE)
-_ODD_WS_RE = re.compile('[     ​]')  # nbsp / thin / hair / narrow-nbsp / zero-width
+_ODD_WS_RE = re.compile('[     ​]')  
 
 
 def clean_abstract(text: str) -> str:

@@ -1,0 +1,4 @@
+Method,Mean time per abstract (s),Median time per abstract (s),"Total time, 48 abstracts (min)",Cost per abstract (USD),"Total cost, 48 abstracts (USD)","Projected time, 1,000 abstracts (h)","Projected cost, 1,000 abstracts (USD)"
+Rule-Based,0.05,0.04,0.0,0.0,0.0,0.01,0.0
+LangExtract (Gemini 3.7 Flash),8.81,7.5,7.0,0.0044,0.21,2.45,4.45
+"LangExtract (MedGemma, local)",104.28,40.5,83.4,0.0,0.0,28.97,0.0

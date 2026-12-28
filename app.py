@@ -1,4 +1,5 @@
 import concurrent.futures
+import html as html_lib
 import json
 import os
 import re
@@ -34,7 +35,6 @@ _TITLE_NORM_RE = re.compile(r'[^a-z0-9]+')
 
 
 def _norm_title(title: str) -> str:
-    """Collapse a title to lowercase alphanumerics for cross-source matching."""
     return _TITLE_NORM_RE.sub("", (title or "").lower())
 
 
@@ -44,9 +44,11 @@ LANGEXTRACT_FIELDS = LIVE_FIELDS
 _P_LABEL_RE = re.compile(r'\s*\((?:not significant|borderline)\)$')
 
 
+# The first comparison sign that is followed by a number
+_P_SIGN_RE = re.compile(r'([<>=≤≥])\s*=?\s*\.?\d')
+
+
 def format_pvalue_display(raw: str | None) -> str:
-    """The p-value as written, labelled if it is not clearly below 0.05. Safe to
-    re-apply to an already labelled value."""
     if not raw:
         return ""
     raw = _P_LABEL_RE.sub("", raw)
@@ -54,26 +56,29 @@ def format_pvalue_display(raw: str | None) -> str:
     if bounds is None:
         return raw
     low, high = bounds
-    if low < 0.05 < high:  # a range that crosses the threshold
-        return f"{raw} (borderline)"
-    # "P<0.05" / "p ≤ 0.05" is an upper bound: the true p is below it, so it is significant.
-    if re.match(r'^\s*p\s*[<≤]', raw, re.IGNORECASE) and high <= 0.05:
-        return raw
+    if low == high:
+        sign = _P_SIGN_RE.search(raw)
+        sign = sign.group(1) if sign else "="
+        if sign in "<≤":
+            low = 0.0
+        elif sign in ">≥":
+            high = 1.0
     if low >= 0.05:
         return f"{raw} (not significant)"
+    if high > 0.05:
+        return f"{raw} (borderline)"
     return raw
 
 
 def relabel_pvalues(rows: list) -> list:
-    """Refresh labels on cached rows, which were stored with the label of their day."""
     return [{**row, "Pvalue": format_pvalue_display(row.get("Pvalue"))} for row in rows]
 
 
 FIELDS_SIGNATURE = cache.fields_signature(PROMPT_LIVE, LANGEXTRACT_FIELDS)
 
-# How long one /extract HTTP call waits on the job before telling the client to poll again.
+# How long one /extract HTTP call waits on the job 
 EXTRACT_WAIT_SECONDS = int(os.environ.get("EXTRACT_WAIT_SECONDS", "15"))
-# Hard ceiling on a single job's wall time; past this the client is told to give up rather than keep polling.
+# Hard ceiling on a single job's wall time
 EXTRACT_TIMEOUT_SECONDS = int(os.environ.get("EXTRACT_TIMEOUT_SECONDS", "300"))
 GEMINI_HTTP_TIMEOUT_MS = int(
     float(os.environ.get("GEMINI_HTTP_TIMEOUT_SECONDS", "30")) * 1000)
@@ -82,8 +87,6 @@ _extract_pool = concurrent.futures.ThreadPoolExecutor(
     thread_name_prefix="extract",
 )
 
-# pmid -> (future, started_at). One shared extraction job per pmid so repeated
-# client polls ride the same future instead of fanning out into duplicate Gemini calls.
 _inflight_lock = threading.Lock()
 _inflight: dict[str, tuple] = {}
 
@@ -151,7 +154,6 @@ def call_gemini_model(model_id: str, text: str, tier: str, max_retries: int = 2)
             cache.clear_model_exhausted(model_id)
             cache.clear_model_cooldown(model_id)
             cache.mark_model_in_use(model_id)
-            # Pin this model as the chain's starting point for the rest of the quota day
             cache.set_preferred_model(model_id)
             return result
         except Exception as exc:
@@ -172,14 +174,58 @@ def call_gemini_model(model_id: str, text: str, tier: str, max_retries: int = 2)
 
 
 def render_extraction_visualization(result) -> str | None:
-    """Renders LangExtract's built-in highlighted-text visualization for one
-    extraction result as a self-contained HTML string."""
+    """Renders LangExtract's built-in highlighted-text visualization"""
     try:
         html = lx.visualize(result)
         return html.data if hasattr(html, "data") else html
     except Exception as exc:
         print(f"Visualization render failed: {exc}")
         return None
+
+
+_VIZ_DATA_RE = re.compile(r'const extractions = (\[.*\]);$', re.MULTILINE)
+
+
+def realign_visualization(viz_html: str, abstract: str) -> str:
+    match = _VIZ_DATA_RE.search(viz_html)
+    if not match:
+        return viz_html
+    squash = lambda t: " ".join(t.split()).lower()
+    try:
+        extractions, moved = [], False
+        for step in json.loads(match.group(1)):
+            start, end = step["startPos"], step["endPos"]
+            if html_lib.escape(abstract[start:end]) != step["extractionText"]:
+                return viz_html  # offsets belong to a different version of the text
+            quote = step["text"]
+            if quote.strip() and squash(abstract[start:end]) != squash(quote):
+                pattern = r"\s+".join(re.escape(w) for w in quote.split())
+                hits = list(re.finditer(pattern, abstract, re.IGNORECASE))
+                if hits:
+                    start, end = min(hits, key=lambda h: abs(h.start() - start)).span()
+                    moved = True
+            extractions.append(lx.data.Extraction(
+                extraction_class=step["class"], extraction_text=quote,
+                char_interval=lx.data.CharInterval(start_pos=start, end_pos=end)))
+        if not moved:
+            return viz_html
+    except (ValueError, KeyError, TypeError) as exc:
+        print(f"Visualization realign failed: {exc}")
+        return viz_html
+    return render_extraction_visualization(
+        lx.data.AnnotatedDocument(text=abstract, extractions=extractions)) or viz_html
+
+
+class AllModelsFailed(Exception):
+    """Every Gemini model was skipped or failed. The message is shown to users."""
+
+
+def all_models_failed_message() -> str:
+    if all(cache.is_model_exhausted(m) for m in GEMINI_FALLBACK_MODELS):
+        return ("Today's free AI quota has been used up, so this paper could not be "
+                "extracted. Please try again later.")
+    return ("The AI models are busy or unavailable right now, so this paper could not "
+            "be extracted. Please try again in a few minutes.")
 
 
 def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
@@ -262,7 +308,7 @@ def extract_with_gemini_fallback(pmid: str, text: str, tier: str):
         cache.save_extraction(pmid, model_id, FIELDS_SIGNATURE, rows, visualization_html)
         return model_id, rows, visualization_html, False
 
-    raise last_exc if last_exc else RuntimeError("All fallback Gemini models failed")
+    raise AllModelsFailed(all_models_failed_message()) from last_exc
 
 
 def sse(payload: dict) -> str:
@@ -321,8 +367,7 @@ def search():
                 if europe_pmc.ENABLED else "Query built. Searching PubMed…"
             )})
 
-            # max_results is a combined budget across both sources. Each source is queried newest-first and capped at the full budget
-            # then the two streams are merged by date and the newest max_results are kept, the trim happens client-side once both have arrived.
+        
             budget = max_results
 
             id_list, pubmed_total = retriever.get_pubmed_ids(query, max_results=budget)
@@ -330,8 +375,6 @@ def search():
                 f"Retrieving {len(id_list)} papers from PubMed…"
             )})
 
-            # PubMed titles / DOIs / PMIDs seen so far, so a preprint that has
-            # since been published (or that Europe PMC returns twice) is only counted once.
             seen_pmids, seen_dois, seen_titles = set(), set(), set()
             fetched = 0
 
@@ -350,8 +393,8 @@ def search():
                     a["citation_count"] = citation_counts.get(a["pmid"], 0)
 
                     a["abstract"] = retriever.clean_abstract(a["abstract"])
+                    a["keywords"] = retriever.clean_keywords(a.get("keywords"))
                     a["has_snp_evidence"] = has_snp_evidence(a["abstract"])
-                    # Backfill fields absent on articles cached before the multi-source change.
                     a.setdefault("source", "pubmed")
                     a.setdefault("doi", "")
                     a.setdefault("url", f"https://www.ncbi.nlm.nih.gov/pubmed/{a['pmid']}")
@@ -405,6 +448,7 @@ def search():
                     if norm_title:
                         seen_titles.add(norm_title)
                     p["abstract"] = retriever.clean_abstract(p["abstract"])
+                    p["keywords"] = retriever.clean_keywords(p.get("keywords"))
                     p["has_snp_evidence"] = has_snp_evidence(p["abstract"])
                     preprints.append(p)
 
@@ -460,7 +504,6 @@ def extract_route():
 
     abstract = retriever.clean_abstract(article["abstract"])
 
-    # Fast path: a previous run already cached an extraction for this abstract.
     for model_id in GEMINI_FALLBACK_MODELS:
         hit = cache.get_extraction(pmid, model_id, FIELDS_SIGNATURE)
         if hit is not None:
@@ -496,8 +539,11 @@ def extract_route():
             )), 504
         return jsonify(status="running", pmid=pmid,
                        elapsed_seconds=round(age, 1)), 202
+    except AllModelsFailed as exc:
+        return jsonify(error=str(exc)), 503
     except Exception as exc:
-        return jsonify(error=f"Extraction failed: {exc}"), 502
+        print(f"Extraction failed for {pmid}: {exc}")
+        return jsonify(error="Something went wrong while extracting this paper. Please try again."), 502
 
     return jsonify({
         "pmid": pmid,
@@ -511,8 +557,6 @@ def extract_route():
 
 @app.route("/extract/viz")
 def extract_viz_route():
-    """The stored LangExtract visualization HTML for one (pmid, model), read
-    straight from the extraction cache."""
     pmid = request.args.get("pmid", "").strip()
     model = request.args.get("model", "").strip()
     if not pmid or not model:
@@ -521,20 +565,14 @@ def extract_viz_route():
     html = (entry or {}).get("visualization") if entry else None
     if not html:
         return "No visualization on file", 404
+    article = cache.get_articles([pmid]).get(pmid)
+    if article and article.get("abstract"):
+        html = realign_visualization(html, retriever.clean_abstract(article["abstract"]))
     return Response(html, mimetype="text/html", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.route("/usage")
 def usage_route():
-    """Per-model Gemini status for the current quota day:
-    "exhausted" once a real 429/RESOURCE_EXHAUSTED or a 404/not-found has come back for that model,
-    "in_use" for the model that last served a request successfully within the
-    past couple of minutes, otherwise "available". All state lives in the
-    shared disk cache, so every gunicorn worker reports the same thing.
-
-    Exhaustion is checked before "in_use": the fallback chain means the model
-    that most recently succeeded is often the very next one to hit its quota,
-    and when that happens it must read as exhausted, not "working"."""
     recent_model = cache.get_model_in_use()
     models = []
     for model_id in GEMINI_FALLBACK_MODELS:

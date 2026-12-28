@@ -1279,12 +1279,10 @@
       padding-right: clamp(440px, 44vw, 760px);
     }
 
-    /* results card is sized off the viewport, so shrink it by the panel width too */
     body.panel-open #results-section {
       width: min(1560px, calc(100vw - clamp(440px, 44vw, 760px) - 2rem));
     }
 
-    /* too narrow to tile: panel overlays the page instead */
     @media (max-width: 1000px) {
       #extract-panel {
         --panel-w: min(760px, 96vw);
@@ -1300,8 +1298,6 @@
       }
     }
 
-    /* Keeps the panel 1px scrollable even when its content is short: some browsers
-       only apply overscroll-behavior to elements that can actually scroll. */
     #extract-panel::after {
       content: "";
       position: absolute;
@@ -1708,21 +1704,22 @@
       <div class="usage-panel help-panel" id="helpPanel">
         <div class="usage-panel-header">How it works</div>
         <ol class="help-steps">
-          <li><strong>Search.</strong> Choose Disease / Trait or SNP ID, type your term (e.g. diabetes or
-            rs7903146) and click Search PubMed. You can also set a year range, or use Max results
-            to get only the latest papers (e.g. 100 for the 100 newest). Europe PMC preprints are searched too.</li>
-          <li><strong>Narrow the results.</strong> Click the counts above the table to show all papers, only PubMed
-            or only Europe PMC preprints. You can also filter by text or year, sort, or show only papers that
-            mention a SNP.</li>
-          <li><strong>Extract.</strong> Click Extract next to a paper. AI reads its abstract and lists the SNPs,
-            phenotypes, p-values, odds ratios and cohort details it finds. This can take a few minutes.</li>
-          <li><strong>Check the highlights.</strong> Below the extracted details, use Play, Previous and Next to see
-            where each one was found in the abstract.</li>
-          <li><strong>Export.</strong> Click Export CSV to download the papers currently listed. Extracted details
-            are not included in the file.</li>
+          <li><strong>Search.</strong> Choose Disease / Trait or SNP ID and enter a term, such as diabetes or
+            rs7903146. You can also set a year range, or use Max results to choose how many of the
+            most recent papers to show (for example, 100 shows the 100 most recent). The search covers PubMed and Europe PMC preprints. A disease search returns only papers related to SNPs.</li>
+          <li><strong>Narrow the list.</strong> Filter by text or year, sort by date or citations, or tick
+            &ldquo;Only papers that mention a SNP&rdquo; to keep abstracts that contain an rsID. Click the counts
+            above the table to switch between PubMed papers and preprints.</li>
+          <li><strong>Extract.</strong> Click Extract next to a paper. An AI model (Gemini) reads the abstract and
+            lists each SNP with its phenotype, p-value, odds ratio and cohort details, where reported.
+            This can take a few minutes the first time. After that, the saved result is reused.</li>
+          <li><strong>Check the source.</strong> Below the extracted details, the abstract is shown with each value
+            highlighted where it was found. Use Play, Previous and Next to step through them.</li>
+          <li><strong>Export.</strong> Click Export CSV to download the papers in your filtered list. The file
+            does not include extracted details.</li>
         </ol>
-        <p class="help-note">Only abstracts are read, not full papers. AI can make mistakes, so check important
-          values against the original paper.</p>
+        <p class="help-note">SnpANGLE reads abstracts, not full papers, so results reported only in the full text
+          will be missing. AI can also make mistakes, so check important values against the original paper.</p>
       </div>
     </div>
     <div class="usage-wrap">
@@ -1895,7 +1892,7 @@
     // ── State ─────────────────────────────────────────────────
     let allRows = [];
     let filteredRows = [];
-    // pmids that survive the combined max_results trim across PubMed + Europe PMC; null means nothing was trimmed (keep everything).
+    // pmids that survive the combined max_results trim across PubMed + Europe PMC.
     let budgetKeptIds = null;
     let sourceFilter = 'all';
     let currentPage = 1;
@@ -2121,7 +2118,7 @@
       return [...rows].sort((a, b) => (b.citation_count || 0) - (a.citation_count || 0));
     }
 
-    // Source filter: the three count buttons above the table ('all' | 'pubmed' | 'preprint').
+    // Source filter
     function setSourceFilter(source) {
       sourceFilter = source;
       markActiveSource();
@@ -2211,7 +2208,7 @@
               ? '<span class="source-label preprint">Europe PMC<br>(preprint)</span>'
               : '<span class="source-label">PubMed</span>'}
           </td>
-          <td class="td-title">${esc(r.title)}${r.has_snp_evidence ? '<br><span class="rs-badge" title="An rs ID appears in the abstract">rsID in abstract</span>' : ''}</td>
+          <td class="td-title">${esc(r.title)}${r.has_snp_evidence ? '<br><span class="rs-badge" title="The abstract mentions at least one SNP ID, e.g. rs7903146.">SNP ID in abstract</span>' : ''}</td>
           <td class="td-journal">${esc(r.journal)}</td>
           <td class="td-authors">${esc(r.authors)}</td>
           <td class="td-date">${esc(r.date ? r.date.slice(0, 4) : '')}</td>
@@ -2433,10 +2430,6 @@
       pollExtract(pmid, token);
     }
 
-    // The extraction job runs server-side and outlives any single HTTP request:
-    // /extract returns 202 {status:"running"} while it works and the finished
-    // result once it's cached. We poll until it's ready, treating gateway pages
-    // (non-JSON 502/504) and network blips as "still working" rather than errors.
     const EXTRACT_POLL_MS = 4000;
     const EXTRACT_MAX_MS = 12 * 60 * 1000;
 
@@ -2559,8 +2552,8 @@
     let extractHasViz = false;
     let extractVizKey = null;
 
-    // LangExtract ships its own button styling. Restyle the controls at display time
-    // so cached visualizations match the app too.
+    // LangExtract has its own button styling. 
+    // Restyle the controls at display time.
     const VIZ_THEME = `
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
       <style>
@@ -2598,8 +2591,7 @@
         })();
       <\/script>`;
 
-    // LangExtract creates one step per association, so a phrase shared by several associations
-    // yields several steps on the same words and Next looks stuck. Merge them into one step.
+    // LangExtract creates one step per association, so a phrase shared by several associations yields several steps on the same words. Merge them into one step.
     function mergeVizSteps(html) {
       const m = html.match(/const extractions = (\[.*\]);$/m);
       if (!m) return html;
@@ -2631,8 +2623,6 @@
     }
 
     function updateExtractTitleState() {
-      // The visualization is shown inline under the table;
-      // the panel title stays a plain, non-interactive heading.
       const titleEl = document.getElementById('extractTitle');
       titleEl.classList.remove('clickable');
       titleEl.onclick = null;
@@ -2660,7 +2650,7 @@
       body.innerHTML = '<div class="extract-status loading">Loading visualization...</div>';
       const [pmid, model] = (extractVizKey || '|').split('|');
       const keyAtRequest = extractVizKey;
-      fetch(`${APP_ROOT}/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}`)
+      fetch(`${APP_ROOT}/extract/viz?pmid=${encodeURIComponent(pmid)}&model=${encodeURIComponent(model)}&v=2`)
         .then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))
         .then(htmlText => {
           if (extractVizKey !== keyAtRequest) return;
@@ -2671,6 +2661,28 @@
           if (extractVizKey !== keyAtRequest) return;
           body.innerHTML = '<div class="extract-status error">Could not load the visualization.</div>';
         });
+    }
+
+    // One sentence can report the same SNP against several phenotypes. When nothing but the phenotype differs, show them as one card.
+    function groupAssociations(rows) {
+      const groups = new Map();
+      rows.forEach((a, i) => {
+        const key = a.EvidenceSentence
+          ? JSON.stringify([a.SNPID, a.EvidenceSentence, a.Pvalue, a.ORvalue, a.PatientSize, a.ControlSize, a.Ethnicity])
+          : `row-${i}`;
+        if (!groups.has(key)) groups.set(key, { ...a, phenotypes: [] });
+        const phenotypes = groups.get(key).phenotypes;
+        if (a.Phenotype && !phenotypes.includes(a.Phenotype)) phenotypes.push(a.Phenotype);
+      });
+      return [...groups.values()];
+    }
+
+    // Without a control group the number may be patients, carriers or a general population sample, so call them participants.
+    function sizeRows(a) {
+      const row = (label, n) => `<tr><td class="f-label">${label}</td><td>${esc(n)}</td></tr>`;
+      return a.ControlSize
+        ? row('Patient N', a.PatientSize) + row('Control N', a.ControlSize)
+        : row('Participants', a.PatientSize);
     }
 
     let _extractTableHtml = '';
@@ -2720,24 +2732,22 @@
         html += `<div class="assoc-block">
           <table>
             <tr><th colspan="2">Study population</th></tr>
-            <tr><td class="f-label">Patient N</td><td>${esc(studyRow.PatientSize)}</td></tr>
-            <tr><td class="f-label">Control N</td><td>${esc(studyRow.ControlSize)}</td></tr>
-            <tr><td class="f-label">Cohort size</td><td>${esc(studyRow.CohortSize)}</td></tr>
+            ${sizeRows(studyRow)}
+            ${studyRow.ControlSize ? `<tr><td class="f-label">Cohort size</td><td>${esc(studyRow.CohortSize)}</td></tr>` : ''}
             <tr><td class="f-label">Ethnicity</td><td>${esc(studyRow.Ethnicity)}</td></tr>
           </table>
         </div>`;
       }
 
-      snpRows.forEach((a, idx) => {
+      groupAssociations(snpRows).forEach((a, idx) => {
         html += `<div class="assoc-block">
           <table>
             <tr><th colspan="2">Association ${idx + 1}</th></tr>
             <tr><td class="f-label">SNP</td><td><span class="snp-chip">${esc(a.SNPID)}</span></td></tr>
-            <tr><td class="f-label">Phenotype</td><td>${esc(a.Phenotype)}</td></tr>
+            <tr><td class="f-label">${a.phenotypes.length > 1 ? 'Phenotypes' : 'Phenotype'}</td><td>${a.phenotypes.map(esc).join('<br>') || '—'}</td></tr>
             <tr><td class="f-label">P-value</td><td>${formatPvalueCell(a.Pvalue)}</td></tr>
             <tr><td class="f-label">OR</td><td>${esc(a.ORvalue)}</td></tr>
-            <tr><td class="f-label">Patient N</td><td>${esc(a.PatientSize)}</td></tr>
-            <tr><td class="f-label">Control N</td><td>${esc(a.ControlSize)}</td></tr>
+            ${sizeRows(a)}
             <tr><td class="f-label">Ethnicity</td><td>${esc(a.Ethnicity)}</td></tr>
             <tr><td class="f-label">Evidence</td><td><div class="evidence-quote">${esc(a.EvidenceSentence)}</div></td></tr>
           </table>

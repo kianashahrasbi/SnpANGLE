@@ -252,9 +252,7 @@ def extract_rulebased(pmid, title, date, text):
 
 
 def flatten_result(result):
-    # extract_rulebased returns one nested per-paper dict. Flatten it into a
-    # list of row-dicts, the shape the evaluation pipeline expects and the
-    # shape extract_langextract already returns on its own.
+    # extract_rulebased returns one nested per-paper dict. Flatten it into a list of row-dicts, the shape the evaluation pipeline expects and the shape extract_langextract already returns on its own.
     if result is None:
         return []
 

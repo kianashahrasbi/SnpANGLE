@@ -60,11 +60,19 @@ PROMPT_LIVE = textwrap.dedent("""\
       was measured in, exactly as written. For meta-analyses, the pooled N,
       never a count of studies.
     - ControlSize: the number of controls in that same cohort, if reported
+    - If a result applies only to a subgroup (e.g. carriers of another variant,
+      one sex, one disease subtype), use that subgroup's PatientSize and
+      ControlSize. If the subgroup's size is not stated, leave them out for
+      that association; never use the whole cohort's number instead.
     - Ethnicity: the ethnicity/ancestry of that same cohort
 
     Keep every SNP even without a p-value or OR. If the same SNP has different
     results in different subgroups or cohorts, or multiple SNPs share one
     result, create one entry per SNP per distinct result.
+
+    If one sentence reports a SNP's results for several phenotypes, create a
+    separate entry for each one, repeating the SNPID and Sentence. Never
+    combine phenotypes or keep only the first.
 
     If no SNP is mentioned, still extract StudyObjective, plus PatientSize /
     ControlSize / Ethnicity once for the whole study if described.
@@ -279,14 +287,6 @@ EXAMPLES_LIVE = [
 
 
 def build_associations(extractions: list) -> dict:
-    """Flat [class, text] -> one record per SNP result, each carrying its
-    own PatientSize / ControlSize / CohortSize / Ethnicity, plus the single
-    abstract-level StudyObjective.
-
-    When the abstract names no SNP at all, cohort classes still land in
-    "orphan" and come back as "paper_level" so the caller can show the
-    study-level detail (objective + overall cohort) on its own.
-    """
     associations, current = [], {}
     study_objective = None
     study_outcome = None
@@ -334,9 +334,7 @@ def build_associations(extractions: list) -> dict:
     if current.get("SNPID"):
         associations.append(current)
 
-    # The model emits SNPs at their first mention (often the objective
-    # sentence), so group rows by where their evidence sentence sits in the
-    # abstract, then by the SNP's own position within it.
+   
     def pos(a, key):
         v = a.pop(key, None)
         return v if v is not None else float("inf")
@@ -361,10 +359,7 @@ def build_associations(extractions: list) -> dict:
 
 
 def order_rows_by_appearance(rows: list, abstract: str) -> list:
-    """Order rows by where their EvidenceSentence first occurs in the abstract.
-    LangExtract offsets are unreliable for repeated or lightly-reworded
-    sentences, so locate the sentence ourselves. Stable: rows sharing a
-    sentence (or whose sentence isn't found) keep their emitted order."""
+    """Sort rows by the order in which their EvidenceSentence appears in the abstract."""
     squash = lambda t: re.sub(r"\s+", " ", t or "").strip().lower()
     text = squash(abstract)
 
@@ -377,8 +372,6 @@ def order_rows_by_appearance(rows: list, abstract: str) -> list:
 
 
 def backfill_shared_cohort(associations: list) -> None:
-    """Safety net for weak free-tier models that fill the cohort on some
-    associations and leave others blank."""
     populated = {
         (a["PatientSize"], a["ControlSize"], a["Ethnicity"])
         for a in associations
@@ -387,14 +380,16 @@ def backfill_shared_cohort(associations: list) -> None:
     if len(populated) != 1:
         return
     ps, cs, eth = next(iter(populated))
+    sized_sentences = {a["Sentence"] for a in associations
+                       if a["Sentence"] and (a["PatientSize"] or a["ControlSize"])}
     for a in associations:
         if not any((a["PatientSize"], a["ControlSize"], a["Ethnicity"])):
-            a["PatientSize"], a["ControlSize"], a["Ethnicity"] = ps, cs, eth
+            a["Ethnicity"] = eth
+            if a["Sentence"] in sized_sentences:
+                a["PatientSize"], a["ControlSize"] = ps, cs
 
 
 def backfill_shared_phenotype(associations: list) -> None:
-    """Safety net for weak free-tier models that tag the phenotype on some
-    associations and leave others blank."""
     populated = {a["Phenotype"] for a in associations if a["Phenotype"]}
     if len(populated) != 1:
         return
@@ -415,8 +410,6 @@ def to_int_or_none(val):
 
 
 def compute_cohort_size(patient_size, control_size):
-    """PatientSize + ControlSize as one number; '' if neither is present, a
-    missing side counts as 0."""
     p, c = to_int_or_none(patient_size), to_int_or_none(control_size)
     if p is None and c is None:
         return ""
@@ -440,13 +433,9 @@ _P_NUM_RE = re.compile(_PNUM)
 
 
 def parse_p_bounds(raw):
-    """Parse a p-value as written into (low, high); a single value gives
-    low == high. None if there is no number that can be a p-value (0 to 1)."""
     if raw is None:
         return None
     s = _P_MARKUP_RE.sub("", str(raw).lower().translate(_P_CHARS))
-    # Rewrite every exponent style as plain e-notation before looking for ranges,
-    # so the exponent is never mistaken for the end of a range.
     s = _P_SCI_RE.sub(r'\1e\2\3', s)
     s = _P_ENOTE_RE.sub(r'\1e\2\3', s)
     s = _P_POW10_RE.sub(r'1e-\1', s)
@@ -454,7 +443,6 @@ def parse_p_bounds(raw):
     m = _P_BETWEEN_RE.search(s)
     if not m and "respectively" not in s:
         m = _P_RANGE_RE.search(s)
-        # "0.045 and 0.032" lists two results; only "between a and b" is a range.
         if m and "and" in m.group(0) and "between" not in s:
             m = None
     if m:
@@ -468,7 +456,6 @@ def parse_p_bounds(raw):
 
 
 def normalize_p(raw):
-    """A p-value as one float; a range becomes its midpoint."""
     bounds = parse_p_bounds(raw)
     if bounds is None:
         return None

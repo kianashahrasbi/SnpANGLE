@@ -616,7 +616,6 @@ _processed_count = 0
 
 
 def call_langextract(text, tier: Tier, prompt=PROMPT_FULL, examples=EXAMPLES_FULL, max_retries=3):
-    """Call lx.extract() with exponential-backoff retry. Returns None if every attempt fails."""
     global _processed_count
     print(f"[langextract] Gemini model={MODEL_ID} tier={tier}")
     for attempt in range(max_retries):
@@ -649,7 +648,7 @@ def extract_langextract(file_number, abstract_id, text, tier: Tier):
     if not isinstance(text, str) or not text.strip():
         return []
 
-    # cheap pre-filter: skip abstracts with no rsID token at all
+    # skip abstracts with no rsID token at all
     tokens = set(wordpunct_tokenize(text))
     if not any(t.startswith("rs") for t in tokens):
         return []

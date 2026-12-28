@@ -113,12 +113,11 @@ def clear_cache():
 try:
     from zoneinfo import ZoneInfo
     _PACIFIC_TZ = ZoneInfo("America/Los_Angeles")
-except Exception:  # tz database missing on the host
+except Exception:  
     _PACIFIC_TZ = None
 
 
 def _quota_day() -> str:
-    """The date the free-tier daily quota is bucketed by."""
     tz = _PACIFIC_TZ or datetime.timezone.utc
     return datetime.datetime.now(tz).date().isoformat()
 

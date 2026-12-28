@@ -7,9 +7,7 @@ import requests
 import retriever
 
 SEARCH_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-
-# Safety ceiling: Measured live hitCounts for the actual build_disease_query() (disease phrase + SNP anchor, both scoped to TITLE/ABSTRACT, SRC:PPR, 2000-2026) on 2026-09-02:
-# breast cancer 283  obesity 450   type 2 diabetes 506   cancer 1290  
+ 
 HARD_CAP = 2000
 PAGE_SIZE = 1000
 HTTP_TIMEOUT = 30
@@ -19,7 +17,6 @@ ENABLED = os.environ.get("EUROPE_PMC_ENABLED", "1").strip().lower() not in (
 )
 
 
-# Same title/abstract term list the PubMed query's text-word clause is built from (retriever._tiab_clause). Preprints carry no MeSH.
 SNP_TIAB_TERMS = [
     t for terms in retriever.SNP_MESH_TERMS.values() for t in terms
 ]
@@ -88,9 +85,6 @@ def _clean_epmc_abstract(text: str) -> str:
 
 
 def _published_pmids(result: dict) -> list:
-    """PMIDs of any journal version Europe PMC has linked to this preprint.
-    Used by the caller to drop a preprint whose published article is already
-    in the PubMed result set."""
     out = []
     ccl = (result.get("commentCorrectionList") or {}).get("commentCorrection", []) or []
     for cc in ccl:
@@ -124,7 +118,7 @@ def _parse_result(result: dict) -> dict:
         date = f'{result["pubYear"]}-01-01'
 
     return {
-        "pmid": ext_id,  # opaque record id, e.g. "PPR512345"
+        "pmid": ext_id,  
         "title": str(result.get("title") or "").strip(),
         "date": date,
         "abstract": _clean_epmc_abstract(result.get("abstractText") or ""),

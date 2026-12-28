@@ -1,0 +1,2241 @@
+{
+ "_note": "Frozen inputs for gwas_catalog_eval_fixed.ipynb: the exact 48 abstracts (seed 42, cap 100) and GWAS Catalog associations used by cost_efficiency_analysis.ipynb. Abstracts are markup-cleaned.",
+ "scopes": {
+  "lung cancer": {
+   "articles": [
+    {
+     "pmid": "31009812",
+     "title": "Lung Cancer Risk in Never-Smokers of European Descent is Associated With Genetic Variation in the 5<sub>p</sub>15.33 TERT-CLPTM1Ll Region.",
+     "date": "2019-04-19",
+     "abstract": "Inherited susceptibility to lung cancer risk in never-smokers is poorly understood. The major reason for this gap in knowledge is that this disease is relatively uncommon (except in Asians), making it difficult to assemble an adequate study sample. In this study we conducted a genome-wide association study on the largest, to date, set of European-descent never-smokers with lung cancer.We conducted a two-phase (discovery and replication) genome-wide association study in never-smokers of European descent. We further augmented the sample by performing a meta-analysis with never-smokers from the recent OncoArray study, which resulted in a total of 3636 cases and 6295 controls. We also compare our findings with those in smokers with lung cancer.We detected three genome-wide statistically significant single nucleotide polymorphisms rs31490 (odds ratio [OR]: 0.769, 95% confidence interval [CI]: 0.722-0.820; p value 5.31 × 10-16), rs380286 (OR: 0.770, 95% CI: 0.723-0.820; p value 4.32 × 10-16), and rs4975616 (OR: 0.778, 95% CI: 0.730-0.829; p value 1.04 × 10-14). All three mapped to Chromosome 5 CLPTM1L-TERT region, previously shown to be associated with lung cancer risk in smokers and in never-smoker Asian women, and risk of other cancers including breast, ovarian, colorectal, and prostate.We found that genetic susceptibility to lung cancer in never-smokers is associated to genetic variants with pan-cancer risk effects. The comparison with smokers shows that top variants previously shown to be associated with lung cancer risk only confer risk in the presence of tobacco exposure, underscoring the importance of gene-environment interactions in the etiology of this disease."
+    },
+    {
+     "pmid": "32699080",
+     "title": "Genetic Determinants of Lung Cancer Prognosis in Never Smokers: A Pooled Analysis in the International Lung Cancer Consortium.",
+     "date": "2020-07-22",
+     "abstract": "Lung cancer remains the leading cause of cancer death worldwide, with 15% to 20% occurring in never smokers. To assess genetic determinants for prognosis among never smokers, we conducted a genome-wide investigation in the International Lung Cancer Consortium (ILCCO).Genomic and clinical data from 1,569 never-smoking patients with lung cancer of European ancestry from 10 ILCCO studies were included. HRs and 95% confidence intervals of overall survival were estimated. We assessed whether the associations were mediated through mRNA expression-based 1,553 normal lung tissues from the lung expression quantitative trait loci (eQTL) dataset and Genotype-Tissue Expression (GTEx). For cross-ethnicity generalization, we assessed the associations in a Japanese study (N = 887).One locus at 13q22.2 was associated with lung adenocarcinoma survival at genome-wide level, with carriers of rs12875562-T allele exhibiting poor prognosis [HR = 1.71 (1.41-2.07), P = 3.60 × 10-8], and altered mRNA expression of LMO7DN in lung tissue (GTEx, P = 9.40 × 10-7; Lung eQTL dataset, P = 0.003). Furthermore, 2 of 11 independent loci that reached the suggestive significance level (P < 10-6) were significant eQTL affecting mRNA expression of nearby genes in lung tissues, including CAPZB at 1p36.13 and UBAC1 at 9q34.3. One locus encoding NWD2/KIAA1239 at 4p14 showed associations in both European [HR = 0.50 (0.38-0.66), P = 6.92 × 10-7] and Japanese populations [HR = 0.79 (0.67-0.94), P = 0.007].Based on the largest genomic investigation on the lung cancer prognosis of never smokers to date, we observed that lung cancer prognosis is affected by inherited genetic variants.We identified one locus near LMO7DN at genome-wide level and several potential prognostic genes with cis-effect on mRNA expression. Further functional genomics work is required to understand their role in tumor progression."
+    },
+    {
+     "pmid": "31577861",
+     "title": "Genome-wide association study of INDELs identified four novel susceptibility loci associated with lung cancer risk.",
+     "date": "2019-10-31",
+     "abstract": "Genome-wide association studies (GWAS) have identified 45 susceptibility loci associated with lung cancer. Only less than SNPs, small insertions and deletions (INDELs) are the second most abundant genetic polymorphisms in the human genome. INDELs are highly associated with multiple human diseases, including lung cancer. However, limited studies with large-scale samples have been available to systematically evaluate the effects of INDELs on lung cancer risk. Here, we performed a large-scale meta-analysis to evaluate INDELs and their risk for lung cancer in 23,202 cases and 19,048 controls. Functional annotations were performed to further explore the potential function of lung cancer risk INDELs. Conditional analysis was used to clarify the relationship between INDELs and SNPs. Four new risk loci were identified in genome-wide INDEL analysis (1p13.2: rs5777156, Insertion, OR = 0.92, p = 9.10 × 10-8 ; 4q28.2: rs58404727, Deletion, OR = 1.19, p = 5.25 × 10-7 ; 12p13.31: rs71450133, Deletion, OR = 1.09, p = 8.83 × 10-7 ; and 14q22.3: rs34057993, Deletion, OR = 0.90, p = 7.64 × 10-8 ). The eQTL analysis and functional annotation suggested that INDELs might affect lung cancer susceptibility by regulating the expression of target genes. After conducting conditional analysis on potential causal SNPs, the INDELs in the new loci were still nominally significant. Our findings indicate that INDELs could be potentially functional genetic variants for lung cancer risk. Further functional experiments are needed to better understand INDEL mechanisms in carcinogenesis."
+    },
+    {
+     "pmid": "18780872",
+     "title": "Familial aggregation of common sequence variants on 15q24-25.1 in lung cancer.",
+     "date": "2008-09-09",
+     "abstract": "Three recent genome-wide association studies identified associations between markers in the chromosomal region 15q24-25.1 and the risk of lung cancer. We conducted a genome-wide association analysis to investigate associations between single-nucleotide polymorphisms (SNPs) and the risk of lung cancer, in which we used blood DNA from 194 case patients with familial lung cancer and 219 cancer-free control subjects. We identified associations between common sequence variants at 15q24-25.1 (that spanned LOC123688 [a hypothetical gene], PSMA4, CHRNA3, CHRNA5, and CHRNB4) and lung cancer. The risk of lung cancer was more than fivefold higher among those subjects who had both a family history of lung cancer and two copies of high-risk alleles rs8034191 (odds ratio [OR] = 7.20, 95% confidence interval [CI] = 2.21 to 23.37) or rs1051730 (OR = 5.67, CI = 2.21 to 14.60, both of which were located in the 15q24-25.1 locus, than among control subjects. Thus, further research to elucidate causal variants in the 15q24-25.1 locus that are associated with lung cancer is warranted."
+    },
+    {
+     "pmid": "18978790",
+     "title": "Lung cancer susceptibility locus at 5p15.33.",
+     "date": "2008-11-02",
+     "abstract": "We carried out a genome-wide association study of lung cancer (3,259 cases and 4,159 controls), followed by replication in 2,899 cases and 5,573 controls. Two uncorrelated disease markers at 5p15.33, rs402710 and rs2736100 were detected by the genome-wide data (P = 2 x 10(-7) and P = 4 x 10(-6)) and replicated by the independent study series (P = 7 x 10(-5) and P = 0.016). The susceptibility region contains two genes, TERT and CLPTM1L, suggesting that one or both may have a role in lung cancer etiology."
+    },
+    {
+     "pmid": "19654303",
+     "title": "Deciphering the impact of common genetic variation on lung cancer risk: a genome-wide association study.",
+     "date": "2009-08-04",
+     "abstract": "To explore the impact of common variation on the risk of developing lung cancer, we conducted a two-phase genome-wide association (GWA) study. In phase 1, we compared the genotypes of 511,919 tagging single nucleotide polymorphisms (SNP) in 1,952 cases and 1,438 controls; in phase 2, 30,568 SNPs were genotyped in 2,465 cases and 3,005 controls. SNP selection was based on best supported P values from phase 1 and two other GWA studies of lung cancer. In the combined analysis of phases 1 and 2, the strongest associations identified were defined by SNPs mapping to 15q25.1 (rs12914385; P = 3.19 x 10(-16)), 5p15.33 (rs4975616; P = 6.66 x 10(-7)), and 6p21.33 (rs3117582; P = 9.13 x 10(-7)). Variation at 15q25.1, but not 5p15.33 or 6p21.33, was strongly associated with smoking behavior with risk alleles correlated to higher consumption. Variation at 5p15.33 was shown to significantly influence induction of lung cancer histology. Pooling data from the four series provided 21,620 genotypes for 7,560 cases and 8,205 controls. A meta-analysis provided increased support that variation at 15q25.1 (rs8034191; P = 3.24 x 10(-26)), 5p15.33 (rs4975616; P = 2.99 x 10(-9)), and 6p21.33 (rs3117582; P = 4.46 x 10(-10)) influences lung cancer risk. The next best-supported associations were attained at 15q15.2 (rs748404: P = 1.08 x 10(-6)) and 10q23.31 (rs1926203; P = 1.28 x 10(-6)). These data indicate few common variants account for 1% of the excess familial risk underscoring the necessity of having additional large sample series for gene discovery."
+    },
+    {
+     "pmid": "20304703",
+     "title": "Genetic variants and risk of lung cancer in never smokers: a genome-wide association study.",
+     "date": "2010-03-19",
+     "abstract": "Lung cancer in individuals who have never smoked tobacco products is an increasing medical and public-health issue. We aimed to unravel the genetic basis of lung cancer in never smokers.We did a four-stage investigation. First, a genome-wide association study of single nucleotide polymorphisms (SNPs) was done with 754 never smokers (377 matched case-control pairs at Mayo Clinic, Rochester, MN, USA). Second, the top candidate SNPs from the first study were validated in two independent studies among 735 (MD Anderson Cancer Center, Houston, TX, USA) and 253 (Harvard University, Boston, MA, USA) never smokers. Third, further replication of the top SNP was done in 530 never smokers (UCLA, Los Angeles, CA, USA). Fourth, expression quantitative trait loci (eQTL) and gene-expression differences were analysed to further elucidate the causal relation between the validated SNPs and the risk of lung cancer in never smokers.44 top candidate SNPs were identified that might alter the risk of lung cancer in never smokers. rs2352028 at chromosome 13q31.3 was subsequently replicated with an additive genetic model in the four independent studies, with a combined odds ratio of 1.46 (95% CI 1.26-1.70, p=5.94x10(-6)). A cis eQTL analysis showed there was a strong correlation between genotypes of the replicated SNPs and the transcription level of the gene GPC5 in normal lung tissues (p=1.96x10(-4)), with the high-risk allele linked with lower expression. Additionally, the transcription level of GPC5 in normal lung tissue was twice that detected in matched lung adenocarcinoma tissue (p=6.75x10(-11)).Genetic variants at 13q31.3 alter the expression of GPC5, and are associated with susceptibility to lung cancer in never smokers. Downregulation of GPC5 might contribute to the development of lung cancer in never smokers.US National Institutes of Health; Mayo Foundation."
+    },
+    {
+     "pmid": "21725308",
+     "title": "A genome-wide association study identifies two new lung cancer susceptibility loci at 13q12.12 and 22q12.2 in Han Chinese.",
+     "date": "2011-07-03",
+     "abstract": "Lung cancer is the leading cause of cancer-related deaths worldwide. To identify genetic factors that modify the risk of lung cancer in individuals of Chinese ancestry, we performed a genome-wide association scan in 5,408 subjects (2,331 individuals with lung cancer (cases) and 3,077 controls) followed by a two-stage validation among 12,722 subjects (6,313 cases and 6,409 controls). The combined analyses identified six well-replicated SNPs with independent effects and significant lung cancer associations (P < 5.0 × 10(-8)) located in TP63 (rs4488809 at 3q28, P = 7.2 × 10(-26)), TERT-CLPTM1L (rs465498 and rs2736100 at 5p15.33, P = 1.2 × 10(-20) and P = 1.0 × 10(-27), respectively), MIPEP-TNFRSF19 (rs753955 at 13q12.12, P = 1.5 × 10(-12)) and MTMR3-HORMAD2-LIF (rs17728461 and rs36600 at 22q12.2, P = 1.1 × 10(-11) and P = 6.2 × 10(-13), respectively). Two of these loci (13q12.12 and 22q12.2) were newly identified in the Chinese population. These results suggest that genetic variants in 3q28, 5p15.33, 13q12.12 and 22q12.2 may contribute to the susceptibility of lung cancer in Han Chinese."
+    },
+    {
+     "pmid": "24880342",
+     "title": "Rare variants of large effect in BRCA2 and CHEK2 affect risk of lung cancer.",
+     "date": "2014-06-01",
+     "abstract": "We conducted imputation to the 1000 Genomes Project of four genome-wide association studies of lung cancer in populations of European ancestry (11,348 cases and 15,861 controls) and genotyped an additional 10,246 cases and 38,295 controls for follow-up. We identified large-effect genome-wide associations for squamous lung cancer with the rare variants BRCA2 p.Lys3326X (rs11571833, odds ratio (OR) = 2.47, P = 4.74 × 10(-20)) and CHEK2 p.Ile157Thr (rs17879961, OR = 0.38, P = 1.27 × 10(-13)). We also showed an association between common variation at 3q28 (TP63, rs13314271, OR = 1.13, P = 7.22 × 10(-10)) and lung adenocarcinoma that had been previously reported only in Asians. These findings provide further evidence for inherited genetic susceptibility to lung cancer and its biological basis. Additionally, our analysis demonstrates that imputation can identify rare disease-causing variants with substantive effects on cancer risk from preexisting genome-wide association study data."
+    },
+    {
+     "pmid": "22899653",
+     "title": "Influence of common genetic variation on lung cancer risk: meta-analysis of 14 900 cases and 29 485 controls.",
+     "date": "2012-08-16",
+     "abstract": "Recent genome-wide association studies (GWASs) have identified common genetic variants at 5p15.33, 6p21-6p22 and 15q25.1 associated with lung cancer risk. Several other genetic regions including variants of CHEK2 (22q12), TP53BP1 (15q15) and RAD52 (12p13) have been demonstrated to influence lung cancer risk in candidate- or pathway-based analyses. To identify novel risk variants for lung cancer, we performed a meta-analysis of 16 GWASs, totaling 14 900 cases and 29 485 controls of European descent. Our data provided increased support for previously identified risk loci at 5p15 (P = 7.2 × 10(-16)), 6p21 (P = 2.3 × 10(-14)) and 15q25 (P = 2.2 × 10(-63)). Furthermore, we demonstrated histology-specific effects for 5p15, 6p21 and 12p13 loci but not for the 15q25 region. Subgroup analysis also identified a novel disease locus for squamous cell carcinoma at 9p21 (CDKN2A/p16(INK4A)/p14(ARF)/CDKN2B/p15(INK4B)/ANRIL; rs1333040, P = 3.0 × 10(-7)) which was replicated in a series of 5415 Han Chinese (P = 0.03; combined analysis, P = 2.3 × 10(-8)). This large analysis provides additional evidence for the role of inherited genetic susceptibility to lung cancer and insight into biological differences in the development of the different histological types of lung cancer."
+    },
+    {
+     "pmid": "18385676",
+     "title": "Genome-wide association scan of tag SNPs identifies a susceptibility locus for lung cancer at 15q25.1.",
+     "date": "2008-04-02",
+     "abstract": "To identify risk variants for lung cancer, we conducted a multistage genome-wide association study. In the discovery phase, we analyzed 315,450 tagging SNPs in 1,154 current and former (ever) smoking cases of European ancestry and 1,137 frequency-matched, ever-smoking controls from Houston, Texas. For replication, we evaluated the ten SNPs most significantly associated with lung cancer in an additional 711 cases and 632 controls from Texas and 2,013 cases and 3,062 controls from the UK. Two SNPs, rs1051730 and rs8034191, mapping to a region of strong linkage disequilibrium within 15q25.1 containing PSMA4 and the nicotinic acetylcholine receptor subunit genes CHRNA3 and CHRNA5, were significantly associated with risk in both replication sets. Combined analysis yielded odds ratios of 1.32 (P < 1 x 10(-17)) for both SNPs. Haplotype analysis was consistent with there being a single risk variant in this region. We conclude that variation in a region of 15q25.1 containing nicotinic acetylcholine receptors genes contributes to lung cancer risk."
+    },
+    {
+     "pmid": "23103227",
+     "title": "Genetic variants at 6p21.1 and 7p15.3 are associated with risk of multiple cancers in Han Chinese.",
+     "date": "2012-10-25",
+     "abstract": "Cancer susceptibility loci identified in reported genome-wide association studies (GWAS) are often tumor-specific; however, evidence of pleiotropy of some genes/loci has also been observed and biologically plausible. We hypothesized that there are important regions in the genome harboring genetic variants associated with risk of multiple types of cancer. In the current study, we attempted to map genetic variants that have consistent effects on risk of multiple cancers using our existing genome-wide scan data of lung cancer, noncardia gastric cancer, and esophageal squamous-cell carcinoma with overall 5,368 cases and 4,006 controls (GWAS stage), followed by a further evaluation in additional 9,001 cases with one of these cancer types and 11,436 controls (replication stage). Five variants satisfying the criteria of pleiotropy with p values from 1.10 × 10(-8) to 8.96 × 10(-6) for genome-wide scans of three cancer types were further evaluated in the replication stage. We found consistent associations of rs2494938 at 6p21.1 and rs2285947 at 7p15.3 with these three cancers in both GWAS and replication stages. In combined samples of GWAS and replication stages, the minor alleles of rs2494938 and rs2285947 were significantly associated with an increased risk of the cancers (odds ratio [OR] = 1.15, 95% confidence interval [CI], 1.10-1.19 and OR = 1.17, 95% CI, 1.12-1.21), with the p values being 1.20 × 10(-12) and 1.26 × 10(-16), respectively, which are at a genome-wide significance level. Our findings highlight the potential importance of variants at 6p21.1 and 7p15.3 in the susceptibility to multiple cancers."
+    },
+    {
+     "pmid": "23143601",
+     "title": "Genome-wide association analysis identifies new lung cancer susceptibility loci in never-smoking women in Asia.",
+     "date": "2012-11-11",
+     "abstract": "To identify common genetic variants that contribute to lung cancer susceptibility, we conducted a multistage genome-wide association study of lung cancer in Asian women who never smoked. We scanned 5,510 never-smoking female lung cancer cases and 4,544 controls drawn from 14 studies from mainland China, South Korea, Japan, Singapore, Taiwan and Hong Kong. We genotyped the most promising variants (associated at P < 5 × 10(-6)) in an additional 1,099 cases and 2,913 controls. We identified three new susceptibility loci at 10q25.2 (rs7086803, P = 3.54 × 10(-18)), 6q22.2 (rs9387478, P = 4.14 × 10(-10)) and 6p21.32 (rs2395185, P = 9.51 × 10(-9)). We also confirmed associations reported for loci at 5p15.33 and 3q28 and a recently reported finding at 17q24.3. We observed no evidence of association for lung cancer at 15q25 in never-smoking women in Asia, providing strong evidence that this locus is not associated with lung cancer independent of smoking."
+    },
+    {
+     "pmid": "18978787",
+     "title": "Common 5p15.33 and 6p21.33 variants influence lung cancer risk.",
+     "date": "2008-11-02",
+     "abstract": "We conducted a genome-wide association (GWA) study of lung cancer comparing 511,919 SNP genotypes in 1,952 cases and 1,438 controls. The most significant association was attained at 15q25.1 (rs8042374; P = 7.75 x 10(-12)), confirming recent observations. Pooling data with two other GWA studies (5,095 cases, 5,200 controls) and with replication in an additional 2,484 cases and 3,036 controls, we identified two newly associated risk loci mapping to 6p21.33 (rs3117582, BAT3-MSH5; P(combined) = 4.97 x 10(-10)) and 5p15.33 (rs401681, CLPTM1L; P(combined) = 7.90 x 10(-9))."
+    },
+    {
+     "pmid": "26732429",
+     "title": "Meta-analysis of genome-wide association studies identifies multiple lung cancer susceptibility loci in never-smoking Asian women.",
+     "date": "2016-01-04",
+     "abstract": "Genome-wide association studies (GWAS) of lung cancer in Asian never-smoking women have previously identified six susceptibility loci associated with lung cancer risk. To further discover new susceptibility loci, we imputed data from four GWAS of Asian non-smoking female lung cancer (6877 cases and 6277 controls) using the 1000 Genomes Project (Phase 1 Release 3) data as the reference and genotyped additional samples (5878 cases and 7046 controls) for possible replication. In our meta-analysis, three new loci achieved genome-wide significance, marked by single nucleotide polymorphism (SNP) rs7741164 at 6p21.1 (per-allele odds ratio (OR) = 1.17; P = 5.8 × 10(-13)), rs72658409 at 9p21.3 (per-allele OR = 0.77; P = 1.41 × 10(-10)) and rs11610143 at 12q13.13 (per-allele OR = 0.89; P = 4.96 × 10(-9)). These findings identified new genetic susceptibility alleles for lung cancer in never-smoking women in Asia and merit follow-up to understand their biological underpinnings."
+    },
+    {
+     "pmid": "22637743",
+     "title": "Genome-wide gene-environment interaction analysis for asbestos exposure in lung cancer susceptibility.",
+     "date": "2012-05-27",
+     "abstract": "Asbestos exposure is a known risk factor for lung cancer. Although recent genome-wide association studies (GWASs) have identified some novel loci for lung cancer risk, few addressed genome-wide gene-environment interactions. To determine gene-asbestos interactions in lung cancer risk, we conducted genome-wide gene-environment interaction analyses at levels of single nucleotide polymorphisms (SNPs), genes and pathways, using our published Texas lung cancer GWAS dataset. This dataset included 317 498 SNPs from 1154 lung cancer cases and 1137 cancer-free controls. The initial SNP-level P-values for interactions between genetic variants and self-reported asbestos exposure were estimated by unconditional logistic regression models with adjustment for age, sex, smoking status and pack-years. The P-value for the most significant SNP rs13383928 was 2.17×10(-6), which did not reach the genome-wide statistical significance. Using a versatile gene-based test approach, we found that the top significant gene was C7orf54, located on 7q32.1 (P = 8.90×10(-5)). Interestingly, most of the other significant genes were located on 11q13. When we used an improved gene-set-enrichment analysis approach, we found that the Fas signaling pathway and the antigen processing and presentation pathway were most significant (nominal P < 0.001; false discovery rate < 0.05) among 250 pathways containing 17 572 genes. We believe that our analysis is a pilot study that first describes the gene-asbestos interaction in lung cancer risk at levels of SNPs, genes and pathways. Our findings suggest that immune function regulation-related pathways may be mechanistically involved in asbestos-associated lung cancer risk."
+    },
+    {
+     "pmid": "27393504",
+     "title": "Genome-wide association study confirms lung cancer susceptibility loci on chromosomes 5p15 and 15q25 in an African-American population.",
+     "date": "2016-05-13",
+     "abstract": "Genome-wide association studies (GWAS) of lung cancer have identified regions of common genetic variation with lung cancer risk in Europeans who smoke and never-smoking Asian women. This study aimed to conduct a GWAS in African Americans, who have higher rates of lung cancer despite smoking fewer cigarettes per day when compared with Caucasians. This population provides a different genetic architecture based on underlying African ancestry allowing the identification of new regions and exploration of known regions for finer mapping.We genotyped 1,024,001 SNPs in 1737 cases and 3602 controls in stage 1, followed by a replication phase of 20 SNPs (p<1.51×10(-5)) in an independent set of 866 cases and 796 controls in stage 2.In the combined analysis, we confirmed two loci to be associated with lung cancer that achieved the threshold of genome-wide significance: 15q25.1 marked by rs2036527 (p=1.3×10(-9); OR=1.32; 95% CI=1.20-1.44) near CHRNA5, and 5p15.33 marked by rs2853677 (p=2.8×10(-9); OR=1.28; 95% CI=1.18-1.39) near TERT. The association with rs2853677 is driven by the adenocarcinoma subtype of lung cancer (p=1.3×10(-8); OR=1.37; 95% CI=1.23-1.54). No SNPs reached genome-wide significance for either of the main effect models examining smoking - cigarettes per day and current or former smoker. Our study was powered to identify strong risk loci for lung cancer in African Americans; we confirmed results previously reported in African Americans and other populations for two loci near plausible candidate genes, CHRNA5 and TERT, on 15q25.1 and 5p15.33 respectively, are associated with lung cancer. Additional work is required to map and understand the biological underpinnings of the strong association of these loci with lung cancer risk in African Americans."
+    },
+    {
+     "pmid": "29971594",
+     "title": "Genetic modifiers of radon-induced lung cancer risk: a genome-wide interaction study in former uranium miners.",
+     "date": "2018-07-03",
+     "abstract": "Radon is a risk factor for lung cancer and uranium miners are more exposed than the general population. A genome-wide interaction analysis was carried out to identify genomic loci, genes or gene sets that modify the susceptibility to lung cancer given occupational exposure to the radioactive gas radon.Samples from 28 studies provided by the International Lung Cancer Consortium were pooled with samples of former uranium miners collected by the German Federal Office of Radiation Protection. In total, 15,077 cases and 13,522 controls, all of European ancestries, comprising 463 uranium miners were compared. The DNA of all participants was genotyped with the OncoArray. We fitted single-marker and in multi-marker models and performed an exploratory gene-set analysis to detect cumulative enrichment of significance in sets of genes.We discovered a genome-wide significant interaction of the marker rs12440014 within the gene CHRNB4 (OR = 0.26, 95% CI 0.11-0.60, p = 0.0386 corrected for multiple testing). At least suggestive significant interaction of linkage disequilibrium blocks was observed at the chromosomal regions 18q21.23 (p = 1.2 × 10-6), 5q23.2 (p = 2.5 × 10-6), 1q21.3 (p = 3.2 × 10-6), 10p13 (p = 1.3 × 10-5) and 12p12.1 (p = 7.1 × 10-5). Genes belonging to the Gene Ontology term \"DNA dealkylation involved in DNA repair\" (GO:0006307; p = 0.0139) or the gene family HGNC:476 \"microRNAs\" (p = 0.0159) were enriched with LD-blockwise significance.The well-established association of the genomic region 15q25 to lung cancer might be influenced by exposure to radon among uranium miners. Furthermore, lung cancer susceptibility is related to the functional capability of DNA damage signaling via ubiquitination processes and repair of radiation-induced double-strand breaks by the single-strand annealing mechanism."
+    },
+    {
+     "pmid": "37167549",
+     "title": "A Large-Scale Exome-Wide Association Study Identifies Novel Germline Mutations in Lung Cancer.",
+     "date": "",
+     "abstract": "Rationale: Genome-wide association studies have identified common variants of lung cancer. However, the contribution of rare exome-wide variants, especially protein-coding variants, to cancers remains largely unexplored. Objectives: To evaluate the role of human exomes in genetic predisposition to lung cancer. Methods: We performed exome-wide association studies to detect the association of exomes with lung cancer in 30,312 patients and 652,902 control subjects. A scalable and accurate implementation of a generalized mixed model was used to detect the association signals for loss-of-function, missense, and synonymous variants and gene-level sets. Furthermore, we performed association and Bayesian colocalization analyses to evaluate their relationships with intermediate exposures. Measurements and Main Results: We systematically analyzed 216,739 single-nucleotide variants in the human exome. The loss-of-function variants exhibited the most notable effects on lung cancer risk. We identified four novel variants, including two missense variants (rs202197044TET3 [Pmeta (P values of meta-analysis) = 3.60 × 10-8] and rs202187871POT1 [Pmeta = 2.21 × 10-8]) and two synonymous variants (rs7447927TMEM173 [Pmeta = 1.32 × 10-9] and rs140624366ATRN [Pmeta = 2.97 × 10-9]). rs202197044TET3 was significantly associated with emphysema (odds ratio, 3.55; Pfdr = 0.015), whereas rs7447927POT1 was strongly associated with telomere length (β = 1.08; Pfdr (FDR corrected P value) = 3.76 × 10-53). Functional evidence of expression of quantitative trait loci, splicing quantitative trait loci, and isoform expression was found for the four novel genes. Gene-level association tests identified several novel genes, including POT1 (protection of telomeres 1), RTEL1, BSG, and ZNF232. Conclusions: Our findings provide insights into the genetic architecture of human exomes and their role in lung cancer predisposition."
+    },
+    {
+     "pmid": "40829600",
+     "title": "Genetic analysis in African ancestry populations reveals genetic contributors to lung cancer susceptibility.",
+     "date": "2025-08-18",
+     "abstract": "Striking disparities in lung cancer exist, with Black/African American individuals disproportionately affected by lung cancer, yet the genetic architecture in African ancestry individuals is poorly understood. We aimed to address this by performing a comprehensive genetic association study of lung cancer, incorporating local ancestry, across 6,490 African ancestry individuals (2,390 individuals with lung cancer and 4,100 control subjects). We identified a single genome-wide significant (p < 5 × 10-8) locus, 15q25.1 (lead SNP rs17486278, OR [95% CI] = 1.34 [1.23-1.45], p = 4.52 × 10-12), that has consistently shown a strong association with lung cancer across populations. Additionally, we identified nine suggestive (p < 1 × 10-6) loci. Four of these loci (3p12.1, 8q22.2, 14q11.2, and 18q22.3) have no prior reported associations with lung cancer. We performed a multi-ancestry lung cancer meta-analysis using prior large-scale summary statistics from European and Asian ancestry populations, incorporating our African ancestry results. The meta-analysis identified 17 genome-wide significant loci, including an association with locus 4q35.2 (p = 1.22 × 10-8), a genomic region that has been previously linked to forced expiratory volume. Genome-wide SNP-based heritability for lung cancer was 16% among African ancestry individuals. Follow-up in silico functional analyses identified genetically regulated gene expression (GReX) of nine genes (AC012184.3, ADK, CCDC12, CHRNA3, EML4, PSMA4, SNRNP200, TMEM50A, and ZYG11A) associated with lung cancer risk and biological pathways relevant to cancer and lung function. Cumulatively, these findings further elucidate the genetic architecture of lung cancer in African ancestry individuals, confirming prior loci and revealing new loci."
+    },
+    {
+     "pmid": "19836008",
+     "title": "A genome-wide association study of lung cancer identifies a region of chromosome 5p15 associated with risk for adenocarcinoma.",
+     "date": "2009-10-15",
+     "abstract": "Three genetic loci for lung cancer risk have been identified by genome-wide association studies (GWAS), but inherited susceptibility to specific histologic types of lung cancer is not well established. We conducted a GWAS of lung cancer and its major histologic types, genotyping 515,922 single-nucleotide polymorphisms (SNPs) in 5739 lung cancer cases and 5848 controls from one population-based case-control study and three cohort studies. Results were combined with summary data from ten additional studies, for a total of 13,300 cases and 19,666 controls of European descent. Four studies also provided histology data for replication, resulting in 3333 adenocarcinomas (AD), 2589 squamous cell carcinomas (SQ), and 1418 small cell carcinomas (SC). In analyses by histology, rs2736100 (TERT), on chromosome 5p15.33, was associated with risk of adenocarcinoma (odds ratio [OR]=1.23, 95% confidence interval [CI]=1.13-1.33, p=3.02x10(-7)), but not with other histologic types (OR=1.01, p=0.84 and OR=1.00, p=0.93 for SQ and SC, respectively). This finding was confirmed in each replication study and overall meta-analysis (OR=1.24, 95% CI=1.17-1.31, p=3.74x10(-14) for AD; OR=0.99, p=0.69 and OR=0.97, p=0.48 for SQ and SC, respectively). Other previously reported association signals on 15q25 and 6p21 were also refined, but no additional loci reached genome-wide significance. In conclusion, a lung cancer GWAS identified a distinct hereditary contribution to adenocarcinoma."
+    },
+    {
+     "pmid": "20871597",
+     "title": "Variation in TP63 is associated with lung adenocarcinoma susceptibility in Japanese and Korean populations.",
+     "date": "2010-09-26",
+     "abstract": "Lung cancer is the most common cause of death from cancer worldwide, and its incidence is increasing in East Asian and Western countries. To identify genetic factors that modify the risk of lung adenocarcinoma, we conducted a genome-wide association study in a Japanese cohort, with replication in two independent studies in Japanese and Korean individuals, in a total of 2,098 lung adenocarcinoma cases and 11,048 controls. The combined analyses identified two susceptibility loci for lung adenocarcinoma: TERT (rs2736100, combined P = 2.91 × 10⁻¹¹), odds ratio (OR) = 1.27) and TP63 (rs10937405, combined P = 7.26 × 10⁻¹²), OR = 1.31). Fine mapping of the region containing TP63 showed that a SNP (rs4488809) in intron 1 of TP63 showed the most significant association. Our results suggest that genetic variation in TP63 may influence susceptibility to lung adenocarcinoma in East Asian populations."
+    },
+    {
+     "pmid": "22797724",
+     "title": "A genome-wide association study identifies two new susceptibility loci for lung adenocarcinoma in the Japanese population.",
+     "date": "2012-07-15",
+     "abstract": "Lung adenocarcinoma is the most common histological type of lung cancer, and its incidence is increasing worldwide. To identify genetic factors influencing risk of lung adenocarcinoma, we conducted a genome-wide association study and two validation studies in the Japanese population comprising a total of 6,029 individuals with lung adenocarcinoma (cases) and 13,535 controls. We confirmed two previously reported risk loci, 5p15.33 (rs2853677, P(combined) = 2.8 × 10(-40), odds ratio (OR) = 1.41) and 3q28 (rs10937405, P(combined) = 6.9 × 10(-17), OR = 1.25), and identified two new susceptibility loci, 17q24.3 (rs7216064, P(combined) = 7.4 × 10(-11), OR = 1.20) and 6p21.3 (rs3817963, P(combined) = 2.7 × 10(-10), OR = 1.18). These data provide further evidence supporting a role for genetic susceptibility in the development of lung adenocarcinoma."
+    },
+    {
+     "pmid": "20700438",
+     "title": "The 5p15.33 locus is associated with risk of lung adenocarcinoma in never-smoking females in Asia.",
+     "date": "2010-08-05",
+     "abstract": "Genome-wide association studies of lung cancer reported in populations of European background have identified three regions on chromosomes 5p15.33, 6p21.33, and 15q25 that have achieved genome-wide significance with p-values of 10(-7) or lower. These studies have been performed primarily in cigarette smokers, raising the possibility that the observed associations could be related to tobacco use, lung carcinogenesis, or both. Since most women in Asia do not smoke, we conducted a genome-wide association study of lung adenocarcinoma in never-smoking females (584 cases, 585 controls) among Han Chinese in Taiwan and found that the most significant association was for rs2736100 on chromosome 5p15.33 (p = 1.30 x 10(-11)). This finding was independently replicated in seven studies from East Asia totaling 1,164 lung adenocarcinomas and 1,736 controls (p = 5.38 x 10(-11)). A pooled analysis achieved genome-wide significance for rs2736100. This SNP marker localizes to the CLPTM1L-TERT locus on chromosome 5p15.33 (p = 2.60 x 10(-20), allelic risk = 1.54, 95% Confidence Interval (CI) 1.41-1.68). Risks for heterozygote and homozygote carriers of the minor allele were 1.62 (95% CI; 1.40-1.87), and 2.35 (95% CI: 1.95-2.83), respectively. In summary, our results show that genetic variation in the CLPTM1L-TERT locus of chromosome 5p15.33 is directly associated with the risk of lung cancer, most notably adenocarcinoma."
+    },
+    {
+     "pmid": "27501781",
+     "title": "Association of variations in HLA class II and other loci with susceptibility to EGFR-mutated lung adenocarcinoma.",
+     "date": "2016-08-09",
+     "abstract": "Lung adenocarcinoma driven by somatic EGFR mutations is more prevalent in East Asians (30-50%) than in European/Americans (10-20%). Here we investigate genetic factors underlying the risk of this disease by conducting a genome-wide association study, followed by two validation studies, in 3,173 Japanese patients with EGFR mutation-positive lung adenocarcinoma and 15,158 controls. Four loci, 5p15.33 (TERT), 6p21.3 (BTNL2), 3q28 (TP63) and 17q24.2 (BPTF), previously shown to be strongly associated with overall lung adenocarcinoma risk in East Asians, were re-discovered as loci associated with a higher susceptibility to EGFR mutation-positive lung adenocarcinoma. In addition, two additional loci, HLA class II at 6p21.32 (rs2179920; P =5.1 × 10(-17), per-allele OR=1.36) and 6p21.1 (FOXP4) (rs2495239; P=3.9 × 10(-9), per-allele OR=1.19) were newly identified as loci associated with EGFR mutation-positive lung adenocarcinoma. This study indicates that multiple genetic factors underlie the risk of lung adenocarcinomas with EGFR mutations."
+    },
+    {
+     "pmid": "40746155",
+     "title": "Genome-wide association study of early-stage non-small cell lung cancer prognosis: a pooled analysis in the International Lung Cancer Consortium.",
+     "date": "",
+     "abstract": "Lung cancer is the leading cause of cancer mortality. To investigate genetic determinants for prognosis among patients diagnosed with early-stage non-small cell lung cancer (NSCLC), we conducted the first large-scale genome-wide association prognostic study using data from the International Lung Cancer Consortium (ILCCO) through a two-phase analysis. Phase 1 includes the discovery of genome-wide association studies analysis using a multivariable Cox PH model on 3428 NSCLC patients of European ancestry from 10 ILCCO participating studies to identify genetic variants associated with overall survival and validation analysis for genome-wide significant variants (P-value ≤5 × 10-8) using the Cancer Genome Atlas (TCGA). Phase 2 aims to identify causal variants using functional analyses of genome-wide significant and suggestive variants (P-value ≤1 × 10-5), including variant-epigenetic functional annotation (FAVOR), CHIP-seq data, variant-gene expression association, and colocalization analysis. We identified two significant variants; of those, a locus at 9q21.31 (rs117979484) was significant at the genome-wide level (P = 3.67 × 10-8) and validated in TCGA (P = 0.03). Three suggestive variants were found to have a putative epigenetic function: intronic variants rs149281784 (BCL7B gene) and rs148031766 (POM121 gene) both located at 7q11.23 and in moderate linkage disequilibrium with each other; and variant rs2471630 (SRCIN1 gene; 17q12). Specifically, variants rs149281784 and rs148031766 have potential regulatory roles in the transcriptional activation of the BCL7B gene and POM121 gene. Exploratory survival analyses in the squamous cell carcinomas subgroup also identified a significant variant, rs138467404 (GRHL-2 gene; 8q22.3) at a genome-wide level (P = 4.75 × 10-8) and validated by TCGA (P = 0.02). These new findings indicate potential novel pathways associated with early-stage NSCLC prognosis. Future research may validate additional genome-wide suggestive variants as being relevant for lung cancer outcomes."
+    },
+    {
+     "pmid": "20876614",
+     "title": "A genome-wide association study reveals susceptibility variants for non-small cell lung cancer in the Korean population.",
+     "date": "2010-09-28",
+     "abstract": "Lung cancer is one of the most common cancers and the major cause of cancer death, both in Korea and worldwide, with non-small cell lung cancer (NSCLC) as the predominant histologic type. To identify genetic risk factors, we here conducted a genome-wide association study (GWAS) and a replication study in 1425 patients with NSCLC and 3011 controls from Korea. From the data for 2162 participants analyzed using the Affymetrix Genome-wide Human SNP array 5.0K, 168 single nucleotide polymorphisms (SNPs) were selected for validation. In the second stage, we were able to genotype 168 SNPs in 804 patients and 1470 controls to confirm the results of the GWAS. In the meta-analysis, rs2131877 at the chromosome 3q29 region was the most significant biomarker of lung cancer susceptibility in Koreans (P = 2.43 × 10(-8)). Four markers that were located within the chromosome 3q29 region were also associated with lung cancer susceptibility (trend P < 1.2 × 10(-4)), along with markers on 5p15 that were previously reported in populations of European descent. This high-density large-scale GWAS carried out in the Korean population suggests that 3q29 is a novel susceptibility region associated with lung cancer susceptibility in Koreans."
+    },
+    {
+     "pmid": "21866343",
+     "title": "The 18p11.22 locus is associated with never smoker non-small cell lung cancer susceptibility in Korean populations.",
+     "date": "2011-08-25",
+     "abstract": "The proportion of never smoker non-small cell lung cancer (NSCLC) in Asia is about 30-40%. Despite the striking demographics and high prevalence of never smoker NSCLC, the exact causes still remain undetermined. Although several genome wide association (GWA) studies were conducted to find susceptibility loci for lung cancer in never smokers, no regions were replicated except for 5p15.33, suggesting locus heterogeneity and different environmental toxic effects. To identify genetic loci associated with susceptibility of lung cancer in never smokers, we performed a GWA analysis using the Affymetrix 6.0 SNP array. For discovery GWA set, we recruited 446 never smoking Korean patients with NSCLC and 497 normal subjects. We tested association of SNPs with lung cancer susceptibility using the Cochran-Armitage trend test. For validation, 39 SNPs were selected from the top 50 SNPs and five additional SNPs were selected in the DAB1 gene region which showed significant associations in the GWA analysis. The validation SNPs were genotyped in an independent sample including 434 patients and 1,000 controls. Among the 44 validation SNPs, two SNPs (rs11080466 and rs11663246) near the APCDD1, NAPG and FAM38B genes in the 18p11.22 region were replicated. P value of rs11080466 was 1.08 × 10(-6) in the combined sets (2.68 × 10(-5) in the discovery set and 2.60 × 10(-3) in the validation set) and odds ratio was 0.68 (0.58-0.79). We observed similar association for rs11663246. Our result suggests the 18p11.22 region as a novel lung cancer susceptibility locus in never smokers."
+    },
+    {
+     "pmid": "23341777",
+     "title": "Genome-wide association study identifies a novel susceptibility locus at 12q23.1 for lung squamous cell carcinoma in han chinese.",
+     "date": "2013-01-17",
+     "abstract": "Adenocarcinoma (AC) and squamous cell carcinoma (SqCC) are two major histological subtypes of lung cancer. Genome-wide association studies (GWAS) have made considerable advances in the understanding of lung cancer susceptibility. Obvious heterogeneity has been observed between different histological subtypes of lung cancer, but genetic determinants in specific to lung SqCC have not been systematically investigated. Here, we performed the GWAS analysis specifically for lung SqCC in 833 SqCC cases and 3,094 controls followed by a two-stage replication in additional 2,223 lung SqCC cases and 6,409 controls from Chinese populations. We found that rs12296850 in SLC17A8-NR1H4 gene region at12q23.1 was significantly associated with risk of lung SqCC at genome-wide significance level [additive model: odds ratio (OR) = 0.78, 95% confidence interval (CI) = 0.72-0.84, P = 1.19×10(-10)]. Subjects carrying AG or GG genotype had a 26% (OR = 0.74, 95% CI = 0.67-0.81) or 32% (OR = 0.68, 95% CI = 0.56-0.83) decreased risk of lung SqCC, respectively, as compared with AA genotype. However, we did not observe significant association between rs12296850 and risk of lung AC in a total of 4,368 cases with lung AC and 9,486 controls (OR = 0.96, 95% CI = 0.90-1.02, P = 0.173). These results indicate that genetic variations on chromosome 12q23.1 may specifically contribute to lung SqCC susceptibility in Chinese population."
+    },
+    {
+     "pmid": "24737549",
+     "title": "Genetic variations associated with postoperative recurrence in stage I non-small cell lung cancer.",
+     "date": "2014-04-15",
+     "abstract": "Postoperative recurrence in stage I non-small cell lung cancer (NSCLC) is the major cause of a poor prognosis. This study aims to identify genetic variants that are associated with the prognosis of early-stage NSCLCs.A genome-wide association study (GWAS) was conducted in 250 patients in stage I NSCLCs and the results were replicated in additional 308 patients.Results from an Affymetrix Genome-wide Human SNP array in 250 patients identified 94 SNPs with significant associations (P < 2 × 10(-4)), which were selected for replication in 308 additional patients. Pooled analysis of the 558 patients determined that rs1454694 in chromosome 4q34 was the most significant marker of lung cancer prognosis in the stage I patients (adjusted HR = 2.81; P = 5.91 × 10(-8)). After the candidate loci were mapped, an additional four markers at chromosome 4q34.3 were significantly associated with recurrence-free survival (RFS; P < 5 × 10(-5)). A haplotype of five SNPs in 4q34 also showed significant association with RFS (P = 4.29 × 10(-6)).A genetic polymorphism rs1454694 was identified as a novel genetic risk factor for RFS of stage I NSCLCs. This genome-wide study suggests that genetic markers in 4q34.3 contribute to predict the prognosis of Korean patients with stage I NSCLCs."
+    },
+    {
+     "pmid": "23144319",
+     "title": "Prognostic implications of genetic variants in advanced non-small cell lung cancer: a genome-wide association study.",
+     "date": "2012-11-08",
+     "abstract": "The prognostic significance of inherited genetic variants in advanced-stage non-small cell lung cancer (NSCLC) patients remains unknown. In this study, we genotyped 271 817 single-nucleotide polymorphisms in 348 advanced NSCLC patients who received chemotherapy and analyzed their association with prognosis by using Cox proportional hazard regression model adjusted for known prognostic factors. Top candidate single-nucleotide polymorphisms (SNPs) were selected using the bootstrap re-sampling procedure. Median age of patient population was 56 years. Proportions of female, never smokers and adenocarcinoma were 64.9, 67.5 and 80.4%, respectively. We identified 17 top candidate SNPs related to prognosis using cut-off minimum P value of <5.0 × 10(-5) in at least 70% of 1000 bootstrap samples. These SNPs were located in the genomic regions of the FAM154A, ANKS1A, DLST, THSD7B, NCOA2, CDH8, SLC35D2, NALCN and EGF genes. The most significant SNP, rs1571228 (9p22.1:FAM154A), was significantly associated with overall survival in dominant model [AG+GG to AA, hazard ratio (HR) of death (95% CI) = 0.53 (0.42-0.67); P = 2.025 × 10(-7)]. The SNP at 4q25:EGF, rs11098063, for which some genetic variations was previously reported to be associated with prognosis, also showed significant association with overall survival in additive model [CC versus CT versus TT, HR (95% CI) = 1.00 versus 0.61 (0.47-0.78) versus 0.39 (0.19-0.79); P = 9.582 × 10(-6)]. Survival differences according to the genotype of these SNPs were independent of sex, smoking, histology and chemotherapy regimens. These results suggested the variants at multiple genetic loci might contribute to the risk of death in advanced NSCLC patients receiving chemotherapy."
+    },
+    {
+     "pmid": "25145502",
+     "title": "Genome-wide association study of survival in early-stage non-small cell lung cancer.",
+     "date": "2014-08-22",
+     "abstract": "Lung cancer, especially non-small cell lung cancer (NSCLC), is the leading cause of cancer-related deaths all over the world. Studies have indicated that molecular biomarkers, including genetic variants, may provide additional values for the targeted treatments and clinical outcomes of NSCLC patients. To better understand the effects of molecular biomarkers on the treatment of NSCLC, we conducted a genome-wide analysis to investigate the prognostic implications of genetic variants in early-stage NSCLC patients with surgery.A genome wide scan of 906,703 single-nucleotide polymorphisms (SNPs) was conducted in a cohort with 365 early-stage NSCLC patients with surgery, followed by a fast-track replication in another independent cohort of 327 NSCLC patients from Nanjing, China. Cox models were used to screen and validate significant SNPs associated with the overall survival of early-stage NSCLC patients.We found that rs10023113 in calcium/calmodulin-dependent protein kinase II delta (CAMK2D) was consistently associated with survival of early-stage NSCLC in the GWAS scan and the replication cohort [GWAS scan: hazard ratio (HR) 2.84; 95 % confidence interval (CI) 1.90-4.23, P = 1.29 × 10(-6); replication cohort: HR 2.19, 95 % CI 1.15-4.21, P = 1.80 × 10(-2)]. When combining all the patients, the results showed that the variant allele of rs10023113 was significantly associated with poor prognosis of early-stage NSCLC with P value of 3.40 × 10(-7) (HR 2.30, 95 % CI 1.67-3.17).These findings suggest that CAMK2D rs10023113 may be a potentially prognostic marker for overall survival of early-stage NSCLC patients in Chinese population."
+    },
+    {
+     "pmid": "21079520",
+     "title": "Genome-wide association study on overall survival of advanced non-small cell lung cancer patients treated with carboplatin and paclitaxel.",
+     "date": "",
+     "abstract": "Our goal was to identify candidate polymorphisms that could influence overall survival (OS) in advanced non-small cell lung cancer (NSCLC) patients treated with carboplatin (CBDCA) and paclitaxel (PTX).Chemotherapy-naïve stage IIIB or IV NSCLC patients treated with CBDCA (area under the curve = 6 mg/mL/min) and PTX (200 mg/m, 3-hour period) were eligible for this study. The DNA samples were extracted from peripheral blood mononuclear cells before treatment, and genotypes at approximately 110,000 gene-centric single-nucleotide polymorphisms (SNPs) were obtained by Illumina's Sentrix Human-1 Genotyping BeadChip. Statistical analyses were performed by the log-rank test and Cox proportional hazards model.From July 2002 to May 2004, 105 patients received a total of 308 cycles of treatment. The median survival time (MST) of 105 patients was 17.1 months. In the genome-wide association study, three SNPs were associated significantly with shortened OS after multiple comparison adjustment: rs1656402 in the EIF4E2 gene (MST was 18.0 and 7.7 months for AG [n = 50] + AA [n = 40] and GG [n = 15], respectively; p = 8.4 × 10), rs1209950 in the ETS2 gene (MST = 17.7 and 7.4 months for CC [n = 94] and CT [n = 11] + TT [n = 0]; p = 2.8 × 10), and rs9981861 in the DSCAM gene (MST = 17.1 and 3.8 months for AA [n = 75] + AG [n = 26] and GG [n = 4]; p = 3.5 × 10).Three SNPs were identified as new prognostic biomarker candidates for advanced NSCLC treated with CBDCA and PTX. The agnostic genome-wide association study may unveil unexplored molecular pathways associated with the drug response, but our findings should be replicated by other investigators."
+    },
+    {
+     "pmid": "34002017",
+     "title": "A multi-omics study links TNS3 and SEPT7 to long-term former smoking NSCLC survival.",
+     "date": "2021-05-17",
+     "abstract": "The genetic architecture of non-small cell lung cancer (NSCLC) is relevant to smoking status. However, the genetic contribution of long-term smoking cessation to the prognosis of NSCLC patients remains largely unknown. We conducted a genome-wide association study primarily on the prognosis of 1299 NSCLC patients of long-term former smokers from independent discovery (n = 566) and validation (n = 733) sets, and used in-silico function prediction and multi-omics analysis to identify single nucleotide polymorphisms (SNPs) on prognostics with NSCLC. We further detected SNPs with at least moderate association strength on survival within each group of never, short-term former, long-term former, and current smokers, and compared their genetic similarity at the SNP, gene, expression quantitative trait loci (eQTL), enhancer, and pathway levels. We identified two SNPs, rs34211819TNS3 at 7p12.3 (P = 3.90 × 10-9) and rs1143149SEPT7 at 7p14.2 (P = 9.75 × 10-9), were significantly associated with survival of NSCLC patients who were long-term former smokers. Both SNPs had significant interaction effects with years of smoking cessation (rs34211819TNS3: Pinteraction = 8.0 × 10-4; rs1143149SEPT7: Pinteraction = 0.003). In addition, in silico function prediction and multi-omics analysis provided evidence that these QTLs were associated with survival. Moreover, comparison analysis found higher genetic similarity between long-term former smokers and never-smokers, compared to short-term former smokers or current smokers. Pathway enrichment analysis indicated a unique pattern among long-term former smokers that was related to immune pathways. This study provides important insights into the genetic architecture associated with long-term former smoking NSCLC."
+    },
+    {
+     "pmid": "37232355",
+     "title": "A two-stage genome-wide association study identified four potential early-onset nonsmall cell lung cancer risk loci based on 26,652 participants in Chinese population.",
+     "date": "2023-05-26",
+     "abstract": "Early-onset lung cancer is rare with an increasing incidence rate. Although several genetic variants have been identified for it with candidate gene approaches, no genome-wide association study (GWAS) has been reported. In this study, a two-stage strategy was adopted: firstly we performed a GWAS to identify variants associated with early-onset nonsmall-cell lung cancer (NSCLC) risk using 2556 cases (age ≤ 50 years) and 13,327 controls by logistic regression model. To further discriminate younger cases from older ones, we took a case-case analysis for the promising variants with above early-onset cases and 10,769 cases (age > 50 years) by Cox regression model. After combining these results, we identified four early-onset NSCLC susceptibility loci at 5p15.33 (rs2853677, odds ratio [OR] = 1.48, 95% confidence interval [CI]: 1.36-1.60, Pcase-control  = 3.58 × 10-21 ; hazard ratio [HR] = 1.10, 95% CI: 1.04-1.16, Pcase-case  = 6.77 × 10-4 ), 5p15.1 (rs2055817, OR = 1.24, 95% CI: 1.15-1.35, Pcase-control  = 1.39 × 10-7 ; HR = 1.08, 95% CI: 1.02-1.14, Pcase-case  = 6.90 × 10-3 ), 6q24.2 (rs9403497, OR = 1.24, 95% CI: 1.15-1.35, Pcase-control  = 1.61 × 10-7 ; HR = 1.11, 95% CI: 1.05-1.17, Pcase-case  = 3.60 × 10-4 ) and 12q14.3 (rs4762093, OR = 1.31, 95% CI: 1.18-1.45, Pcase-control  = 1.90 × 10-7 ; HR = 1.10, 95% CI: 1.03-1.18, Pcase-case  = 7.49 × 10-3 ). Except for 5p15.33, other loci were found to be associated with NSCLC risk for the first time. All of them had stronger effects in younger patients than in older ones. These results provide a promising overview for early-onset NSCLC genetics."
+    },
+    {
+     "pmid": "35658861",
+     "title": "Associations of genetic risk, BMI trajectories, and the risk of non-small cell lung cancer: a population-based cohort study.",
+     "date": "2022-06-06",
+     "abstract": "Body mass index (BMI) has been found to be associated with a decreased risk of non-small cell lung cancer (NSCLC); however, the effect of BMI trajectories and potential interactions with genetic variants on NSCLC risk remain unknown.Cox proportional hazards regression model was applied to assess the association between BMI trajectory and NSCLC risk in a cohort of 138,110 participants from the Prostate, Lung, Colorectal, and Ovarian (PLCO) Cancer Screening Trial. One-sample Mendelian randomization (MR) analysis was further used to access the causality between BMI trajectories and NSCLC risk. Additionally, polygenic risk score (PRS) and genome-wide interaction analysis (GWIA) were used to evaluate the multiplicative interaction between BMI trajectories and genetic variants in NSCLC risk.Compared with individuals maintaining a stable normal BMI (n = 47,982, 34.74%), BMI trajectories from normal to overweight (n = 64,498, 46.70%), from normal to obese (n = 21,259, 15.39%), and from overweight to obese (n = 4,371, 3.16%) were associated with a decreased risk of NSCLC (hazard ratio [HR] for trend = 0.78, P < 2×10-16). An MR study using BMI trajectory associated with genetic variants revealed no significant association between BMI trajectories and NSCLC risk. Further analysis of PRS showed that a higher GWAS-identified PRS (PRSGWAS) was associated with an increased risk of NSCLC, while the interaction between BMI trajectories and PRSGWAS with the NSCLC risk was not significant (PsPRS= 0.863 and PwPRS= 0.704). In GWIA analysis, four independent susceptibility loci (P < 1×10-6) were found to be associated with BMI trajectories on NSCLC risk, including rs79297227 (12q14.1, located in SLC16A7, Pinteraction = 1.01×10-7), rs2336652 (3p22.3, near CLASP2, Pinteraction = 3.92×10-7), rs16018 (19p13.2, in CACNA1A, Pinteraction = 3.92×10-7), and rs4726760 (7q34, near BRAF, Pinteraction = 9.19×10-7). Functional annotation demonstrated that these loci may be involved in the development of NSCLC by regulating cell growth, differentiation, and inflammation.Our study has shown an association between BMI trajectories, genetic factors, and NSCLC risk. Interestingly, four novel genetic loci were identified to interact with BMI trajectories on NSCLC risk, providing more support for the aetiology research of NSCLC.http://www.gov , NCT01696968 ."
+    },
+    {
+     "pmid": "37689528",
+     "title": "Machine Learning Study of SNPs in Noncoding Regions to Predict Non-small Cell Lung Cancer Susceptibility.",
+     "date": "2023-09-02",
+     "abstract": "Non-small cell lung cancer (NSCLC) is the most common pathological subtype of lung cancer. Both environmental and genetic factors have been reported to impact the lung cancer susceptibility. We conducted a genome-wide association study (GWAS) of 287 NSCLC patients and 467 healthy controls in a Chinese population using the Illumina Genome-Wide Asian Screening Array Chip on 712,095 SNPs (single nucleotide polymorphisms). Using logistic regression modeling, GWAS identified 17 new noncoding region SNP loci associated with the NSCLC risk, and the top three (rs80040741, rs9568547, rs6010259) were under a stringent p-value (<3.02e-6). Notably, rs80040741 and rs6010259 were annotated from the intron regions of MUC3A and MLC1, respectively. Together with another five SNPs previously reported in Chinese NSCLC patients and another four covariates (e.g., smoking status, age, low dose CT screening, sex), a predictive model by machine learning methods can separate the NSCLC from healthy controls with an accuracy of 86%. This is the first time to apply machine learning method in predicting the NSCLC susceptibility using both genetic and clinical characteristics. Our findings will provide a promising method in NSCLC early diagnosis and improve our understanding of applying machine learning methods in precision medicine."
+    },
+    {
+     "pmid": "21118971",
+     "title": "Genome-wide interrogation identifies YAP1 variants associated with survival of small-cell lung cancer patients.",
+     "date": "2010-11-30",
+     "abstract": "Although most patients with small-cell lung cancer respond to chemotherapy, the survival time is highly diverse. We conducted a genome-wide analysis to examine whether germline genetic variations are prognostic factors in small-cell lung cancer patients treated with the same chemotherapy regimen. Genome-wide scan of single nucleotide polymorphisms (SNP) was performed using blood DNA to identify genotypes associated with overall survival in 245 patients treated with platinum-based chemotherapy, and the results were replicated in another independent set of 305 patients. Associations were estimated by Cox models and function of the variants was examined by biochemical assays. We found that rs1820453 T>G SNP within the promoter region of YAP1 on chromosome 11q22 and rs716274 A>G SNP in the region of downstream of DYNC2H1 on chromosome 11q22.3 are associated with small-cell lung cancer survival. In pooled analysis of 2 independent cohorts, the adjusted hazard ratio for patients with the rs1820453 TG or GG genotype was 1.49 (95% CI, 1.19-1.85; P = 0.0004) and 1.65 (95% CI, 1.36-2.01; P = 4.76 × 10(-7)), respectively, compared with the TT genotype; and for patients with the rs716274 AG or GG genotype was 1.83 (95% CI, 1.47-2.29; P = 8.74 × 10(-8)) and 2.96 (95% CI, 1.90-4.62; P = 1.59 × 10(-6)), respectively, compared with the AA genotype. Functional analysis showed that the rs1820453 T>G change creates a transcriptional factor binding site and results in downregulation of YAP1 expression. These results suggest that YAP1 may play an important role in prognosis of small-cell lung cancer patients treated with platinum-based chemotherapy."
+    }
+   ],
+   "associations": {
+    "31009812": [
+     [
+      "rs380286",
+      4e-16,
+      1.2987013
+     ],
+     [
+      "rs4488809",
+      9e-07,
+      1.2195122
+     ],
+     [
+      "rs380286",
+      2e-14,
+      1.3280213
+     ]
+    ],
+    "32699080": [
+     [
+      "rs17143938",
+      6e-07,
+      0.58
+     ],
+     [
+      "rs4978466",
+      5e-07,
+      0.76
+     ],
+     [
+      "rs2911600",
+      6e-07,
+      2.02
+     ],
+     [
+      "rs7822185",
+      6e-07,
+      2.71
+     ],
+     [
+      "rs17148028",
+      6e-07,
+      0.48
+     ],
+     [
+      "rs17603438",
+      7e-07,
+      0.5
+     ],
+     [
+      "rs214346",
+      6e-07,
+      0.72
+     ],
+     [
+      "rs6569",
+      6e-07,
+      0.72
+     ],
+     [
+      "rs10041935",
+      7e-07,
+      0.73
+     ],
+     [
+      "rs10247578",
+      8e-08,
+      1.38
+     ],
+     [
+      "rs12875562",
+      4e-08,
+      1.71
+     ],
+     [
+      "rs17158233",
+      4e-07,
+      3.68
+     ]
+    ],
+    "31577861": [
+     [
+      "rs5777156",
+      9e-08,
+      0.92
+     ],
+     [
+      "rs58404727",
+      5e-07,
+      1.19
+     ],
+     [
+      "rs71450133",
+      9e-07,
+      1.09
+     ],
+     [
+      "rs34057993",
+      8e-08,
+      0.9
+     ],
+     [
+      "rs34218850",
+      8e-18,
+      1.14
+     ],
+     [
+      "rs200675567",
+      4e-07,
+      0.9
+     ],
+     [
+      "rs9279532",
+      3e-07,
+      1.11
+     ],
+     [
+      "rs550239034",
+      2e-07,
+      0.92
+     ],
+     [
+      "rs549219764",
+      2e-09,
+      1.11
+     ],
+     [
+      "rs9280949",
+      3e-10,
+      1.16
+     ],
+     [
+      "rs139089584",
+      2e-07,
+      0.92
+     ],
+     [
+      "rs34832458",
+      1e-09,
+      0.92
+     ],
+     [
+      "rs374787445",
+      7.000000000000001e-09,
+      1.11
+     ],
+     [
+      "rs145093187",
+      9.000000000000001e-09,
+      0.87
+     ],
+     [
+      "rs139157129",
+      2e-07,
+      0.93
+     ],
+     [
+      "rs577626090",
+      1e-63,
+      1.29
+     ],
+     [
+      "rs138784116",
+      5e-14,
+      0.89
+     ],
+     [
+      "rs143284856",
+      1e-12,
+      1.11
+     ],
+     [
+      "rs61655864",
+      6e-37,
+      0.81
+     ]
+    ],
+    "18780872": [
+     [
+      "rs8034191",
+      1e-08,
+      1.38
+     ]
+    ],
+    "18978790": [
+     [
+      "rs402710",
+      4e-06,
+      1.18
+     ],
+     [
+      "rs1051730",
+      1e-15,
+      1.35
+     ]
+    ],
+    "19654303": [
+     [
+      "rs4254535",
+      4.9999999999999996e-06,
+      1.12
+     ],
+     [
+      "rs4975616",
+      3.0000000000000004e-09,
+      1.15
+     ],
+     [
+      "rs8034191",
+      3e-26,
+      1.29
+     ],
+     [
+      "rs748404",
+      1e-06,
+      1.15
+     ],
+     [
+      "rs3117582",
+      4e-10,
+      1.24
+     ],
+     [
+      "rs1926203",
+      1e-06,
+      1.12
+     ],
+     [
+      "rs1530057",
+      3e-06,
+      1.26
+     ]
+    ],
+    "20304703": [
+     [
+      "rs2352028",
+      6e-06,
+      1.46
+     ]
+    ],
+    "21725308": [
+     [
+      "rs4488809",
+      7.000000000000001e-26,
+      1.26
+     ],
+     [
+      "rs2736100",
+      1e-27,
+      1.27
+     ],
+     [
+      "rs753955",
+      2e-12,
+      1.18
+     ],
+     [
+      "rs36600",
+      6.000000000000001e-13,
+      1.29
+     ]
+    ],
+    "24880342": [
+     [
+      "rs11571833",
+      2e-19,
+      1.83
+     ],
+     [
+      "rs17879961",
+      3e-11,
+      1.67
+     ],
+     [
+      "rs11571833",
+      5e-20,
+      2.47
+     ],
+     [
+      "rs17879961",
+      1e-13,
+      2.63
+     ],
+     [
+      "rs13314271",
+      7.000000000000001e-10,
+      1.13
+     ]
+    ],
+    "22899653": [
+     [
+      "rs10849605",
+      6e-07,
+      1.08
+     ]
+    ],
+    "18385676": [
+     [
+      "rs8034191",
+      3.0000000000000002e-18,
+      1.3
+     ],
+     [
+      "rs7626795",
+      8e-06,
+      1.16
+     ],
+     [
+      "rs2808630",
+      7e-06,
+      1.22
+     ]
+    ],
+    "23103227": [
+     [
+      "rs2285947",
+      3e-06,
+      1.14
+     ],
+     [
+      "rs2494938",
+      2e-06,
+      1.15
+     ],
+     [
+      "rs2494938",
+      5e-09,
+      1.18
+     ],
+     [
+      "rs2494938",
+      1e-12,
+      1.15
+     ],
+     [
+      "rs2285947",
+      2e-08,
+      1.17
+     ],
+     [
+      "rs2285947",
+      1e-06,
+      1.14
+     ],
+     [
+      "rs2285947",
+      1e-16,
+      1.17
+     ]
+    ],
+    "23143601": [
+     [
+      "rs4488809",
+      4e-09,
+      1.19
+     ],
+     [
+      "rs2736100",
+      4e-27,
+      1.38
+     ],
+     [
+      "rs7216064",
+      7e-06,
+      1.16
+     ],
+     [
+      "rs10197940",
+      4.9999999999999996e-06,
+      1.12
+     ],
+     [
+      "rs7086803",
+      4e-18,
+      1.28
+     ],
+     [
+      "rs9387478",
+      4e-10,
+      1.18
+     ],
+     [
+      "rs2395185",
+      1e-08,
+      1.17
+     ]
+    ],
+    "18978787": [
+     [
+      "rs3117582",
+      5e-10,
+      1.24
+     ],
+     [
+      "rs8042374",
+      8e-12,
+      null
+     ],
+     [
+      "rs401681",
+      8e-09,
+      1.15
+     ]
+    ],
+    "26732429": [
+     [
+      "rs7741164",
+      6.000000000000001e-13,
+      1.17
+     ],
+     [
+      "rs72658409",
+      1e-10,
+      1.2987013
+     ],
+     [
+      "rs11610143",
+      5e-09,
+      1.1235955
+     ],
+     [
+      "rs3794742",
+      4e-07,
+      1.098901
+     ],
+     [
+      "rs4921799",
+      3e-06,
+      1.1235955
+     ],
+     [
+      "rs10969557",
+      6e-06,
+      1.11
+     ],
+     [
+      "rs7741164",
+      1e-12,
+      1.18
+     ],
+     [
+      "rs72658409",
+      2e-09,
+      1.2987013
+     ],
+     [
+      "rs11610143",
+      2e-09,
+      1.1363636
+     ],
+     [
+      "rs3794742",
+      1e-06,
+      1.098901
+     ],
+     [
+      "rs4921799",
+      3e-06,
+      1.1235955
+     ]
+    ],
+    "22637743": [
+     [
+      "rs13383928",
+      2e-06,
+      null
+     ],
+     [
+      "rs9635542",
+      4e-06,
+      null
+     ]
+    ],
+    "27393504": [
+     [
+      "rs55781567",
+      1e-09,
+      1.3169
+     ],
+     [
+      "rs2853677",
+      3.0000000000000004e-09,
+      1.2818
+     ],
+     [
+      "rs3019885",
+      3e-06,
+      1.2394
+     ],
+     [
+      "rs6580649",
+      4.9999999999999996e-06,
+      1.2169892
+     ],
+     [
+      "rs7900823",
+      2e-06,
+      1.7850769
+     ],
+     [
+      "rs9322193",
+      1e-07,
+      1.2508
+     ],
+     [
+      "rs2853677",
+      1e-08,
+      1.37
+     ]
+    ],
+    "29971594": [
+     [
+      "rs10911725",
+      4.9999999999999996e-06,
+      4.7619047
+     ],
+     [
+      "rs6891344",
+      3e-06,
+      3.91
+     ],
+     [
+      "rs11747272",
+      4e-06,
+      3.35
+     ]
+    ],
+    "37167549": [
+     [
+      "rs28399462",
+      3e-10,
+      null
+     ],
+     [
+      "rs202197044",
+      4e-08,
+      null
+     ],
+     [
+      "rs2736098",
+      6.999999999999999e-16,
+      null
+     ],
+     [
+      "rs7447927",
+      1e-09,
+      null
+     ],
+     [
+      "rs7775397",
+      8e-07,
+      null
+     ],
+     [
+      "rs202187871",
+      2e-08,
+      null
+     ],
+     [
+      "rs16969968",
+      2e-54,
+      null
+     ],
+     [
+      "rs202197044",
+      3e-06,
+      null
+     ],
+     [
+      "rs2736098",
+      6e-07,
+      null
+     ],
+     [
+      "rs202187871",
+      1e-06,
+      null
+     ],
+     [
+      "rs2736098",
+      7e-14,
+      null
+     ],
+     [
+      "rs7447927",
+      2e-07,
+      null
+     ],
+     [
+      "rs7775397",
+      1e-08,
+      null
+     ],
+     [
+      "rs140624366",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs202197044",
+      7e-06,
+      null
+     ],
+     [
+      "rs2736098",
+      5e-18,
+      null
+     ],
+     [
+      "rs7447927",
+      3e-06,
+      null
+     ]
+    ],
+    "40829600": [
+     [
+      "rs181801863",
+      5e-08,
+      null
+     ],
+     [
+      "rs180718702",
+      4e-07,
+      null
+     ],
+     [
+      "rs17486278",
+      5e-12,
+      null
+     ],
+     [
+      "rs1942164",
+      5e-07,
+      null
+     ],
+     [
+      "rs72960693",
+      4e-07,
+      null
+     ],
+     [
+      "rs75176831",
+      1e-07,
+      null
+     ],
+     [
+      "rs298939",
+      6e-07,
+      null
+     ],
+     [
+      "rs141174940",
+      3e-07,
+      null
+     ],
+     [
+      "rs7129017",
+      5e-07,
+      null
+     ],
+     [
+      "rs17424057",
+      2e-07,
+      null
+     ],
+     [
+      "rs17486278",
+      1e-10,
+      null
+     ],
+     [
+      "rs71316823",
+      2e-07,
+      null
+     ],
+     [
+      "rs2028283",
+      6e-07,
+      1.32
+     ],
+     [
+      "rs7133700",
+      9e-07,
+      0.73
+     ],
+     [
+      "rs180718702",
+      3e-07,
+      0.5
+     ],
+     [
+      "rs115654119",
+      8e-07,
+      2.17
+     ],
+     [
+      "rs17486278",
+      4e-12,
+      1.38
+     ],
+     [
+      "rs147144681",
+      1e-08,
+      1.37
+     ],
+     [
+      "rs55676755",
+      2e-08,
+      1.37
+     ],
+     [
+      "rs56077333",
+      3.0000000000000004e-08,
+      1.35
+     ],
+     [
+      "rs113931022",
+      4e-08,
+      1.35
+     ],
+     [
+      "rs111704647",
+      5e-08,
+      1.35
+     ],
+     [
+      "rs138544659",
+      5e-08,
+      1.35
+     ],
+     [
+      "rs112878080",
+      6.000000000000001e-08,
+      1.34
+     ],
+     [
+      "rs664172",
+      1e-07,
+      0.78
+     ],
+     [
+      "rs189218934",
+      3e-07,
+      0.78
+     ],
+     [
+      "rs667282",
+      4e-07,
+      0.79
+     ],
+     [
+      "rs569207",
+      5e-07,
+      0.79
+     ],
+     [
+      "rs2036527",
+      5e-07,
+      1.29
+     ],
+     [
+      "rs11637630",
+      5e-07,
+      0.79
+     ],
+     [
+      "rs12914385",
+      5e-07,
+      1.31
+     ],
+     [
+      "rs7173514",
+      5e-07,
+      0.79
+     ],
+     [
+      "rs7183604",
+      6e-07,
+      0.79
+     ],
+     [
+      "rs938682",
+      7e-07,
+      0.79
+     ],
+     [
+      "rs576982",
+      9e-07,
+      0.79
+     ],
+     [
+      "rs12440014",
+      9e-07,
+      0.78
+     ],
+     [
+      "rs28399454",
+      7e-07,
+      0.69
+     ],
+     [
+      "rs145465996",
+      8e-07,
+      0.69
+     ],
+     [
+      "rs139235784",
+      2e-07,
+      1.87
+     ],
+     [
+      "rs114062146",
+      6e-07,
+      1.73
+     ],
+     [
+      "rs145410941",
+      3e-07,
+      4.01
+     ],
+     [
+      "rs111577828",
+      5e-07,
+      4.0
+     ],
+     [
+      "rs112912432",
+      5e-07,
+      4.0
+     ],
+     [
+      "rs113352272",
+      5e-07,
+      4.0
+     ],
+     [
+      "rs115166510",
+      5e-07,
+      4.0
+     ],
+     [
+      "rs77141434",
+      1e-07,
+      4.43
+     ],
+     [
+      "rs143165797",
+      3e-07,
+      5.74
+     ],
+     [
+      "rs149759031",
+      8e-07,
+      4.0
+     ],
+     [
+      "rs116075512",
+      6.000000000000001e-08,
+      4.74
+     ],
+     [
+      "rs114418526",
+      3e-07,
+      4.41
+     ],
+     [
+      "rs10491193",
+      7e-07,
+      2.32
+     ],
+     [
+      "rs1571681",
+      1e-07,
+      4.91
+     ],
+     [
+      "rs138189690",
+      2e-07,
+      4.32
+     ],
+     [
+      "rs142865313",
+      2e-07,
+      6.34
+     ],
+     [
+      "rs146646701",
+      2e-07,
+      6.34
+     ],
+     [
+      "rs139152899",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs139940407",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs140016047",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs140101447",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs140316054",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs144530144",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs145977251",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs149147814",
+      3e-07,
+      6.07
+     ],
+     [
+      "rs17424057",
+      9e-06,
+      2.16
+     ],
+     [
+      "rs17486278",
+      1e-06,
+      1.28
+     ],
+     [
+      "rs141174940",
+      5e-10,
+      8.24
+     ],
+     [
+      "rs181801863",
+      2e-07,
+      6.66
+     ]
+    ],
+    "19836008": [
+     [
+      "rs3117582",
+      5e-12,
+      1.22
+     ],
+     [
+      "rs1051730",
+      2e-51,
+      1.31
+     ],
+     [
+      "rs31489",
+      2e-10,
+      1.12
+     ],
+     [
+      "rs4324798",
+      2e-08,
+      1.16
+     ],
+     [
+      "rs2736100",
+      2e-10,
+      1.12
+     ]
+    ],
+    "20871597": [
+     [
+      "rs10937405",
+      7e-12,
+      1.31
+     ],
+     [
+      "rs2736100",
+      3e-11,
+      1.27
+     ]
+    ],
+    "22797724": [
+     [
+      "rs2853677",
+      2.9999999999999998e-40,
+      1.41
+     ],
+     [
+      "rs10937405",
+      7e-17,
+      1.25
+     ],
+     [
+      "rs7216064",
+      6.999999999999999e-11,
+      1.2
+     ],
+     [
+      "rs3817963",
+      3e-10,
+      1.18
+     ]
+    ],
+    "20700438": [
+     [
+      "rs2736100",
+      2e-22,
+      1.46
+     ]
+    ],
+    "27501781": [
+     [
+      "rs2736100",
+      2e-31,
+      1.42
+     ],
+     [
+      "rs2179920",
+      5.0000000000000005e-17,
+      1.36
+     ],
+     [
+      "rs3817963",
+      1e-16,
+      1.29
+     ],
+     [
+      "rs7636839",
+      9e-13,
+      1.23
+     ],
+     [
+      "rs7216064",
+      2e-12,
+      1.27
+     ],
+     [
+      "rs2495239",
+      4e-09,
+      1.19
+     ]
+    ],
+    "40746155": [
+     [
+      "rs141606713",
+      4e-08,
+      3.5895448
+     ],
+     [
+      "rs530824968",
+      1e-08,
+      6.41797
+     ],
+     [
+      "rs187002849",
+      5e-08,
+      3.4420848
+     ],
+     [
+      "rs138467404",
+      3.0000000000000004e-09,
+      7.3974943
+     ],
+     [
+      "rs117979484",
+      3.0000000000000004e-09,
+      2.3660588
+     ],
+     [
+      "rs147599930",
+      2e-09,
+      2.8984683
+     ]
+    ],
+    "20876614": [
+     [
+      "rs9303196",
+      8e-06,
+      1.43
+     ],
+     [
+      "rs16951095",
+      7e-06,
+      1.3
+     ],
+     [
+      "rs2131877",
+      2e-08,
+      1.3
+     ]
+    ],
+    "21866343": [
+     [
+      "rs11080466",
+      1e-06,
+      1.47
+     ]
+    ],
+    "23341777": [
+     [
+      "rs12296850",
+      1e-10,
+      1.28
+     ]
+    ],
+    "24737549": [
+     [
+      "rs1454694",
+      9e-08,
+      2.12
+     ],
+     [
+      "rs1454694",
+      4e-06,
+      2.09
+     ],
+     [
+      "rs10019279",
+      4e-06,
+      2.09
+     ],
+     [
+      "rs5012808",
+      4e-06,
+      2.09
+     ],
+     [
+      "rs17241910",
+      4e-06,
+      2.09
+     ],
+     [
+      "rs28431436",
+      4e-06,
+      2.09
+     ]
+    ],
+    "23144319": [
+     [
+      "rs6753473",
+      4e-06,
+      null
+     ],
+     [
+      "rs539901",
+      8e-06,
+      null
+     ],
+     [
+      "rs1571228",
+      2e-07,
+      null
+     ],
+     [
+      "rs2371030",
+      3e-06,
+      null
+     ],
+     [
+      "rs6510725",
+      3e-06,
+      null
+     ],
+     [
+      "rs10029269",
+      4e-06,
+      null
+     ],
+     [
+      "rs847845",
+      6e-06,
+      null
+     ],
+     [
+      "rs732765",
+      7e-06,
+      null
+     ],
+     [
+      "rs13405020",
+      7e-06,
+      null
+     ],
+     [
+      "rs2926702",
+      7e-06,
+      null
+     ],
+     [
+      "rs8048207",
+      8e-06,
+      null
+     ],
+     [
+      "rs9557635",
+      9e-06,
+      null
+     ],
+     [
+      "rs6479272",
+      9e-06,
+      null
+     ]
+    ],
+    "25145502": [
+     [
+      "rs10023113",
+      3e-07,
+      2.3
+     ],
+     [
+      "rs17305086",
+      6e-06,
+      2.14
+     ],
+     [
+      "rs11733008",
+      3e-06,
+      1.76
+     ]
+    ],
+    "21079520": [
+     [
+      "rs1656402",
+      8e-08,
+      2.38
+     ],
+     [
+      "rs9981861",
+      4e-06,
+      1.33
+     ],
+     [
+      "rs1209950",
+      3e-07,
+      4.96
+     ]
+    ],
+    "34002017": [
+     [
+      "rs34211819",
+      4e-09,
+      0.73
+     ],
+     [
+      "rs1143149",
+      1e-08,
+      1.36
+     ]
+    ],
+    "37232355": [
+     [
+      "rs2853677",
+      4e-21,
+      1.48
+     ],
+     [
+      "rs2055817",
+      1e-07,
+      0.8
+     ],
+     [
+      "rs9403497",
+      2e-07,
+      0.81
+     ],
+     [
+      "rs2439312",
+      4e-08,
+      1.33
+     ],
+     [
+      "rs4762093",
+      2e-07,
+      0.76
+     ],
+     [
+      "rs186823386",
+      1e-07,
+      0.4
+     ],
+     [
+      "rs76076126",
+      6e-07,
+      0.6
+     ]
+    ],
+    "35658861": [
+     [
+      "rs79297227",
+      1e-07,
+      1.9
+     ],
+     [
+      "rs2336652",
+      4e-07,
+      1.7
+     ],
+     [
+      "rs16018",
+      4e-07,
+      1.4
+     ],
+     [
+      "rs4726760",
+      9e-07,
+      0.62
+     ]
+    ],
+    "37689528": [
+     [
+      "rs80040741",
+      9e-08,
+      2.468
+     ],
+     [
+      "rs9568547",
+      2e-06,
+      3.017
+     ]
+    ],
+    "21118971": [
+     [
+      "rs716274",
+      9e-08,
+      1.83
+     ]
+    ]
+   }
+  },
+  "obesity": {
+   "articles": [
+    {
+     "pmid": "31118946",
+     "title": "Genome-Wide Interaction and Pathway Association Studies for Body Mass Index.",
+     "date": "2019-05-01",
+     "abstract": "Objective: We investigated gene interactions (epistasis) for body mass index (BMI) in a European-American adult female cohort via genome-wide interaction analyses (GWIA) and pathway association analyses. Methods: Genome-wide pairwise interaction analyses were carried out for BMI in 493 extremely obese cases (BMI > 35 kg/m2) and 537 never-overweight controls (BMI < 25 kg/m2). To further validate the results, specific SNPs were selected based on the GWIA results for haplotype-based association studies. Pathway-based association analyses were performed using a modified Gene Set Enrichment Algorithm (GSEA) (GenGen program) to further explore BMI-related pathways using our genome wide association study (GWAS) data set, GIANT, ENGAGE, and DIAGRAM Consortia. Results: The EXOC4-1q23.1 interaction was associated with BMI, with the most significant epistasis between rs7800006 and rs10797020 (P = 2.63 × 10-11). In the pathway-based association analysis, Tob1 pathway showed the most significant association with BMI (empirical P < 0.001, FDR = 0.044, FWER = 0.040). These findings were further validated in different populations. Conclusion: Genome-wide pairwise SNP-SNP interaction and pathway analyses suggest that EXOC4 and TOB1-related pathways may contribute to the development of obesity."
+    },
+    {
+     "pmid": "31852448",
+     "title": "Genome-wide association study of morbid obesity in Han Chinese.",
+     "date": "2019-12-18",
+     "abstract": "As obesity is becoming pandemic, morbid obesity (MO), an extreme type of obesity, is an emerging issue worldwide. It is imperative to understand the factors responsible for huge weight gain in certain populations in the modern society. Very few genome-wide association studies (GWAS) have been conducted on MO patients. This study is the first MO-GWAS study in the Han-Chinese population in Asia.We conducted a two-stage GWAS with 1110 MO bariatric patients (body mass index [BMI] ≥ 35 kg/m2) from Min-Sheng General Hospital, Taiwan. The first stage involved 575 patients, and 1729 sex- and age-matched controls from the Taiwan Han Chinese Cell and Genome Bank. In the second stage, another 535 patients from the same hospital were genotyped for 52 single nucleotide polymorphisms (SNPs) discovered in the first stage, and 9145 matched controls from Taiwan Biobank were matched for confirmation analysis.The results of the joint analysis for the second stage revealed six top ranking SNPs, including rs8050136 (p-value = 7.80 × 10- 10), rs9939609 (p-value = 1.32 × 10- 9), rs1421085 (p-value = 1.54 × 10- 8), rs9941349 (p-value = 9.05 × 10- 8), rs1121980 (p-value = 7.27 × 10- 7), and rs9937354 (p-value = 6.65 × 10- 7), which were all located in FTO gene. Significant associations were also observed between MO and RBFOX1, RP11-638 L3.1, TMTC1, CBLN4, CSMD3, and ERBB4, respectively, using the Bonferroni correction criteria for 52 SNPs (p < 9.6 × 10- 4).The most significantly associated locus of MO in the Han-Chinese population was the well-known FTO gene. These SNPs located in intron 1, may include the leptin receptor modulator. Other significant loci, showing weak associations with MO, also suggested the potential mechanism underlying the disorders with eating behaviors or brain/neural development."
+    },
+    {
+     "pmid": "21552555",
+     "title": "A genome-wide association study on obesity and obesity-related traits.",
+     "date": "2011-04-28",
+     "abstract": "Large-scale genome-wide association studies (GWAS) have identified many loci associated with body mass index (BMI), but few studies focused on obesity as a binary trait. Here we report the results of a GWAS and candidate SNP genotyping study of obesity, including extremely obese cases and never overweight controls as well as families segregating extreme obesity and thinness. We first performed a GWAS on 520 cases (BMI>35 kg/m(2)) and 540 control subjects (BMI<25 kg/m(2)), on measures of obesity and obesity-related traits. We subsequently followed up obesity-associated signals by genotyping the top ∼500 SNPs from GWAS in the combined sample of cases, controls and family members totaling 2,256 individuals. For the binary trait of obesity, we found 16 genome-wide significant signals within the FTO gene (strongest signal at rs17817449, P = 2.5 × 10(-12)). We next examined obesity-related quantitative traits (such as total body weight, waist circumference and waist to hip ratio), and detected genome-wide significant signals between waist to hip ratio and NRXN3 (rs11624704, P = 2.67 × 10(-9)), previously associated with body weight and fat distribution. Our study demonstrated how a relatively small sample ascertained through extreme phenotypes can detect genuine associations in a GWAS."
+    },
+    {
+     "pmid": "21708048",
+     "title": "Genome wide association study identifies KCNMA1 contributing to human obesity.",
+     "date": "2011-06-28",
+     "abstract": "Recent genome-wide association (GWA) analyses have identified common single nucleotide polymorphisms (SNPs) that are associated with obesity. However, the reported genetic variation in obesity explains only a minor fraction of the total genetic variation expected to be present in the population. Thus many genetic variants controlling obesity remain to be identified. The aim of this study was to use GWA followed by multiple stepwise validations to identify additional genes associated with obesity.We performed a GWA analysis in 164 morbidly obese subjects (BMI:body mass index>40 kg/m2) and 163 Swedish subjects (>45 years) who had always been lean. The 700 SNPs displaying the strongest association with obesity in the GWA were analyzed in a second cohort comprising 460 morbidly obese subjects and 247 consistently lean Swedish adults. 23 SNPs remained significantly associated with obesity (nominal P<0.05) and were in a step-wise manner followed up in five additional cohorts from Sweden, France, and Germany together comprising 4214 obese and 5417 lean or population-based control individuals. Three samples, n=4133, were used to investigate the population-based associations with BMI. Gene expression in abdominal subcutaneous adipose tissue in relation to obesity was investigated for14 adults.Potassium channel, calcium activated, large conductance, subfamily M, alpha member (KCNMA1) rs2116830*G and BDNF rs988712*G were associated with obesity in five of six investigated case-control cohorts. In meta-analysis of 4838 obese and 5827 control subjects we obtained genome-wide significant allelic association with obesity for KCNMA1 rs2116830*G with P=2.82×10(-10) and an odds ratio (OR) based on cases vs controls of 1.26 [95% C.I. 1.12-1.41] and for BDNF rs988712*G with P=5.2×10(-17) and an OR of 1.36 [95% C.I. 1.20-1.55]. KCNMA1 rs2116830*G was not associated with BMI in the population-based samples. Adipose tissue (P=0.0001) and fat cell (P=0.04) expression of KCNMA1 was increased in obesity.We have identified KCNMA1 as a new susceptibility locus for obesity, and confirmed the association of the BDNF locus at the genome-wide significant level."
+    },
+    {
+     "pmid": "23505185",
+     "title": "A variant in the LRRFIP1 gene is associated with adiposity and inflammation.",
+     "date": "",
+     "abstract": "Inflammation is an important factor linking abdominal obesity with insulin resistance and related cardiometabolic risk. A genome-wide association study of adiposity-related traits performed in the Quebec Family Study (QFS) revealed that a single-nucleotide polymorphism (SNP) in the LRRFIP1 gene (rs11680012) was associated with abdominal adiposity (P = 4.6 × 10(-6)).The objective of this study was to assess the relationship between polymorphisms in LRRFIP1 gene and adiposity (BMI, fat mass (FM), waist circumference (WC), and computed tomography-derived areas of total, subcutaneous and visceral abdominal adipose tissue) and markers of inflammation (C-reactive protein (CRP) and interleukin-6 (IL-6)).Using Sequenom, 16 tag SNPs in the LRRFIP1 gene, capturing 78% of the genetic variation, were genotyped in 926 participants of the QFS.Eight SNPs (rs7575941, rs3769053, rs11689421, rs3820808, rs11680012, rs3806505, rs6739130, and rs11686141) showed evidence of association with at least two adiposity phenotypes and plasma levels of one marker of inflammation. The strongest evidence of association was observed with rs11680012, which explained 1.8-3.4% of the variance in areas of abdominal adiposity and 2.0% of the variation in CRP levels. Carriers of the rare allele of rs11680012 had ≈ 30% more abdominal adiposity (P values between 2.7 × 10(-4) and 3.8 × 10(-6)) and 75% higher CRP levels (P = 1.6 × 10(-4)) than the common allele in age and sex adjusted data. Rs11680012 is a G/C SNP converting an arginine into a threonine and this amino acid substitution may potentially alter exonic splicing.This gene may therefore represent a potential interesting target to investigate in further functional studies on adiposity and inflammation."
+    },
+    {
+     "pmid": "18159244",
+     "title": "Genome wide association (GWA) study for early onset extreme obesity supports the role of fat mass and obesity associated gene (FTO) variants.",
+     "date": "2007-12-26",
+     "abstract": "Obesity is a major health problem. Although heritability is substantial, genetic mechanisms predisposing to obesity are not very well understood. We have performed a genome wide association study (GWA) for early onset (extreme) obesity.a) GWA (Genome-Wide Human SNP Array 5.0 comprising 440,794 single nucleotide polymorphisms) for early onset extreme obesity based on 487 extremely obese young German individuals and 442 healthy lean German controls; b) confirmatory analyses on 644 independent families with at least one obese offspring and both parents. We aimed to identify and subsequently confirm the 15 SNPs (minor allele frequency > or =10%) with the lowest p-values of the GWA by four genetic models: additive, recessive, dominant and allelic. Six single nucleotide polymorphisms (SNPs) in FTO (fat mass and obesity associated gene) within one linkage disequilibrium (LD) block including the GWA SNP rendering the lowest p-value (rs1121980; log-additive model: nominal p = 1.13 x 10(-7), corrected p = 0.0494; odds ratio (OR)(CT) 1.67, 95% confidence interval (CI) 1.22-2.27; OR(TT) 2.76, 95% CI 1.88-4.03) belonged to the 15 SNPs showing the strongest evidence for association with obesity. For confirmation we genotyped 11 of these in the 644 independent families (of the six FTO SNPs we chose only two representing the LD bock). For both FTO SNPs the initial association was confirmed (both Bonferroni corrected p<0.01). However, none of the nine non-FTO SNPs revealed significant transmission disequilibrium.Our GWA for extreme early onset obesity substantiates that variation in FTO strongly contributes to early onset obesity. This is a further proof of concept for GWA to detect genes relevant for highly complex phenotypes. We concurrently show that nine additional SNPs with initially low p-values in the GWA were not confirmed in our family study, thus suggesting that of the best 15 SNPs in the GWA only the FTO SNPs represent true positive findings."
+    },
+    {
+     "pmid": "23818313",
+     "title": "Combined linkage and association analyses identify a novel locus for obesity near PROX1 in Asians.",
+     "date": "2013-07-02",
+     "abstract": "Although genome-wide association studies (GWAS) have substantially contributed to understanding the genetic architecture, unidentified variants for complex traits remain an issue. One of the efficient approaches is the improvement of the power of GWAS scan by weighting P values with prior linkage signals. Our objective was to identify the novel candidates for obesity in Asian populations by using genemapping strategies that combine linkage and association analyses.To obtain linkage information for body mass index (BMI) and waist circumference (WC), we performed a multipoint genome-wide linkage study in an isolated Mongolian sample of 1,049 individuals from 74 families. Next, a family-based GWAS, which integrates within- and between-family components, was performed using the genotype data of 756 individuals of the Mongolian sample, and P values for association were weighted using linkage information obtained previously.For both BMI (LOD = 3.3) and WC (LOD = 2.6), the highest linkage peak was discovered at chromosome 10q11.22. In family-based GWAS combined with linkage information, six single-nucleotide polymorphisms (SNPs) for BMI and five SNPs for WC reached a significant level of association (linkage weighted P < 1 × 10(-5) ). Of these, only one of the SNPs associated with WC (rs1704198) was replicated in 327 Korean families comprising 1,301 individuals. This SNP was located in the proximity of the prosperorelated homeobox 1 (PROX1) gene, the function of which was validated previously in a mouse model.Our powerful strategic analysis enabled the discovery of a novel candidate gene, PROX1, associated with WC in an Asian population."
+    },
+    {
+     "pmid": "22013104",
+     "title": "Genome-wide scan for loci of adolescent obesity and their relationship with blood pressure.",
+     "date": "2011-10-19",
+     "abstract": "Hypertension, typically considered a disorder of adulthood, is now emerging in adolescence. This is mainly due to the growing prevalence of obesity and the fact that excess body fat increases blood pressure (BP).The objective of the study was to investigate whether genome-wide identified gene loci of obesity are associated with elevated BP in adolescence.This was a genotype-phenotype association study.The study was conducted in a French-Canadian founder population.Participants included 598 adolescents, aged 12-18 yr.Testing associations between 530,011 single-nucleotide polymorphisms (SNP; Human610W-Quad BeadChip) and obesity measures and between identified SNP and BP.Total fat mass (TFM) was assessed with bioelectrical impedance, and body mass index (BMI) was determined with anthropometry. BP was measured beat by beat during an hour-long protocol.The genome-wide association studies of TFM and BMI revealed two novel and several previously identified loci of obesity. The former were PAX5 (rs16933812, TFM: P = 9.3 × 10(-9)) and MRPS22 (rs7638110, BMI: P = 4.6 × 10(-8)), and the top ones among the latter (P < 5 × 10(-4)) were MC4R (rs17773430, BMI: P = 5.8 × 10(-6)), FTO (rs9930333, BMI: P = 1.9 × 10(-4)), and MTCH2 (rs7120548, BMI: P = 1.9 × 10(-4)). From these five, only the PAX5, MRPS22, and FTO were also associated with BP; their minor allele homozygotes vs. major allele homozygotes showed greater TFM by 2.9-8.0 kg and higher BP by 3.3-6.7 mm Hg.Genome-wide association studies conducted in an adolescent founder population revealed two new and a number of previously identified loci of obesity and demonstrated that several but not all of these loci are also associated with elevated BP. These results begin to reveal the genetic architecture of obesity-induced hypertension."
+    },
+    {
+     "pmid": "25963547",
+     "title": "Genetic and clinical factors associated with obesity among adult survivors of childhood cancer: A report from the St. Jude Lifetime Cohort.",
+     "date": "2015-05-11",
+     "abstract": "The objective of this study was to identify treatment and genetic factors associated with obesity among childhood cancer survivors.Participants included 1996 survivors who previously received treatment for cancer at St. Jude Children's Research Hospital and who survived ≥10 years from diagnosis (median age at diagnosis, 7.2 years; median age at follow-up, 32.4 years). Obesity was defined as a body mass index ≥30 kg/m(2) . The factors associated with adult obesity were identified by subgroup-specific (cranial radiation [CRT] exposure status) multivariable logistic regression. Single nucleotide polymorphisms (SNPs) associated with obesity were identified by subgroup-specific, exploratory, genome-wide association analyses using a 2-stage resampling approach with a type I error rate of 5 × 10(-6) .Forty-seven percent of survivors who received CRT and 29.4% of those who did not receive CRT were obese at evaluation. In multivariable analyses, abdominal/pelvic radiation exposure was associated with decreased prevalence of obesity among survivors regardless of CRT status (P < .0001). The odds of obesity were increased among survivors who received CRT who had also received glucocorticoids (P = .014) or who were younger at diagnosis (P = .013). Among the survivors who had received CRT, 166 SNPs were associated with obesity. The strongest association was observed with reference SNP rs35669975 (P = 3.3 × 10(-8) ) on segment 33.3 of the long arm of chromosome 13 (13q33.3), approximately 30 kb downstream of FAM155A (family with sequence similarity 155, member A). SNPs within the glycine receptor α3 (GLRA3) gene and near the sex-determining region Y box 11 (SOX11) and cadherin 18 type 2 (CDH18) genes also were identified. These genes have been implicated in neural growth, repair, and connectivity.Obesity in childhood cancer survivors remains associated with previous exposure to CRT and glucocorticoids. Genetic variants related to neural connectivity may modify the risk of obesity among survivors who receive CRT. Validation of these findings in independent cohorts is required."
+    },
+    {
+     "pmid": "22484627",
+     "title": "A genome-wide association meta-analysis identifies new childhood obesity loci.",
+     "date": "",
+     "abstract": "Multiple genetic variants have been associated with adult obesity and a few with severe obesity in childhood; however, less progress has been made in establishing genetic influences on common early-onset obesity. We performed a North American, Australian and European collaborative meta-analysis of 14 studies consisting of 5,530 cases (≥95th percentile of body mass index (BMI)) and 8,318 controls (<50th percentile of BMI) of European ancestry. Taking forward the eight newly discovered signals yielding association with P < 5 × 10(-6) in nine independent data sets (2,818 cases and 4,083 controls), we observed two loci that yielded genome-wide significant combined P values near OLFM4 at 13q14 (rs9568856; P = 1.82 × 10(-9); odds ratio (OR) = 1.22) and within HOXB5 at 17q21 (rs9299; P = 3.54 × 10(-9); OR = 1.14). Both loci continued to show association when two extreme childhood obesity cohorts were included (2,214 cases and 2,674 controls). These two loci also yielded directionally consistent associations in a previous meta-analysis of adult BMI(1)."
+    }
+   ],
+   "associations": {
+    "31118946": [
+     [
+      "rs10954428",
+      1e-08,
+      null
+     ],
+     [
+      "rs10797020",
+      1e-08,
+      null
+     ],
+     [
+      "rs10954428",
+      9e-08,
+      null
+     ],
+     [
+      "rs1578761",
+      9e-08,
+      null
+     ],
+     [
+      "rs10954428",
+      2e-08,
+      null
+     ],
+     [
+      "rs10489833",
+      2e-08,
+      null
+     ],
+     [
+      "rs10954428",
+      3.0000000000000004e-08,
+      null
+     ],
+     [
+      "rs11264997",
+      3.0000000000000004e-08,
+      null
+     ],
+     [
+      "rs12540206",
+      1e-09,
+      null
+     ],
+     [
+      "rs1578761",
+      1e-09,
+      null
+     ],
+     [
+      "rs12540206",
+      8e-10,
+      null
+     ],
+     [
+      "rs975118",
+      8e-10,
+      null
+     ],
+     [
+      "rs12540206",
+      4e-10,
+      null
+     ],
+     [
+      "rs10489833",
+      4e-10,
+      null
+     ],
+     [
+      "rs12540206",
+      1e-10,
+      null
+     ],
+     [
+      "rs10797020",
+      1e-10,
+      null
+     ],
+     [
+      "rs12540206",
+      3e-10,
+      null
+     ],
+     [
+      "rs11264997",
+      3e-10,
+      null
+     ],
+     [
+      "rs12540206",
+      4e-10,
+      null
+     ],
+     [
+      "rs7512592",
+      4e-10,
+      null
+     ],
+     [
+      "rs12540206",
+      1e-09,
+      null
+     ],
+     [
+      "rs1873511",
+      1e-09,
+      null
+     ],
+     [
+      "rs12540206",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs6697656",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs6963221",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs1578761",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs6963221",
+      2e-09,
+      null
+     ],
+     [
+      "rs975118",
+      2e-09,
+      null
+     ],
+     [
+      "rs6963221",
+      9e-10,
+      null
+     ],
+     [
+      "rs10489833",
+      9e-10,
+      null
+     ],
+     [
+      "rs6963221",
+      3e-10,
+      null
+     ],
+     [
+      "rs10797020",
+      3e-10,
+      null
+     ],
+     [
+      "rs6963221",
+      5e-10,
+      null
+     ],
+     [
+      "rs11264997",
+      5e-10,
+      null
+     ],
+     [
+      "rs6963221",
+      9e-10,
+      null
+     ],
+     [
+      "rs7512592",
+      9e-10,
+      null
+     ],
+     [
+      "rs6963221",
+      9.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6679056",
+      9.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6963221",
+      2e-09,
+      null
+     ],
+     [
+      "rs1873511",
+      2e-09,
+      null
+     ],
+     [
+      "rs6963221",
+      7.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6697656",
+      7.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6976491",
+      2e-09,
+      null
+     ],
+     [
+      "rs1578761",
+      2e-09,
+      null
+     ],
+     [
+      "rs6976491",
+      1e-09,
+      null
+     ],
+     [
+      "rs975118",
+      1e-09,
+      null
+     ],
+     [
+      "rs6976491",
+      7.000000000000001e-10,
+      null
+     ],
+     [
+      "rs10489833",
+      7.000000000000001e-10,
+      null
+     ],
+     [
+      "rs6976491",
+      2e-10,
+      null
+     ],
+     [
+      "rs10797020",
+      2e-10,
+      null
+     ],
+     [
+      "rs6976491",
+      4e-10,
+      null
+     ],
+     [
+      "rs11264997",
+      4e-10,
+      null
+     ],
+     [
+      "rs7512592",
+      7.000000000000001e-10,
+      null
+     ],
+     [
+      "rs6976491",
+      7.000000000000001e-10,
+      null
+     ],
+     [
+      "rs6976491",
+      7.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6679056",
+      7.000000000000001e-09,
+      null
+     ],
+     [
+      "rs6976491",
+      1e-09,
+      null
+     ],
+     [
+      "rs1873511",
+      1e-09,
+      null
+     ],
+     [
+      "rs6976491",
+      5e-09,
+      null
+     ],
+     [
+      "rs6697656",
+      5e-09,
+      null
+     ],
+     [
+      "rs7800006",
+      3e-10,
+      null
+     ],
+     [
+      "rs1578761",
+      3e-10,
+      null
+     ],
+     [
+      "rs7800006",
+      2e-10,
+      null
+     ],
+     [
+      "rs975118",
+      2e-10,
+      null
+     ],
+     [
+      "rs7800006",
+      9e-11,
+      null
+     ],
+     [
+      "rs10489833",
+      9e-11,
+      null
+     ],
+     [
+      "rs7800006",
+      3e-11,
+      null
+     ],
+     [
+      "rs10797020",
+      3e-11,
+      null
+     ],
+     [
+      "rs7800006",
+      6.999999999999999e-11,
+      null
+     ],
+     [
+      "rs11264997",
+      6.999999999999999e-11,
+      null
+     ],
+     [
+      "rs7800006",
+      9e-11,
+      null
+     ],
+     [
+      "rs7512592",
+      9e-11,
+      null
+     ],
+     [
+      "rs7800006",
+      2e-09,
+      null
+     ],
+     [
+      "rs6679056",
+      2e-09,
+      null
+     ],
+     [
+      "rs7800006",
+      2e-10,
+      null
+     ],
+     [
+      "rs1873511",
+      2e-10,
+      null
+     ],
+     [
+      "rs7800006",
+      7.000000000000001e-10,
+      null
+     ],
+     [
+      "rs6697656",
+      7.000000000000001e-10,
+      null
+     ]
+    ],
+    "31852448": [
+     [
+      "rs8050136",
+      8e-10,
+      1.51
+     ],
+     [
+      "rs12925846",
+      6e-06,
+      1.2820514
+     ]
+    ],
+    "21552555": [
+     [
+      "rs925642",
+      7e-06,
+      null
+     ],
+     [
+      "rs10953454",
+      7e-07,
+      null
+     ],
+     [
+      "rs5762430",
+      7e-07,
+      null
+     ],
+     [
+      "rs9923451",
+      8e-07,
+      null
+     ],
+     [
+      "rs11088859",
+      4e-08,
+      null
+     ],
+     [
+      "rs7581710",
+      2e-07,
+      null
+     ],
+     [
+      "rs2807278",
+      3e-07,
+      null
+     ],
+     [
+      "rs11624704",
+      3.0000000000000004e-09,
+      null
+     ],
+     [
+      "rs17126232",
+      8e-08,
+      null
+     ],
+     [
+      "rs17817449",
+      2e-12,
+      null
+     ],
+     [
+      "rs17126232",
+      4e-07,
+      null
+     ],
+     [
+      "rs17126232",
+      2e-07,
+      null
+     ],
+     [
+      "rs16867321",
+      2e-06,
+      null
+     ],
+     [
+      "rs17081231",
+      7e-07,
+      null
+     ]
+    ],
+    "21708048": [
+     [
+      "rs988712",
+      5.0000000000000005e-17,
+      1.36
+     ],
+     [
+      "rs2116830",
+      3e-10,
+      1.26
+     ]
+    ],
+    "23505185": [
+     [
+      "rs11680012",
+      4e-06,
+      null
+     ]
+    ],
+    "18159244": [
+     [
+      "rs1121980",
+      1e-07,
+      1.66
+     ]
+    ],
+    "23818313": [
+     [
+      "rs259067",
+      1e-06,
+      null
+     ],
+     [
+      "rs7784447",
+      4e-06,
+      null
+     ],
+     [
+      "rs1704198",
+      4e-07,
+      null
+     ]
+    ],
+    "22013104": [
+     [
+      "rs16933812",
+      9.000000000000001e-09,
+      null
+     ],
+     [
+      "rs17773430",
+      6e-06,
+      null
+     ],
+     [
+      "rs16933812",
+      4.9999999999999996e-06,
+      null
+     ],
+     [
+      "rs7638110",
+      5e-08,
+      null
+     ],
+     [
+      "rs7638110",
+      2e-06,
+      null
+     ]
+    ],
+    "25963547": [
+     [
+      "rs4971486",
+      8e-08,
+      1.99
+     ],
+     [
+      "rs12646911",
+      1e-06,
+      1.89
+     ],
+     [
+      "rs140236920",
+      1e-07,
+      1.77
+     ],
+     [
+      "rs35669975",
+      3.0000000000000004e-08,
+      1.92
+     ],
+     [
+      "rs12073359",
+      4.9999999999999996e-06,
+      1.7
+     ]
+    ],
+    "22484627": [
+     [
+      "rs9568856",
+      2e-09,
+      1.215
+     ],
+     [
+      "rs9299",
+      4e-09,
+      1.144
+     ],
+     [
+      "rs17697518",
+      7e-07,
+      1.167
+     ],
+     [
+      "rs4833407",
+      1e-06,
+      1.111
+     ],
+     [
+      "rs4864201",
+      2e-07,
+      1.124
+     ]
+    ]
+   }
+  }
+ }
+}
